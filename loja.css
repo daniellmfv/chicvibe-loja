@@ -677,4 +677,17 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 .cv-marca:hover img{filter:none;opacity:1}
 @media (max-width:767px){.cv-marca{width:118px;height:68px;padding:10px 12px;border-radius:12px}.cv-marcas-trilho{--cv-g:10px}.cv-marca img{filter:none;opacity:1}
 .section-brands-home.cv-marcas-on{padding-top:24px!important;padding-bottom:24px!important}}
+/* ===== CABEÇALHO (computador): textos e ofertas ===== */
+.cv-hl{display:none}
+@media (min-width:768px){
+.cv-hl-a{display:inline-flex!important;align-items:center;gap:8px;text-decoration:none!important}
+.cv-hl{display:flex;flex-direction:column;line-height:1.15;text-align:left;white-space:nowrap}
+.cv-hl small{font-size:11px;color:#9a9a9a;font-weight:400}
+.cv-hl strong{font-size:13px;color:#fff;font-weight:700}
+.cv-hl-a:hover .cv-hl strong{color:#FF5C00}
+#ajax-cart .cv-hl-a{padding-right:4px!important}
+#ajax-cart .cv-hl-a .js-cart-widget-amount{left:14px;right:auto}
+.nav-desktop-list a.cv-nav-oferta{color:#FF5C00!important;font-weight:800!important}
+.nav-desktop-list a.cv-nav-oferta:hover{color:#ff7a2e!important}
+}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
