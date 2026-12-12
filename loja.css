@@ -195,7 +195,7 @@ nav.app-bottom-nav a.app-nav-on,nav.app-bottom-nav a.app-nav-on:hover,nav.app-bo
 .js-item-product .payment-discount-price-product-container{flex:0 0 100%;margin-top:3px!important;font-size:12px!important;line-height:1.35!important;color:#555!important}
 .js-item-product .payment-discount-price-product{font-weight:700;color:#111}
 .js-item-product .item-installments *{font-size:inherit!important}
-.js-item-product .cv-frete{margin-top:6px;padding:3px 7px;font-size:11px}
+.js-item-product .cv-frete{display:flex!important;width:fit-content;margin:6px auto 0!important;padding:3px 7px;font-size:11px}
 .js-item-product .cv-frete svg{width:13px;height:13px}
 .js-item-product .item-actions{padding-top:10px!important}
 .js-item-product .item-submit-container{display:block;position:relative!important}
