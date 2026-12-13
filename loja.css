@@ -713,4 +713,36 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 .cv-trust-desk .pp-trust-it,.cv-trust-desk .pp-trust-it:first-child{padding:16px 14px!important;background:#f5f5f5!important;border:1px solid #ebebeb!important;border-top:3px solid #111!important;border-radius:14px!important}
 }
 @media (max-width:767px){.pp-trust-it{grid-template-columns:20px 1fr;column-gap:8px;padding:12px 10px!important}.pp-trust-it>svg{width:20px!important;height:20px!important}.pp-trust-it strong{font-size:10.5px!important;letter-spacing:.03em}.pp-trust-it span{font-size:11.5px!important}}
+/* ===== MENU LATERAL ===== */
+#nav-hamburger.cv-nh .nav-body{padding-top:0!important}
+#nav-hamburger.cv-nh .modal-close-floating{color:#fff!important;z-index:5}
+#nav-hamburger.cv-nh .modal-close-floating svg{fill:#fff!important;color:#fff!important}
+#nav-hamburger.cv-nh .hamburger-footer{display:none!important}
+.cv-nh-top{display:grid;grid-template-columns:46px 1fr;gap:4px 12px;align-items:center;padding:56px 18px 18px;background:#111;color:#fff}
+.cv-nh-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FF5C00;color:#fff;font-size:19px;font-weight:700}
+.cv-nh-av svg{width:24px;height:24px}
+.cv-nh-ola strong{display:block;font-size:16px;font-weight:700;color:#fff;line-height:1.2}
+.cv-nh-ola span{display:block;margin-top:2px;font-size:12px;color:#a8a8a8}
+.cv-nh-btns{grid-column:1/-1;display:flex;gap:8px;margin-top:14px}
+.cv-nh-btn{flex:1;display:flex;align-items:center;justify-content:center;height:38px;border-radius:999px;background:#FF5C00;color:#fff!important;font-size:13px;font-weight:700;text-decoration:none!important}
+.cv-nh-btn2{background:transparent;border:1px solid #444;color:#ddd!important}
+.cv-nh-tit{padding:18px 18px 8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
+#nav-hamburger.cv-nh .nav-list{margin:0!important;padding:0!important}
+#nav-hamburger.cv-nh .nav-item{margin:0!important;padding:0!important;border:0!important}
+#nav-hamburger.cv-nh .nav-item .nav-list-link.cv-nh-link{display:flex!important;align-items:center;gap:14px;padding:13px 18px!important;font-size:15px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:#1a1a1a!important;border-bottom:1px solid #f1f1f1;white-space:normal!important;text-decoration:none!important}
+#nav-hamburger.cv-nh .nav-item .nav-list-link.cv-nh-link::first-letter{text-transform:none!important}
+.cv-nh-ic{display:flex;width:22px;height:22px;color:#111}
+.cv-nh-ic svg{width:22px;height:22px}
+.cv-nh-txt{flex:1}
+.cv-nh-seta{width:16px;height:16px;color:#bdbdbd;flex:0 0 auto}
+.cv-nh-tag{font-size:14px}
+#nav-hamburger.cv-nh .nav-list-link.cv-nh-link.selected{color:#FF5C00!important;font-weight:700!important;background:#fff6f1;box-shadow:inset 3px 0 0 #FF5C00}
+#nav-hamburger.cv-nh .nav-list-link.cv-nh-link.selected .cv-nh-ic{color:#FF5C00}
+#nav-hamburger.cv-nh .nav-list-link.cv-nh-ofertas .cv-nh-txt{color:#FF5C00;font-weight:700}
+#nav-hamburger.cv-nh .nav-list-link.cv-nh-ofertas .cv-nh-ic{color:#FF5C00}
+#nav-hamburger.cv-nh .cv-mobile-central{border-top:8px solid #f3f3f3!important;padding:0 0 18px!important;margin:0!important}
+#nav-hamburger.cv-nh .cv-mobile-central-item{gap:14px!important;padding:12px 18px!important;font-size:14px!important;color:#1a1a1a!important;border-bottom:1px solid #f1f1f1!important}
+#nav-hamburger.cv-nh .cv-mobile-central-icon{width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%;background:#f4f4f4}
+#nav-hamburger.cv-nh .cv-mobile-central-icon svg{width:17px!important;height:17px!important;stroke:#111}
+#nav-hamburger.cv-nh .cv-mobile-central-horario{margin:14px 18px 0!important;padding:10px 12px!important;border-radius:10px!important;background:#f7f7f7!important}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
