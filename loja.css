@@ -690,30 +690,4 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 .nav-desktop-list a.cv-nav-oferta{color:#FF5C00!important;font-weight:800!important}
 .nav-desktop-list a.cv-nav-oferta:hover{color:#ff7a2e!important}
 }
-/* ===== CATEGORIAS: círculos ===== */
-.section-categories-home.cv-cats-on .js-swiper-categories,.section-categories-home.cv-cats-on .js-swiper-categories~.text-center{display:none!important}
-.cv-cats-tit{display:block!important;width:100%;text-align:center!important;margin:18px 0 18px!important;font-size:13px!important;font-weight:700!important;letter-spacing:4px!important;text-transform:uppercase!important;color:#111!important}
-.cv-cats-tit::after{content:"";display:block;width:60px;height:3px;background:#ff7a00;margin:12px auto 0;border-radius:20px}
-.cv-cats{display:flex;justify-content:center;gap:34px;padding:4px 15px 8px}
-.cv-cat{display:flex;flex-direction:column;align-items:center;gap:10px;width:150px;text-decoration:none!important;color:#111!important}
-.cv-cat-img{position:relative;display:block;width:150px;height:150px;border-radius:50%;padding:3px;background:#fff;border:2px solid #ececec;transition:border-color .3s,box-shadow .3s}
-.cv-cat-img img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;transition:transform .45s ease}
-.cv-cat-img{overflow:hidden}
-.cv-cat-wrap{position:relative;display:block}
-.cv-cat:hover .cv-cat-img{border-color:#FF5C00;box-shadow:0 8px 22px rgba(255,92,0,.18)}
-.cv-cat:hover .cv-cat-img img{transform:scale(1.08)}
-.cv-cat-nome{font-size:13px;font-weight:600;text-align:center;line-height:1.25}
-.cv-cat:hover .cv-cat-nome{color:#FF5C00}
-.cv-cat-hot .cv-cat-img{border-color:#FF5C00}
-.cv-cat-fogo{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:16px;line-height:1}
-@media (max-width:767px){
-.cv-cats{justify-content:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:15px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 0 10px!important}
-.cv-cat:first-child{margin-left:15px}.cv-cat:last-child{margin-right:15px}
-.cv-cats::-webkit-scrollbar{display:none}
-.cv-cat{flex:0 0 auto;width:78px;gap:7px;scroll-snap-align:start}
-.cv-cat-img{width:74px;height:74px;padding:2px}
-.cv-cat-nome{font-size:12px}
-.cv-cat-fogo{right:-2px;bottom:-2px;width:24px;height:24px;font-size:13px}
-.cv-cats-tit{margin:14px 0 14px!important}
-}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
