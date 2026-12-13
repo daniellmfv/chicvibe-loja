@@ -704,14 +704,15 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 .cv-trust-desk-on #single-product .pp-info .pp-trust{display:none!important}
 }
 /* ===== GARANTIAS: visual premium ===== */
-.pp-trust{gap:18px 14px!important;padding:18px 0!important;border-top:1px solid #ececec!important;border-bottom:1px solid #ececec!important}
-.pp-trust-it{display:grid!important;grid-template-columns:42px 1fr;column-gap:12px;row-gap:3px;align-items:start!important;align-content:start;grid-template-rows:auto 1fr;padding:0!important;border:0!important;border-radius:0!important;background:none!important;min-width:0}
+.pp-trust{align-items:start!important;gap:18px 14px!important;padding:18px 0!important;border-top:1px solid #ececec!important;border-bottom:1px solid #ececec!important}
+.pp-trust-it{align-self:start!important;display:grid!important;grid-template-columns:42px 1fr;column-gap:12px;row-gap:3px;align-items:start!important;align-content:start;grid-template-rows:auto 1fr;padding:0!important;border:0!important;border-radius:0!important;background:none!important;min-width:0}
 .pp-trust-it>div{display:contents}
 .pp-trust-it>svg{grid-column:1;grid-row:1/span 2;align-self:start;box-sizing:content-box;width:20px!important;height:20px!important;margin:0!important;padding:10px;border-radius:12px;background:#fff;border:1px solid #1a1a1a;color:#111!important;stroke-width:1.5}
 .pp-trust-it strong{grid-column:2;grid-row:1;align-self:start;display:block;padding-top:4px;font-size:11.5px!important;font-weight:700!important;letter-spacing:.05em;text-transform:uppercase;color:#111!important;line-height:1.25}
 .pp-trust-it span{grid-column:2;grid-row:2;align-self:start;display:block;margin:0!important;font-size:12px!important;line-height:1.4!important;color:#7a7a7a!important}
 @media (min-width:768px){
-.cv-trust-desk .pp-trust{gap:0!important;padding:22px 0!important}
+.cv-trust-desk .pp-trust{gap:0!important;padding:22px 0!important;align-items:start!important}
+#single-product .cv-trust-desk .pp-trust-it span{color:#7a7a7a!important;-webkit-text-fill-color:#7a7a7a}
 .cv-trust-desk .pp-trust-it{padding:0 18px!important;border-left:1px solid #ececec!important}
 .cv-trust-desk .pp-trust-it:first-child{border-left:0!important;padding-left:4px!important}
 }
