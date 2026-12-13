@@ -164,7 +164,7 @@ nav.app-bottom-nav a.app-nav-on,nav.app-bottom-nav a.app-nav-on:hover,nav.app-bo
 .js-item-product img{transition:transform .45s ease}
 .js-item-product:hover img{transform:scale(1.06)}
 .item-name,.product-name{font-weight:600!important;color:#111!important}
-.price,.item-price,.price-current{color:#1a1a1a!important;font-weight:600!important;font-size:20px!important}
+.price,.item-price,.price-current{color:#1a1a1a!important;font-weight:400!important;font-size:20px!important}
 .js-item-submit-container{display:flex!important;align-items:center!important;gap:8px!important}
 .js-quickshop-bag{margin-left:8px!important;flex-shrink:0!important;fill:#fff!important;color:#fff!important;opacity:1!important}
 .js-quickshop-bag use{fill:#fff!important;color:#fff!important}
@@ -190,7 +190,7 @@ nav.app-bottom-nav a.app-nav-on,nav.app-bottom-nav a.app-nav-on:hover,nav.app-bo
 .js-item-product .item-description{padding:10px 10px 12px!important;text-align:left!important}
 .js-item-product .item-name{min-height:2.7em;margin-bottom:6px!important;font-size:13px!important;font-weight:600!important;line-height:1.35!important;color:#222!important;opacity:1!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .js-item-product .item-price-container{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:2px 6px;text-align:left!important}
-.js-item-product .item-price{font-size:17px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.01em;color:#1a1a1a!important;white-space:nowrap}
+.js-item-product .item-price{font-size:17px!important;font-weight:400!important;line-height:1.2!important;letter-spacing:-.01em;color:#1a1a1a!important;white-space:nowrap}
 .js-item-product .price-compare{margin:0!important;font-size:12px!important;color:#a0a0a0!important;text-decoration:line-through!important;white-space:nowrap}
 .js-item-product .payment-discount-price-product-container{flex:0 0 100%;margin-top:3px!important;font-size:12px!important;line-height:1.35!important;color:#555!important}
 .js-item-product .payment-discount-price-product{font-weight:700;color:#111}
