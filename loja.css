@@ -690,4 +690,14 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 .nav-desktop-list a.cv-nav-oferta{color:#FF5C00!important;font-weight:800!important}
 .nav-desktop-list a.cv-nav-oferta:hover{color:#ff7a2e!important}
 }
+/* ===== CATEGORIAS (celular): todas lado a lado ===== */
+@media (max-width:767px){
+.section-categories-home .container{padding-left:12px!important;padding-right:12px!important}
+.section-categories-home .js-swiper-categories{overflow:visible!important}
+.section-categories-home .js-swiper-categories .swiper-wrapper{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;transform:none!important;width:100%!important}
+.section-categories-home .js-swiper-categories .swiper-slide{width:auto!important;margin:0!important;min-width:0}
+.section-categories-home .home-category-image{width:100%!important;height:auto!important;margin-bottom:34px!important}
+.section-categories-home .home-category-image img{position:static!important;display:block;width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:cover;border-radius:12px;transform:none!important}
+.section-categories-home .home-category-name{bottom:-26px!important;padding:0 2px!important;font-size:10px!important;line-height:1.15!important;letter-spacing:.02em}
+}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
