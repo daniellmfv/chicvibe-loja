@@ -705,15 +705,15 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 }
 /* ===== GARANTIAS: visual premium ===== */
 .pp-trust{gap:18px 14px!important;padding:18px 0!important;border-top:1px solid #ececec!important;border-bottom:1px solid #ececec!important}
-.pp-trust-it{display:grid!important;grid-template-columns:24px 1fr;column-gap:10px;row-gap:4px;align-items:center!important;align-content:start;padding:0!important;border:0!important;border-radius:0!important;background:none!important;min-width:0}
+.pp-trust-it{display:grid!important;grid-template-columns:42px 1fr;column-gap:12px;row-gap:3px;align-items:center!important;align-content:center;padding:0!important;border:0!important;border-radius:0!important;background:none!important;min-width:0}
 .pp-trust-it>div{display:contents}
-.pp-trust-it>svg{grid-column:1;grid-row:1;width:22px!important;height:22px!important;margin:0!important;padding:0;background:none;border:0;color:#222!important;stroke-width:1.5}
-.pp-trust-it strong{grid-column:2;grid-row:1;display:block;font-size:12.5px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;color:#111!important;line-height:1.25}
-.pp-trust-it span{grid-column:2;grid-row:2;display:block;margin:0!important;font-size:12px!important;line-height:1.4!important;color:#7a7a7a!important}
+.pp-trust-it>svg{grid-column:1;grid-row:1/span 2;align-self:center;box-sizing:content-box;width:20px!important;height:20px!important;margin:0!important;padding:10px;border-radius:12px;background:#fff;border:1px solid #1a1a1a;color:#111!important;stroke-width:1.5}
+.pp-trust-it strong{grid-column:2;grid-row:1;align-self:end;display:block;font-size:12.5px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;color:#111!important;line-height:1.25}
+.pp-trust-it span{grid-column:2;grid-row:2;align-self:start;display:block;margin:0!important;font-size:12px!important;line-height:1.4!important;color:#7a7a7a!important}
 @media (min-width:768px){
 .cv-trust-desk .pp-trust{gap:0!important;padding:22px 0!important}
 .cv-trust-desk .pp-trust-it{padding:0 18px!important;border-left:1px solid #ececec!important}
 .cv-trust-desk .pp-trust-it:first-child{border-left:0!important;padding-left:4px!important}
 }
-@media (max-width:767px){.pp-trust-it{grid-template-columns:20px 1fr;column-gap:8px}.pp-trust-it>svg{width:20px!important;height:20px!important}.pp-trust-it strong{font-size:11.5px!important}.pp-trust-it span{font-size:11.5px!important}}
+@media (max-width:767px){.pp-trust-it{grid-template-columns:38px 1fr;column-gap:9px}.pp-trust-it>svg{width:18px!important;height:18px!important;padding:9px;border-radius:10px}.pp-trust-it strong{font-size:11.5px!important}.pp-trust-it span{font-size:11.5px!important}}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
