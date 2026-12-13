@@ -745,4 +745,9 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 #nav-hamburger.cv-nh .cv-mobile-central-icon{width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%;background:#f4f4f4}
 #nav-hamburger.cv-nh .cv-mobile-central-icon svg{width:17px!important;height:17px!important;stroke:#111}
 #nav-hamburger.cv-nh .cv-mobile-central-horario{margin:14px 18px 0!important;padding:10px 12px!important;border-radius:10px!important;background:#f7f7f7!important}
+/* ===== AVISO DE COOKIES: escondido (confirmado pelo script) ===== */
+.js-notification-cookie-banner{display:none!important}
+/* ===== MENU LATERAL: rola tudo junto, sem corte ===== */
+#nav-hamburger.cv-nh .modal-with-fixed-footer{display:block!important;height:100%!important;max-height:100%!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#nav-hamburger.cv-nh .modal-scrollable-area{overflow:visible!important;height:auto!important;max-height:none!important;min-height:0!important;flex:none!important}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
