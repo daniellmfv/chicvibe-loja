@@ -699,7 +699,7 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 /* ===== PRODUTO (computador): garantias abaixo do compartilhar ===== */
 .cv-trust-desk{display:none}
 @media (min-width:768px){
-.cv-trust-desk{display:block;margin:22px 0 8px}
+.cv-trust-desk{display:block;margin:26px 0 6px}
 .cv-trust-desk .pp-trust{grid-template-columns:repeat(4,1fr)!important;gap:14px!important;padding:18px 4px!important;text-align:left}
 .cv-trust-desk-on #single-product .pp-info .pp-trust{display:none!important}
 }
