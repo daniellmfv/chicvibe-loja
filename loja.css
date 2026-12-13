@@ -254,7 +254,7 @@ nav.app-bottom-nav a.app-nav-on,nav.app-bottom-nav a.app-nav-on:hover,nav.app-bo
 #single-product .js-payment-discount-price-product-container{display:none!important}
 #single-product .js-product-discount-container{font-size:13px;color:#555}
 #single-product .js-product-discount-container .text-accent{color:#E5302A!important;font-weight:700}
-.pp-pix-ic{display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-4px;color:#32BCAD}
+.pp-pix-ic{display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-3px;color:#32BCAD}
 .pp-pix-ic svg{display:block;width:100%;height:100%}
 .pp-pix-pr{margin-left:4px;font-weight:700;color:#111}
 #single-product .js-product-quantity-container .form-group,#single-product .js-product-quantity-container .js-quantity{margin:0!important}
