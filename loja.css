@@ -706,15 +706,15 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 /* ===== GARANTIAS: visual premium ===== */
 .pp-trust{gap:16px 12px!important;padding:18px 0!important;border-top:1px solid #ececec!important;border-bottom:1px solid #ececec!important}
 .pp-trust-it{display:flex!important;align-items:center!important;gap:12px!important;padding:0!important;border:0!important;background:none!important;min-width:0}
-.pp-trust-it>svg{flex:0 0 auto;box-sizing:content-box;width:19px!important;height:19px!important;padding:11px;border-radius:50%;background:#111;color:#fff!important;stroke-width:1.6;margin:0!important;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.pp-trust-it>svg{flex:0 0 auto;box-sizing:content-box;width:20px!important;height:20px!important;padding:10px;border-radius:12px;background:#FFF4EE;border:1px solid #FFE1D1;color:#FF5C00!important;stroke-width:1.6;margin:0!important;box-shadow:none}
 .pp-trust-it strong{display:block;font-size:12.5px!important;font-weight:700!important;letter-spacing:.06em;text-transform:uppercase;color:#111!important;line-height:1.25}
 .pp-trust-it span{display:block;margin-top:3px;font-size:12px!important;line-height:1.4!important;color:#7a7a7a!important}
-.pp-trust-it:hover>svg{background:#FF5C00;box-shadow:0 6px 16px rgba(255,92,0,.28)}
-.pp-trust-it>svg{transition:background .3s,box-shadow .3s}
+.pp-trust-it:hover>svg{background:#FFE8DC;border-color:#FFC9AE}
+.pp-trust-it>svg{transition:background .3s,border-color .3s}
 @media (min-width:768px){
 .cv-trust-desk .pp-trust{gap:0!important;padding:22px 0!important}
 .cv-trust-desk .pp-trust-it{padding:0 18px!important;border-radius:0!important;border-left:1px solid #ececec!important}
 .cv-trust-desk .pp-trust-it:first-child{border-left:0!important;padding-left:4px!important}
 }
-@media (max-width:767px){.pp-trust-it>svg{width:17px!important;height:17px!important;padding:9px}.pp-trust-it strong{font-size:11.5px!important}.pp-trust-it span{font-size:11.5px!important}}
+@media (max-width:767px){.pp-trust-it>svg{width:18px!important;height:18px!important;padding:8px;border-radius:10px}.pp-trust-it strong{font-size:11.5px!important}.pp-trust-it span{font-size:11.5px!important}}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
