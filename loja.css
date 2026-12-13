@@ -234,8 +234,6 @@ nav.app-bottom-nav a.app-nav-on,nav.app-bottom-nav a.app-nav-on:hover,nav.app-bo
 .pp-data strong{display:block;font-size:13.5px;line-height:1.25;color:#111}
 .pp-data div span{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#666}
 .pp-chuva{position:fixed;top:0;left:0;right:0;height:100vh;overflow:hidden;pointer-events:none;z-index:2147482000}
-@media (prefers-reduced-motion:reduce){.pp-chuva{display:none}
-}
 #single-product .js-swiper-product{border-radius:14px;overflow:hidden;background:#f6f6f6}
 #single-product .labels .label{border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.03em}
 #single-product .swiper-scrollbar,#single-product [class*="scrollbar"]{display:none!important}
