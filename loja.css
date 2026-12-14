@@ -793,4 +793,11 @@ body.cv-conta-pg .cv-nav{margin:0 12px!important}
 .pp-trust .pp-trust-it:nth-child(4n+3)>svg{color:#16A34A!important}
 .pp-trust .pp-trust-it:nth-child(4n+4)>svg{color:#7C3AED!important}
 
+/* ===== PÁGINA DO PRODUTO (celular): sem cabeçalho ===== */
+@media (max-width:767px){
+body.template-product .js-head-main,body.cv-prod-pg .js-head-main{display:none!important}
+body.template-product,body.cv-prod-pg{padding-top:0!important}
+body.template-product #single-product>.container,body.cv-prod-pg #single-product>.container{margin-top:10px!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
