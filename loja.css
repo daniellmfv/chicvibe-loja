@@ -784,4 +784,8 @@ body.cv-conta-pg .cv-nav{margin:0 12px!important}
 #single-product .price-container,#single-product .pp-intl,#single-product .pp-sec{margin-left:0!important;margin-right:0!important}
 }
 
+/* ===== PRODUTO: selos acima do "Frete grátis" ===== */
+#single-product .price-container .cv-selos{margin-top:10px!important;padding-top:12px!important;margin-bottom:0!important}
+#single-product .price-container .cv-selos+.free-shipping-message{display:inline-block;margin:14px 0 0!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
