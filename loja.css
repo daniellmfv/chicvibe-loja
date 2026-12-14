@@ -784,9 +784,7 @@ body.cv-conta-pg .cv-nav{margin:0 12px!important}
 #single-product .price-container,#single-product .pp-intl,#single-product .pp-sec{margin-left:0!important;margin-right:0!important}
 }
 
-/* ===== PRODUTO: "Frete grátis" logo abaixo do preço ===== */
-#single-product .js-price-container .free-shipping-message.cv-frete-top{flex:0 0 100%;display:flex!important;align-items:center;gap:6px;margin:4px 0 0!important;padding:0!important;background:none!important;border-radius:0;font-size:13px!important;font-weight:700;color:#ff5c00}
-#single-product .cv-frete-top svg{width:17px;height:17px;flex:0 0 auto;color:#ff5c00}
-#single-product .cv-frete-top .text-accent{color:#ff5c00!important}
+/* ===== PRODUTO: "Frete grátis" fica só no selo (texto do tema escondido) ===== */
+#single-product .price-container .free-shipping-message{display:none!important}
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
