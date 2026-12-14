@@ -787,4 +787,10 @@ body.cv-conta-pg .cv-nav{margin:0 12px!important}
 /* ===== PRODUTO: "Frete grátis" fica só no selo (texto do tema escondido) ===== */
 #single-product .price-container .free-shipping-message{display:none!important}
 
+/* ===== GARANTIAS: ícones coloridos ===== */
+.pp-trust .pp-trust-it:nth-child(4n+1)>svg{color:#2563EB!important}
+.pp-trust .pp-trust-it:nth-child(4n+2)>svg{color:#FF5C00!important}
+.pp-trust .pp-trust-it:nth-child(4n+3)>svg{color:#16A34A!important}
+.pp-trust .pp-trust-it:nth-child(4n+4)>svg{color:#7C3AED!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
