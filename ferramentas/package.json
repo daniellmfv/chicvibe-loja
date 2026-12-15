@@ -1,0 +1,9 @@
+{
+  "name": "chicvibe-indice",
+  "private": true,
+  "description": "Gera o índice de produtos usado na busca por texto e por foto da loja",
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0",
+    "sharp": "0.33.5"
+  }
+}
