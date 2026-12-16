@@ -55,6 +55,17 @@ async function vetor(modelo, buf) {
     urls.push({ loc: loc.trim(), imgs });
   }
   console.log('produtos no sitemap:', urls.length);
+  /* o sitemap demora a mostrar produtos novos: completa com a lista de produtos da loja */
+  const vistos = new Set(urls.map(x => new URL(x.loc).pathname));
+  for (let pg = 1; pg <= 30; pg++) {
+    let html; try { html = await baixar(LOJA + '/produtos/' + (pg > 1 ? 'page/' + pg + '/' : '')); } catch (e) { break; }
+    let novos = 0;
+    for (const m of html.matchAll(/href="(?:https?:\/\/[^"\/]+)?(\/produtos\/[^"\/?#]+\/)/g)) {
+      if (!vistos.has(m[1])) { vistos.add(m[1]); urls.push({ loc: LOJA + m[1], imgs: [] }); novos++; }
+    }
+    if (!novos) break;
+  }
+  console.log('produtos no total:', urls.length);
 
   let antigo = {};
   try { const a = JSON.parse(fs.readFileSync(path.join(SAIDA, 'vetores.json'))); antigo = a.cache || {}; } catch (e) {}
@@ -68,7 +79,9 @@ async function vetor(modelo, buf) {
       const mv = html.match(/data-variants="([^"]*)"/);
       const vs = mv ? JSON.parse(desfazer(mv[1])) : [];
       const v0 = vs.find(v => v.available) || vs[0] || {};
-      const fotos = (imgs.length ? imgs : [(html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]*)"/) || [])[1]]).filter(Boolean)
+      const corpo = html.split('id="related-products"')[0].split('<footer')[0];
+      const doSlider = [...new Set([...corpo.matchAll(/(?:https?:)?\/\/[^"' ]+\/products\/[^"' ]+?-1024-1024\.(?:webp|jpg|jpeg|png)/g)].map(m => m[0]))];
+      const fotos = (imgs.length ? imgs : doSlider.length ? doSlider : [(html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]*)"/) || [])[1]]).filter(Boolean)
         .map(u => menor(u.replace(/^http:/, 'https:').replace(/^\/\//, 'https://')));
       if (!nome || !fotos.length) continue;
       const i = itens.length;

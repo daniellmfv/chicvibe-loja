@@ -882,4 +882,17 @@ html.cv-busca-aberta,html.cv-busca-aberta body{overflow:hidden!important}
 .cvb-grade{grid-template-columns:repeat(4,1fr)}
 }
 
+/* ===== CARDS: botão "Comprar" de produto com variações (abre a compra rápida) igual aos outros ===== */
+.js-item-product .item-actions>.js-quickshop-modal-open{position:relative;display:flex!important;align-items:center;justify-content:center;gap:6px;width:84%!important;height:34px!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:9px!important;background:#ff5c00!important;color:#fff!important;font-size:12.5px!important;font-weight:700!important;line-height:34px!important;text-align:center;text-decoration:none!important;box-shadow:0 4px 10px rgba(255,92,0,.2)!important;cursor:pointer}
+.js-item-product .item-actions>.js-quickshop-modal-open .js-open-quickshop-wording{color:#fff!important;font-size:12.5px!important;font-weight:700!important;text-decoration:none!important}
+.js-item-product .item-actions>.js-quickshop-modal-open svg{width:14px!important;height:14px!important;margin:0!important;fill:#fff!important;color:#fff!important}
+.js-item-product .item-actions>.js-quickshop-modal-open svg use{fill:#fff!important}
+
+/* ===== PÁGINA DO PRODUTO: sem o caminho "Início . Categoria . Nome" ===== */
+body.template-product #single-product .breadcrumbs,body.cv-prod-pg #single-product .breadcrumbs{display:none!important}
+/* ===== PÁGINA DO PRODUTO (celular): sem rodapé ===== */
+@media (max-width:767px){
+body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-store="footer"],body.template-product .js-footer,body.cv-prod-pg .js-footer{display:none!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
