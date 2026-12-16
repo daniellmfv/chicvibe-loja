@@ -895,4 +895,60 @@ body.template-product #single-product .breadcrumbs,body.cv-prod-pg #single-produ
 body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-store="footer"],body.template-product .js-footer,body.cv-prod-pg .js-footer{display:none!important}
 }
 
+/* ===== RODAPÉ NOVO (premium) ===== */
+footer.cv4-on{background:#0e0e0e!important;margin-top:40px;padding-top:0!important;border-top:3px solid #ff5c00}
+footer.cv4-on>.container{padding-top:44px!important;max-width:1100px}
+footer.cv4-on .cv3-grid,footer.cv4-on .cv3-barra,footer.cv4-on .cv3-pag-titulo{display:none!important}
+footer.cv4-on .footer-logo-img{max-width:150px!important;margin:0 auto!important;opacity:1!important}
+footer.cv4-on>.container>.mb-4:first-child{margin-bottom:10px!important;padding-bottom:0!important}
+.cv4{text-align:left;color:#9a9a9a}
+.cv4-slogan{margin:0 auto 26px!important;max-width:420px;text-align:center;font-size:13.5px;line-height:1.5;color:#8d8d8d}
+.cv4-selos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
+.cv4-selos>div{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #222;border-radius:14px;background:#151515}
+.cv4-selos svg{flex:0 0 auto;width:26px;height:26px;color:#ff5c00}
+.cv4-selos span{display:flex;flex-direction:column;font-size:11.5px;line-height:1.3;color:#8a8a8a}
+.cv4-selos strong{font-size:12.5px;color:#fff;font-weight:700}
+.cv4-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-bottom:26px}
+.cv4-col summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;padding:0 0 14px;margin-bottom:12px;border-bottom:1px solid #222}
+.cv4-col summary::-webkit-details-marker{display:none}
+.cv4-col summary h4{margin:0!important;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#fff!important}
+.cv4-col summary svg{width:18px;height:18px;color:#777;transition:transform .2s}
+.cv4-col[open] summary svg{transform:rotate(180deg)}
+.cv4-links{display:flex;flex-direction:column;gap:2px;padding-bottom:6px}
+.cv4-links a{display:flex!important;align-items:center;gap:10px;padding:6px 0!important;font-size:14px!important;color:#a3a3a3!important;text-decoration:none!important;transition:color .2s}
+.cv4-links a:hover{color:#ff7a1a!important}
+.cv4-links svg{flex:0 0 auto;width:18px;height:18px;color:#ff5c00}
+.cv4-horario{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0!important;padding:12px;border-radius:12px;background:#151515;border:1px solid #222;font-size:13px;color:#9a9a9a}
+.cv4-horario svg{flex:0 0 auto;width:18px;height:18px;color:#ff5c00;margin-top:1px}
+.cv4-horario strong{display:block;color:#fff;font-size:12.5px}
+.cv4-zap{display:flex!important;align-items:center;justify-content:center;gap:10px;margin:0 auto 30px;max-width:520px;padding:14px 18px!important;border-radius:14px;background:#26AA99;color:#fff!important;font-size:14px;text-decoration:none!important;box-shadow:0 8px 20px rgba(38,170,153,.22)}
+.cv4-zap svg{flex:0 0 auto;width:22px;height:22px}
+.cv4-zap:hover{filter:brightness(1.05);color:#fff!important}
+footer.cv4-on .cv4-nl{max-width:520px;margin:0 auto 30px!important;padding:18px;border-radius:16px;background:#151515;border:1px solid #222}
+.cv4-nl-tit{margin-bottom:12px;text-align:center}
+.cv4-nl-tit strong{display:block;color:#fff;font-size:15px}
+.cv4-nl-tit span{display:block;font-size:12.5px;color:#8a8a8a}
+footer.cv4-on .cv4-nl form{margin:0}
+footer.cv4-on .cv4-nl .input-append{display:flex!important;gap:8px;width:100%}
+footer.cv4-on .cv4-nl .form-group{flex:1 1 auto;min-width:0;margin:0!important}
+footer.cv4-on .cv4-nl input[type="email"]{width:100%!important}
+footer.cv4-on .cv4-nl input[type="email"]{height:44px!important;border-radius:10px!important;border:1px solid #2a2a2a!important;background:#0e0e0e!important;color:#fff!important;padding:0 14px!important;font-size:14px!important}
+footer.cv4-on .cv4-nl .newsletter-btn{flex:0 0 auto;height:44px!important;padding:0 18px!important;border:0!important;border-radius:10px!important;background:#ff5c00!important;color:#fff!important;font-weight:700!important;text-decoration:none!important;position:static!important}
+footer.cv4-on .cv4-pag{margin:0 auto 10px!important;text-align:center}
+.cv4-pag-tit{margin:0 0 12px!important;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#777}
+footer.cv4-on .footer-payments-shipping-logos img{margin:3px!important;padding:3px 5px;border-radius:6px;background:#fff;height:28px;width:auto}
+footer.cv4-on .font-smallest{display:block!important;text-align:center;margin:18px 0 0!important;padding:18px 0 calc(80px + env(safe-area-inset-bottom));border-top:1px solid #1e1e1e;font-size:11.5px!important;letter-spacing:.02em!important;color:#666!important}
+@media (max-width:767px){
+footer.cv4-on>.container{padding:36px 16px 0!important}
+.cv4-selos{gap:6px}
+.cv4-selos>div{flex-direction:column;justify-content:flex-start;gap:6px;padding:12px 6px;text-align:center}
+.cv4-selos span{align-items:center;font-size:10.5px}
+.cv4-selos strong{font-size:11.5px}
+.cv4-grid{grid-template-columns:1fr;gap:0;margin-bottom:22px}
+.cv4-col summary{padding:16px 2px;margin:0;border-bottom:1px solid #1f1f1f}
+.cv4-col[open] summary{border-bottom-color:transparent}
+.cv4-links{padding:0 2px 12px;border-bottom:1px solid #1f1f1f}
+}
+@media (min-width:768px){.cv4-col summary{cursor:default}.cv4-col summary svg{display:none}}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
