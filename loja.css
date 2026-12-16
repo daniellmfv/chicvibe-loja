@@ -935,12 +935,7 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 /* ===== MINHA CONTA (celular): sem rodapé ===== */
 @media (max-width:767px){body.cv-conta-pg footer[data-store="footer"],body.cv-conta-pg .js-footer{display:none!important}}
 
-/* ===== PRODUTO (celular): perguntas frequentes centralizadas ===== */
-@media (max-width:767px){
-#single-product .pp-faq .pp-sec>summary{position:relative;justify-content:center;text-align:center;padding-left:28px!important;padding-right:28px!important}
-#single-product .pp-faq .pp-sec>summary::after{position:absolute;right:6px;top:50%;margin:-6px 0 0!important}
-#single-product .pp-faq .pp-sec[open]>summary::after{margin-top:-2px!important}
-#single-product .pp-faq .pp-sec-body,#single-product .pp-faq .pp-sec-body p{text-align:center!important}
-}
+/* ===== PRODUTO (celular): espaço abaixo de "Perguntas frequentes" ===== */
+@media (max-width:767px){#single-product .pp-faq-title{margin-bottom:14px!important}}
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
