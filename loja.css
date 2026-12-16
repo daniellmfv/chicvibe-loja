@@ -943,4 +943,15 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #single-product .cv-var-foto-baixo{margin:14px 0 6px;padding:14px;border:1px solid #eee;border-radius:14px;background:#fff}
 @media (max-width:767px){#single-product .cv-var-foto-baixo{margin:12px 0 4px}}
 
+/* ===== PRODUTO: variações em uma linha (carrossel) ===== */
+.cv-var-fotos .cv-var-lista,.cv-var-textos .cv-var-lista{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px 2px 4px;margin:-3px -2px -4px}
+.cv-var-lista::-webkit-scrollbar{display:none}
+.cv-var-op{flex:0 0 auto;scroll-snap-align:start}
+.cv-var-textos .cv-var-op{white-space:nowrap}
+/* ===== PRODUTO (celular): sem o botão "Comprar agora" da página, fica só a barra de baixo ===== */
+@media (max-width:767px){
+#single-product #product_form .js-buy-button-container,#single-product #product_form .js-product-quantity-container{display:none!important}
+#single-product #product_form .row.mb-4:has(.js-buy-button-container){display:none!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
