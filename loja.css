@@ -938,4 +938,9 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 /* ===== PRODUTO (celular): espaço abaixo de "Perguntas frequentes" ===== */
 @media (max-width:767px){#single-product .pp-faq-title{margin-bottom:14px!important}}
 
+/* ===== PRODUTO: sem fileira de fotos pequenas; variações logo abaixo da foto ===== */
+#single-product .pp-thumbs{display:none!important}
+#single-product .cv-var-foto-baixo{margin:14px 0 6px;padding:14px;border:1px solid #eee;border-radius:14px;background:#fff}
+@media (max-width:767px){#single-product .cv-var-foto-baixo{margin:12px 0 4px}}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
