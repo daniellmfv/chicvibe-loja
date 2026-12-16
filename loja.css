@@ -918,4 +918,21 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 .cv-var-textos .cv-var-op.on::after{display:none}
 .cv-var-off{opacity:.45}
 
+/* ===== CARDS (computador): botão "Comprar" igual em todos os produtos ===== */
+@media (min-width:768px){
+.js-item-product .item-submit-container{position:relative!important;display:block!important;text-align:center}
+.js-item-product .item-submit-container .js-addtocart:not(.js-addtocart-placeholder){display:block!important;width:112px!important;min-width:0!important;height:32px!important;margin:0 auto!important;padding:0 20px 0 0!important;border:0!important;border-radius:14px!important;background:linear-gradient(135deg,#ff5c00,#ff5c00)!important;color:#fff!important;font-size:14px!important;font-weight:600!important;line-height:32px!important;text-align:center!important;text-decoration:none!important;box-shadow:0 10px 24px rgba(255,122,0,.2)!important}
+.js-item-product .item-submit-container .js-quickshop-bag{position:absolute!important;top:50%!important;left:calc(50% + 24px)!important;right:auto!important;bottom:auto!important;width:13px!important;height:13px!important;margin:0!important;transform:translateY(-50%)!important;pointer-events:none;fill:#fff!important;color:#fff!important}
+.js-item-product .item-actions>.js-quickshop-modal-open{width:112px!important;min-width:0!important;height:32px!important;padding:0!important;gap:6px!important;border-radius:14px!important;font-size:14px!important;font-weight:600!important;line-height:32px!important}
+.js-item-product .item-actions>.js-quickshop-modal-open svg{width:13px!important;height:13px!important}
+}
+/* ===== PRODUTO (celular): "Perguntas frequentes" e link do WhatsApp centralizados ===== */
+@media (max-width:767px){
+#single-product .pp-faq-title{text-align:center!important}
+#single-product .pp-faq .pp-sup{display:table!important;margin-left:auto!important;margin-right:auto!important;text-align:center}
+}
+
+/* ===== MINHA CONTA (celular): sem rodapé ===== */
+@media (max-width:767px){body.cv-conta-pg footer[data-store="footer"],body.cv-conta-pg .js-footer{display:none!important}}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
