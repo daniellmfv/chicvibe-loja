@@ -61,6 +61,7 @@ async function vetor(modelo, buf) {
     let html; try { html = await baixar(LOJA + '/produtos/' + (pg > 1 ? 'page/' + pg + '/' : '')); } catch (e) { break; }
     let novos = 0;
     for (const m of html.matchAll(/href="(?:https?:\/\/[^"\/]+)?(\/produtos\/[^"\/?#]+\/)/g)) {
+      if (/^\/produtos\/page\//.test(m[1])) continue;
       if (!vistos.has(m[1])) { vistos.add(m[1]); urls.push({ loc: LOJA + m[1], imgs: [] }); novos++; }
     }
     if (!novos) break;
@@ -83,7 +84,7 @@ async function vetor(modelo, buf) {
       const doSlider = [...new Set([...corpo.matchAll(/(?:https?:)?\/\/[^"' ]+\/products\/[^"' ]+?-1024-1024\.(?:webp|jpg|jpeg|png)/g)].map(m => m[0]))];
       const fotos = (imgs.length ? imgs : doSlider.length ? doSlider : [(html.match(/<meta[^>]+property="og:image"[^>]+content="([^"]*)"/) || [])[1]]).filter(Boolean)
         .map(u => menor(u.replace(/^http:/, 'https:').replace(/^\/\//, 'https://')));
-      if (!nome || !fotos.length) continue;
+      if (!nome || !fotos.length || !vs.length) continue;
       const i = itens.length;
       itens.push({
         n: nome, u: new URL(loc).pathname, img: fotos[0],
