@@ -1038,4 +1038,15 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 body:has(#shoppingCartPage) #modal-cart,body:has(#shoppingCartPage) .js-modal-overlay[data-modal-id="#modal-cart"],body:has(#shoppingCartPage) .js-alert-added-to-cart{display:none!important}
 body.overflow-none:has(#shoppingCartPage),html.overflow-none:has(#shoppingCartPage){overflow:visible!important;overflow-x:hidden!important}
 
+/* ===== CATEGORIA VAZIA / BUSCA SEM RESULTADO ===== */
+.cv-vazio{max-width:440px;margin:10px auto 30px;padding:34px 24px 28px;border:1px solid #eee;border-radius:20px;background:#fff;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.cv-vazio-ic{display:inline-flex;align-items:center;justify-content:center;width:68px;height:68px;margin-bottom:14px;border-radius:50%;background:#fff3ec;color:#ff5c00}
+.cv-vazio-ic svg{width:32px;height:32px}
+.cv-vazio h2{margin:0 0 8px!important;font-size:19px!important;font-weight:700!important;color:#111!important}
+.cv-vazio p{margin:0 auto 20px!important;max-width:340px;font-size:14px;line-height:1.55;color:#777}
+.cv-vazio-bts{display:flex;flex-direction:column;gap:10px}
+.cv-vazio-bt{display:block;padding:13px 18px;border-radius:12px;background:#ff5c00;color:#fff!important;font-size:14.5px;font-weight:700;text-decoration:none!important;transition:.2s}
+.cv-vazio-bt:hover{filter:brightness(.95)}
+.cv-vazio-bt2{background:#fff;color:#26AA99!important;border:1.5px solid #26AA99}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
