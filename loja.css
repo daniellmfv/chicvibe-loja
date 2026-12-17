@@ -1012,4 +1012,7 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #single-product .js-swiper-product-pagination{position:static!important;min-width:60px;font-size:14px!important;font-weight:600;color:#333;letter-spacing:.05em}
 }
 
+/* ===== CARRINHO: sem "Início . Carrinho de compras" ===== */
+#shoppingCartPage .breadcrumbs{display:none!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
