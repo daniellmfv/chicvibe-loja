@@ -1001,4 +1001,15 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #single-product .pp-info .pp-trust{padding-top:4px!important}
 }
 
+/* ===== PRODUTO (computador): variações abaixo do botão e contador de fotos com setas ===== */
+@media (min-width:768px){
+#single-product .cv-var.cv-var-desk{margin:16px 0 4px!important}
+#single-product .row.d-md-none:has(.js-swiper-product-pagination){display:flex!important;flex-wrap:nowrap;align-items:center;justify-content:center;gap:14px;width:auto;max-width:240px;margin:14px auto 0!important}
+#single-product .row.d-md-none:has(.js-swiper-product-pagination)>*{flex:0 0 auto;width:auto;max-width:none}
+#single-product .js-swiper-product-prev,#single-product .js-swiper-product-next{display:flex!important;align-items:center;justify-content:center;width:38px!important;height:38px!important;margin:0!important;border:1px solid #e5e5e5;border-radius:50%;background:#fff;cursor:pointer;transition:.2s}
+#single-product .js-swiper-product-prev:hover,#single-product .js-swiper-product-next:hover{border-color:#ff5c00;color:#ff5c00}
+#single-product .js-swiper-product-prev.swiper-button-disabled,#single-product .js-swiper-product-next.swiper-button-disabled{opacity:.35;cursor:default}
+#single-product .js-swiper-product-pagination{position:static!important;min-width:60px;font-size:14px!important;font-weight:600;color:#333;letter-spacing:.05em}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
