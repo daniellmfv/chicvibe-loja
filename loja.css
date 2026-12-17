@@ -1106,4 +1106,54 @@ nav.app-bottom-nav a.app-nav-on span,nav.app-bottom-nav a.app-nav-destaque.app-n
 .cv-rod-acc.cv-aberto .cv-rod-seta{transform:rotate(180deg)}
 }
 
+/* ===== BANNERS PROMOCIONAIS (novo visual) ===== */
+.section-banners-home .js-banner:hover{transform:none!important}
+.section-banners-home .textbanner-image{position:relative!important;overflow:hidden!important;border-radius:16px!important;box-shadow:0 6px 22px rgba(0,0,0,.08)!important;transition:box-shadow .35s ease!important}
+.section-banners-home .js-banner:hover .textbanner-image{box-shadow:0 14px 34px rgba(0,0,0,.16)!important}
+.section-banners-home .js-textbanner-image{border-radius:0!important;transition:transform .8s cubic-bezier(.2,.7,.2,1)!important}
+.section-banners-home .js-banner:hover .js-textbanner-image{transform:scale(1.04)!important}
+.section-banners-home .textbanner-image::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.45));pointer-events:none;z-index:1}
+.section-banners-home .textbanner-text.over-image{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;padding:0 22px 22px!important;text-align:left!important;z-index:2!important}
+.section-banners-home .textbanner-paragraph,.section-banners-home .textbanner-paragraph:hover{display:inline-flex!important;align-items:center!important;gap:8px!important;background:#fff!important;color:#111!important;font-size:12px!important;font-weight:600!important;letter-spacing:1.2px!important;text-transform:uppercase!important;padding:10px 18px!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(0,0,0,.15)!important;transition:background .25s,color .25s!important}
+.section-banners-home .textbanner-paragraph::after{content:"→";font-size:14px;line-height:1;transition:transform .25s}
+.section-banners-home .js-banner:hover .textbanner-paragraph{background:#111!important;color:#fff!important}
+.section-banners-home .js-banner:hover .textbanner-paragraph::after{transform:translateX(3px)}
+.cv-ban-dots{display:none}
+@media (max-width:767px){
+.section-banners-home .js-banners-promotional-mobile .js-banner-container{padding-left:0!important;padding-right:0!important}
+.cv-ban-car{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:12px;margin:0!important;padding:4px 16px 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cv-ban-car::-webkit-scrollbar{display:none}
+.cv-ban-car>.js-banner{flex:0 0 82%!important;max-width:82%!important;padding:0!important;margin:0!important;scroll-snap-align:start}
+.section-banners-home .textbanner-image{border-radius:14px!important;box-shadow:0 4px 16px rgba(0,0,0,.1)!important}
+.section-banners-home .textbanner-text.over-image{padding:0 16px 16px!important}
+.section-banners-home .textbanner-paragraph,.section-banners-home .textbanner-paragraph:hover{font-size:11px!important;padding:8px 14px!important;letter-spacing:1px!important}
+.cv-ban-dots{display:flex;justify-content:center;gap:6px;margin:2px 0 8px}
+.cv-ban-dots button{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:#ccc;transition:width .25s,background .25s}
+.cv-ban-dots button.on{width:18px;background:#111}
+}
+
+/* ===== SELOS (Compra segura, Entrega, Parcele, Atendimento) ===== */
+.section-informative-banners{background:#fff!important;padding:24px 0!important}
+.section-informative-banners .js-informative-banners{overflow:visible!important}
+.section-informative-banners .swiper-wrapper{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px;transform:none!important}
+.section-informative-banners .swiper-slide{width:auto!important;margin:0!important;padding:0!important;height:auto!important}
+.section-informative-banners .swiper-slide>.text-center{height:100%;padding:22px 16px 18px;border:1px solid #eee;border-radius:16px;background:#fafafa;transition:border-color .3s,box-shadow .3s,transform .3s}
+.section-informative-banners .swiper-slide:hover>.text-center{border-color:#e2e2e2;box-shadow:0 10px 26px rgba(0,0,0,.07);transform:translateY(-2px)}
+.section-informative-banners .icon-60px,.section-informative-banners .swiper-slide:hover .icon-60px{display:inline-flex!important;align-items:center;justify-content:center;width:56px!important;height:56px!important;margin-bottom:12px!important;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06);filter:none!important}
+.section-informative-banners .service-item-image{width:30px!important;height:30px!important;object-fit:contain}
+.section-informative-banners h3{margin-bottom:4px!important;color:#111!important;font-size:12px!important;font-weight:700!important;letter-spacing:1.2px!important}
+.section-informative-banners p{margin:0!important;color:#666!important;font-size:12px!important;line-height:1.45!important;opacity:1!important}
+.section-informative-banners .js-informative-banners-prev,.section-informative-banners .js-informative-banners-next,.section-informative-banners .text-center.mt-4.d-md-none{display:none!important}
+@media (max-width:767px){
+.section-informative-banners{padding:16px 0 8px!important}
+.section-informative-banners .container{padding-left:16px!important;padding-right:16px!important}
+.section-informative-banners .js-informative-banners{margin-bottom:0!important}
+.section-informative-banners .swiper-wrapper{grid-template-columns:1fr 1fr;gap:10px}
+.section-informative-banners .swiper-slide>.text-center{padding:16px 10px 14px;border-radius:14px}
+.section-informative-banners .icon-60px{width:46px!important;height:46px!important;margin-bottom:8px!important}
+.section-informative-banners .service-item-image{width:24px!important;height:24px!important}
+.section-informative-banners h3{font-size:10.5px!important;letter-spacing:.8px!important}
+.section-informative-banners p{font-size:11px!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
