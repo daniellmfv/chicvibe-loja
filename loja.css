@@ -1081,4 +1081,10 @@ body.overflow-none:has(#shoppingCartPage),html.overflow-none:has(#shoppingCartPa
 .cv3-pag-titulo{color:#8a8a8a!important}
 nav.app-bottom-nav a.app-nav-on span,nav.app-bottom-nav a.app-nav-destaque.app-nav-on span{color:#D14600!important}
 
+/* ===== ACESSIBILIDADE 3: laranja um pouco mais escuro onde há texto branco (faixa do topo e "Ver Coleção") ===== */
+.section-adbar,.js-adbar,.section-adbar .swiper-slide,.js-adbar .swiper-slide{background-color:#D14600!important}
+.section-adbar,.section-adbar *{color:#fff!important}
+.section-banners-home .textbanner-paragraph{background:#D14600!important}
+.section-banners-home .textbanner-paragraph:hover{background:#B83E00!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
