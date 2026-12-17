@@ -1030,4 +1030,8 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #modal-cart .js-cart-item [data-component="line-item.remove"]{padding:2px 0!important;color:#999!important;font-size:12px!important;text-decoration:none!important}
 #modal-cart .js-cart-item [data-component="line-item.remove"]:hover{color:#e03131!important}
 
+/* ===== PRODUTO: variação "Cor" — esconde as bolinhas do tema (ficam só as nossas fotos) ===== */
+#single-product .cv-var-on>.form-label,#single-product .cv-var-on>.js-insta-variant,#single-product .cv-var-on>.btn-variant{display:none!important}
+#single-product .js-product-variants-group.cv-var-on{margin:0!important;padding:0!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
