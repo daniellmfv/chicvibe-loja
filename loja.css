@@ -961,7 +961,7 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 }
 
 /* ===== GARANTIAS: detalhe de cima em preto mais claro + cartões mais para cima ===== */
-.pp-trust .pp-trust-it,.cv-trust-desk .pp-trust-it,.cv-trust-desk .pp-trust-it:first-child{border-top-color:#555!important}
+.pp-trust .pp-trust-it,.cv-trust-desk .pp-trust-it,.cv-trust-desk .pp-trust-it:first-child{border-top-color:#8a8a8a!important}
 @media (max-width:767px){
 #single-product #product_form.js-product-form{margin-top:0!important}
 #single-product #product_form .js-product-variants{margin-bottom:0!important}
