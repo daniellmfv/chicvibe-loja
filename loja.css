@@ -1074,4 +1074,11 @@ body.overflow-none:has(#shoppingCartPage),html.overflow-none:has(#shoppingCartPa
 /* logo: versão sem diamante já pelo CSS (não espera o script; o diamante animado entra por cima) */
 #logo img.logo-img{content:url("https://daniellmfv.github.io/chicvibe-loja/logo-sem-diamante.webp")}
 
+/* ===== ACESSIBILIDADE 2: contraste (rodapé, preço riscado, menu de baixo) ===== */
+.js-item-product .price-compare,.js-item-product .js-compare-price-display{color:#666!important;opacity:1!important}
+[data-store="footer"] .font-smallest{color:#8a8a8a!important}
+.cv3-horario{color:#9a9a9a!important}
+.cv3-pag-titulo{color:#8a8a8a!important}
+nav.app-bottom-nav a.app-nav-on span,nav.app-bottom-nav a.app-nav-destaque.app-nav-on span{color:#D14600!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
