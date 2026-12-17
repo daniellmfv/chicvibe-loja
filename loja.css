@@ -1034,4 +1034,8 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #single-product .cv-var-on>.form-label,#single-product .cv-var-on>.js-insta-variant,#single-product .cv-var-on>.btn-variant{display:none!important}
 #single-product .js-product-variants-group.cv-var-on{margin:0!important;padding:0!important}
 
+/* ===== CARRINHO: na página do carrinho a gaveta lateral nunca abre por cima (evita "2 carrinhos") ===== */
+body:has(#shoppingCartPage) #modal-cart,body:has(#shoppingCartPage) .js-modal-overlay[data-modal-id="#modal-cart"],body:has(#shoppingCartPage) .js-alert-added-to-cart{display:none!important}
+body.overflow-none:has(#shoppingCartPage),html.overflow-none:has(#shoppingCartPage){overflow:visible!important;overflow-x:hidden!important}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
