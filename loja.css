@@ -1136,33 +1136,13 @@ footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:24px!important;p
 .cv-ban-dots button.on{width:18px;background:#111}
 }
 
-/* ===== SELOS (Compra segura, Entrega, Parcele, Atendimento): painel único ===== */
-.section-informative-banners{background:#fff!important;padding:20px 0!important}
-.section-informative-banners .js-informative-banners{overflow:visible!important;margin-bottom:0!important}
-.section-informative-banners .swiper-slide-duplicate{display:none!important}
-.section-informative-banners .swiper-wrapper{display:grid!important;grid-template-columns:repeat(4,1fr);gap:0;transform:none!important;border:1px solid #ececec;border-radius:16px;background:#fff;overflow:hidden}
-.section-informative-banners .swiper-slide{width:auto!important;margin:0!important;padding:0!important;height:auto!important;border-left:1px solid #f0f0f0}
-.section-informative-banners .swiper-slide:first-child{border-left:0}
-.section-informative-banners .swiper-slide>.text-center{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;height:100%;padding:18px;text-align:left!important}
-.section-informative-banners .swiper-slide>.text-center>.icon-60px{grid-row:1 / span 2}
-.section-informative-banners .swiper-slide>.text-center>h3{grid-column:2;align-self:end}
-.section-informative-banners .swiper-slide>.text-center>p{grid-column:2;align-self:start}
-.section-informative-banners .icon-60px,.section-informative-banners .swiper-slide:hover .icon-60px{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;width:auto!important;height:auto!important;margin:0!important;filter:none!important}
-.section-informative-banners .service-item-image{width:28px!important;height:28px!important;object-fit:contain}
-.section-informative-banners h3{margin:0 0 2px!important;color:#111!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:1px!important;line-height:1.3!important}
-.section-informative-banners p{margin:0!important;color:#777!important;font-size:12px!important;line-height:1.4!important;opacity:1!important}
-.section-informative-banners .js-informative-banners-prev,.section-informative-banners .js-informative-banners-next,.section-informative-banners .text-center.mt-4.d-md-none{display:none!important}
+/* ===== SELOS (Compra segura, Entrega, Parcele, Atendimento): fundo preto ===== */
+.section-informative-banners{background:#0e0e0e!important;color:#fff!important;padding:28px 0 18px!important}
+.section-informative-banners h3{color:#fff!important;font-weight:700!important}
+.section-informative-banners p{color:#a8a8a8!important;opacity:1!important}
+.section-informative-banners .swiper-button-prev,.section-informative-banners .swiper-button-next,.section-informative-banners .swiper-button-prev svg,.section-informative-banners .swiper-button-next svg{color:#fff!important;fill:#fff!important}
 @media (max-width:767px){
-.section-informative-banners{padding:12px 0 4px!important}
-.section-informative-banners .container{padding-left:16px!important;padding-right:16px!important}
-.section-informative-banners .swiper-wrapper{grid-template-columns:1fr 1fr;border-radius:14px}
-.section-informative-banners .swiper-slide{border-left:0}
-.section-informative-banners .swiper-slide:not(.swiper-slide-duplicate):nth-child(odd){border-right:1px solid #f0f0f0}
-.section-informative-banners .swiper-slide:not(.swiper-slide-duplicate):nth-child(n+3){border-top:1px solid #f0f0f0}
-.section-informative-banners .swiper-slide>.text-center{column-gap:10px;padding:14px 12px}
-.section-informative-banners .service-item-image{width:24px!important;height:24px!important}
-.section-informative-banners h3{font-size:10px!important;letter-spacing:.6px!important}
-.section-informative-banners p{font-size:10.5px!important;line-height:1.35!important}
+.section-informative-banners{padding:26px 0 14px!important}
 }
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
