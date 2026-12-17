@@ -1136,13 +1136,22 @@ footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:24px!important;p
 .cv-ban-dots button.on{width:18px;background:#111}
 }
 
-/* ===== SELOS (Compra segura, Entrega, Parcele, Atendimento): fundo preto ===== */
-.section-informative-banners{background:#0e0e0e!important;color:#fff!important;padding:28px 0 18px!important}
-.section-informative-banners h3{color:#fff!important;font-weight:700!important}
-.section-informative-banners p{color:#a8a8a8!important;opacity:1!important}
-.section-informative-banners .swiper-button-prev,.section-informative-banners .swiper-button-next,.section-informative-banners .swiper-button-prev svg,.section-informative-banners .swiper-button-next svg{color:#fff!important;fill:#fff!important}
+/* ===== SELOS (Compra segura, Entrega, Parcele, Atendimento): faixa preta minimalista ===== */
+.section-informative-banners{background:#0b0b0b!important;color:#fff!important;padding:30px 0 22px!important;border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c}
+.section-informative-banners .icon-60px,.section-informative-banners .swiper-slide:hover .icon-60px{width:auto!important;height:auto!important;margin-bottom:12px!important;filter:none!important}
+.section-informative-banners .service-item-image{width:26px!important;height:26px!important;object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
+.section-informative-banners h3{margin-bottom:6px!important;color:#fff!important;font-size:11px!important;font-weight:600!important;letter-spacing:2.2px!important;text-transform:uppercase}
+.section-informative-banners h3::after{content:"";display:block;width:18px;height:1px;margin:8px auto 0;background:#D14600}
+.section-informative-banners p{margin:0!important;color:#8c8c8c!important;font-size:12px!important;line-height:1.5!important;letter-spacing:.2px;opacity:1!important}
+.section-informative-banners .swiper-button-prev,.section-informative-banners .swiper-button-next,.section-informative-banners .swiper-button-prev svg,.section-informative-banners .swiper-button-next svg{color:#777!important;fill:#777!important}
+@media (min-width:768px){
+.section-informative-banners{border-radius:14px!important;border:1px solid #1c1c1c!important;padding:34px 0 26px!important}
+.section-informative-banners .swiper-slide{border-left:1px solid #1f1f1f;padding:0 16px!important}
+.section-informative-banners .swiper-slide:first-child{border-left:0}
+}
 @media (max-width:767px){
-.section-informative-banners{padding:26px 0 14px!important}
+.section-informative-banners{padding:28px 0 10px!important}
+.section-informative-banners .mt-4.d-md-none{margin-top:10px!important}
 }
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
