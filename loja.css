@@ -960,4 +960,13 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #single-product h1.js-product-name.cv-tit-aberto{-webkit-line-clamp:unset;line-clamp:unset;display:block!important}
 }
 
+/* ===== GARANTIAS: detalhe de cima em preto mais claro + cartões mais para cima ===== */
+.pp-trust .pp-trust-it,.cv-trust-desk .pp-trust-it,.cv-trust-desk .pp-trust-it:first-child{border-top-color:#555!important}
+@media (max-width:767px){
+#single-product #product_form.js-product-form{margin-top:0!important}
+#single-product #product_form .js-product-variants{margin-bottom:0!important}
+#single-product .pp-info{margin-top:4px!important}
+#single-product .pp-info .pp-trust{padding-top:4px!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
