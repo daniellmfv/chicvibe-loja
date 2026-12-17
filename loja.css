@@ -1049,4 +1049,20 @@ body.overflow-none:has(#shoppingCartPage),html.overflow-none:has(#shoppingCartPa
 .cv-vazio-bt:hover{filter:brightness(.95)}
 .cv-vazio-bt2{background:#fff;color:#26AA99!important;border:1.5px solid #26AA99}
 
+/* ===== VISTOS RECENTEMENTE ===== */
+.cv-vistos{padding:22px 0 26px;background:#fff}
+.cv-vistos-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cv-vistos h2{margin:0!important;font-size:18px!important;font-weight:700!important;color:#111!important}
+.cv-vistos-limpar{border:0;background:none;padding:4px 2px;color:#999;font-size:12.5px;cursor:pointer}
+.cv-vistos-limpar:hover{color:#ff5c00}
+.cv-vistos-lista{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.cv-vistos-lista::-webkit-scrollbar{display:none}
+.cv-vistos-it{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;padding:8px;border:1px solid #eee;border-radius:14px;background:#fff;text-decoration:none!important;color:#222!important;transition:.2s}
+.cv-vistos-it:hover{border-color:#ffd2b8;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.cv-vistos-img{display:block;aspect-ratio:1/1;margin-bottom:8px;border-radius:10px;overflow:hidden;background:#f4f4f4}
+.cv-vistos-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-vistos-nome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12.5px;line-height:1.35;min-height:2.7em}
+.cv-vistos-preco{margin-top:5px;font-size:14px;font-weight:600;color:#111}
+@media (min-width:768px){.cv-vistos{padding:34px 0 40px}.cv-vistos h2{font-size:22px!important}.cv-vistos-it{flex-basis:170px;padding:10px}.cv-vistos-nome{font-size:13.5px}}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
