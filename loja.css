@@ -954,4 +954,10 @@ body.template-product footer[data-store="footer"],body.cv-prod-pg footer[data-st
 #single-product #product_form .row.mb-4:has(.js-buy-button-container){display:none!important}
 }
 
+/* ===== PRODUTO (celular): título menor, premium, abreviado em 2 linhas (toque para ver tudo) ===== */
+@media (max-width:767px){
+#single-product h1.js-product-name{font-size:16px!important;font-weight:500!important;line-height:1.4!important;letter-spacing:.1px!important;color:#1a1a1a!important;margin:2px 0 10px!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#single-product h1.js-product-name.cv-tit-aberto{-webkit-line-clamp:unset;line-clamp:unset;display:block!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
