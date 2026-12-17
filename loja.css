@@ -1094,45 +1094,16 @@ nav.app-bottom-nav a.app-nav-on span,nav.app-bottom-nav a.app-nav-destaque.app-n
 
 :root{--button-background:#D14600!important;--accent-color:#D14600!important}
 
-/* ===== RODAPÉ MINIMALISTA (só celular) ===== */
-.cv-rod-seta,.cv-rod-cab{display:none}
+/* ===== RODAPÉ (celular): Categorias e Ajuda abrem ao tocar ===== */
+.cv-rod-seta{display:none}
 @media (max-width:767px){
-footer[data-store="footer"].cv-rod-cel{background:#0e0e0e!important}
-.cv-rod-cel .container{padding-top:36px!important;padding-left:24px!important;padding-right:24px!important}
-.cv-rod-cel .footer-logo-img{max-width:130px!important;margin-bottom:0!important}
-.cv-rod-cel>.container>.mb-4.pb-2{margin-bottom:8px!important;padding-bottom:0!important}
-.cv-rod-cab{display:block;margin:0 0 28px;text-align:center}
-.cv-rod-frase{margin:0!important;color:#777;font-size:12px;letter-spacing:.08em}
-.cv-rod-cel .cv3-grid{gap:0!important;margin-bottom:30px!important;border-top:1px solid #1f1f1f;padding:0!important;max-width:none!important}
-.cv-rod-cel .cv3-col{flex:0 0 auto!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:0!important;border:0!important;border-bottom:1px solid #1f1f1f!important;text-align:left}
-.cv-rod-cel .cv3-col h2.cv3-tit,.cv-rod-cel .cv3-col h4{display:flex!important;align-items:center!important;justify-content:space-between;margin:0!important;padding:17px 0!important;font-size:11px!important;font-weight:600!important;letter-spacing:2.5px!important;color:#ddd!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.cv-rod-cel .cv3-col h2.cv3-tit::after,.cv-rod-cel .cv3-col h4::after,.cv-rod-cel .cv3-col h2.cv3-tit::before,.cv-rod-cel .cv3-col h4::before{display:none!important}
-.cv-rod-seta{display:inline-flex;width:16px;height:16px;color:#777;transition:transform .25s ease}
-.cv-rod-seta svg{width:16px;height:16px}
+.cv-rod-acc{flex:0 0 auto!important}
+.cv-rod-acc h2.cv3-tit,.cv-rod-acc h4{cursor:pointer;margin-bottom:0!important;padding-right:30px!important;-webkit-tap-highlight-color:transparent}
+.cv-rod-seta{display:inline-flex;position:absolute;right:0;top:50%;margin-top:-16px;width:18px;height:18px;color:#D14600;transition:transform .25s ease}
+.cv-rod-seta svg{width:18px;height:18px}
 .cv-rod-acc .cv-rod-links{display:block;overflow:hidden;max-height:0;transition:max-height .35s ease,padding .35s ease}
-.cv-rod-acc.cv-aberto .cv-rod-links{max-height:600px;padding-bottom:10px}
+.cv-rod-acc.cv-aberto .cv-rod-links{max-height:600px;padding-top:14px}
 .cv-rod-acc.cv-aberto .cv-rod-seta{transform:rotate(180deg)}
-.cv-rod-cel .cv3-col a{padding:8px 0!important;font-size:14px!important;color:#9a9a9a!important}
-.cv-rod-cel .cv3-col a:hover{padding-left:0!important;color:#fff!important}
-.cv-rod-atend{padding-bottom:16px!important}
-.cv-rod-atend h2.cv3-tit{cursor:default!important}
-.cv-rod-atend .cv3-contact{gap:12px!important;padding:2px 0!important;align-items:center!important}
-.cv-rod-cel .cv3-contact-icon{display:inline-flex!important;width:18px!important;height:auto!important;min-width:0!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;justify-content:center;font-size:14px!important;filter:grayscale(1)!important;opacity:.55!important}
-.cv-rod-atend .cv3-contact a{color:#a8a8a8!important}
-.cv-rod-cel .cv3-horario{margin:10px 0 0!important;padding:0!important;border:0!important;background:none!important;color:#777!important;font-size:12.5px!important;text-align:left}
-.cv-rod-cel .cv3-horario strong{display:block;margin-bottom:2px;color:#a8a8a8!important;font-weight:500!important;filter:grayscale(1)}
-.cv-rod-cel .js-newsletter{margin:0 0 30px;padding:0;border:0;background:none;text-align:left}
-.cv-rod-nl-tit{margin:0 0 10px!important;color:#ddd;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase}
-.cv-rod-cel .js-newsletter .input-append{display:flex!important;align-items:center;gap:0;padding:0;border:0;border-bottom:1px solid #3a3a3a;border-radius:0;background:none}
-.cv-rod-cel .js-newsletter .form-group{flex:1;margin:0!important}
-.cv-rod-cel .js-newsletter input[type=email]{width:100%;height:44px;padding:0!important;border:0!important;background:transparent!important;color:#fff!important;font-size:14px!important;box-shadow:none!important}
-.cv-rod-cel .js-newsletter input[type=email]::placeholder{color:#666}
-.cv-rod-cel .js-newsletter .newsletter-btn{position:static!important;flex:0 0 auto;height:44px;padding:0 0 0 12px!important;border:0!important;border-radius:0!important;background:none!important;color:#ddd!important;font-size:12px!important;font-weight:600!important;letter-spacing:1.5px!important;text-transform:uppercase;text-decoration:none!important}
-.cv-rod-cel .cv3-pag-titulo{margin-bottom:12px!important;font-size:10px!important;letter-spacing:2.5px!important;color:#777!important}
-.cv-rod-cel .footer-payments-shipping-logos{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px}
-.cv-rod-cel .footer-payments-shipping-logos img{height:24px!important;width:auto!important;margin:0!important}
-.cv-rod-cel .font-smallest{margin-top:22px!important;padding-top:16px;border-top:1px solid #1f1f1f;font-size:10.5px!important;letter-spacing:.5px!important;color:#777!important;text-align:center}
-.cv-rod-cel .powered-by-logo{opacity:.4}
 }
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
