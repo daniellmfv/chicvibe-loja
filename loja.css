@@ -1100,7 +1100,7 @@ nav.app-bottom-nav a.app-nav-on span,nav.app-bottom-nav a.app-nav-destaque.app-n
 footer[data-store="footer"]{margin-top:24px!important;padding-top:0!important;padding-bottom:calc(86px + env(safe-area-inset-bottom))!important}
 footer[data-store="footer"]>.container,[data-store="footer"] .container{padding-top:26px!important}
 footer[data-store="footer"] .footer-logo-img{margin-bottom:0!important}
-footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:14px!important;padding-bottom:0!important}
+footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:24px!important;padding-bottom:0!important}
 .cv-rod-acc{flex:0 0 auto!important}
 .cv-rod-acc h2.cv3-tit,.cv-rod-acc h4{cursor:pointer;margin-bottom:0!important;padding-right:30px!important;-webkit-tap-highlight-color:transparent}
 .cv-rod-seta{display:inline-flex;position:absolute;right:0;top:50%;margin-top:-16px;width:18px;height:18px;color:#D14600;transition:transform .25s ease}
