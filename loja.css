@@ -1417,7 +1417,7 @@ section.page-header.cv-appbar,#shoppingCartPage section.page-header.cv-appbar{po
 @media (max-width:767px){
 body.template-home{overflow-x:clip}
 /* busca sempre visível: campo cinza, lupa à esquerda e câmera à direita */
-.template-home .js-search-utility{padding-top:4px!important;margin-top:6px!important}
+.template-home .js-search-utility{padding-top:4px!important}
 .template-home .js-search-utility .search-input,.template-home .js-search-utility input[type="search"]{height:44px!important;padding:0 52px 0 44px!important;border:0!important;border-radius:12px!important;background:#f1f1f3!important;font-size:15px!important;color:#111!important;box-shadow:none!important}
 .template-home .js-search-utility .search-input:focus{border-color:#ff5b00!important;box-shadow:0 0 0 3px rgba(255,91,0,.22)!important}
 .template-home .js-search-utility .search-input::placeholder{color:#8a8a8e!important}
@@ -1439,29 +1439,9 @@ body.template-home{overflow-x:clip}
 .cv-sl-dots button{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:#d2d2d6;transition:width .25s,background .25s}
 .cv-sl-dots button.on{width:18px;background:#111}
 
-/* categorias: título + fotos em quadrados arredondados com rolagem lateral */
-.cv-cats-app{margin-top:10px!important;padding-top:0!important}
-.cv-cats-app .container{padding-left:0!important;padding-right:0!important}
-.cv-cats-tit{display:flex;justify-content:space-between;align-items:baseline;padding:8px 14px 12px}
-.cv-cats-tit h2{margin:0!important;font-size:16px!important;font-weight:700!important;letter-spacing:.1px;text-transform:none!important;color:#111}
-.cv-cats-tit a{font-size:13px;color:#ff5b00!important;font-weight:500;text-decoration:none!important}
-.cv-cats-app .js-swiper-categories{overflow:visible!important}
-.cv-cats-app .swiper-wrapper{display:flex!important;gap:12px;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 14px 14px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.cv-cats-app .swiper-wrapper::-webkit-scrollbar{display:none}
-.cv-cats-app .swiper-slide{flex:0 0 76px!important;width:76px!important;margin:0!important;scroll-snap-align:start}
-.cv-cats-app .home-category{width:76px!important}
-.cv-cats-app .home-category-image{width:76px!important;height:76px!important;margin:0!important;border-radius:18px!important;background:#f4f4f6}
-.cv-cats-app .home-category-image img{width:76px!important;height:76px!important;object-fit:cover;border-radius:18px!important;opacity:1!important}
-.cv-cats-app .home-category-name{bottom:-24px!important;padding:0!important;font-size:12px!important;font-weight:500!important;color:#333!important;text-transform:lowercase!important;letter-spacing:0!important;line-height:1.15!important;white-space:nowrap}
-.cv-cats-app .home-category-name::first-letter{text-transform:uppercase}
-.cv-cats-app .swiper-button-prev,.cv-cats-app .swiper-button-next,.cv-cats-app .swiper-pagination{display:none!important}
-.cv-cats-app .swiper-wrapper{scroll-padding-left:14px;scroll-padding-right:14px;padding-bottom:6px!important}
-.cv-cats-app .home-category-image{--cv-zoom:2.02;border-radius:12px!important;background:#fff!important;box-shadow:none!important;border:0!important;overflow:hidden!important}
-.cv-cats-app .home-category-image img{position:static!important;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;object-fit:cover!important;padding:0!important;border-radius:0!important;transform:scale(var(--cv-zoom))!important;transform-origin:50% 50%}
-.cv-cats-app .home-category-name{position:static!important;display:block!important;margin:7px -8px 0!important;overflow:visible!important;text-overflow:clip!important;width:auto!important;transform:none!important}
-.cv-cats-app,.cv-cats-app .js-swiper-categories{margin-bottom:0!important;padding-bottom:0!important}
-.cv-cats-app .container>.text-center.mt-4{display:none!important}
-.cv-cats-app+section,.cv-cats-app+div+section{margin-top:4px!important;padding-top:10px!important}
+/* logo um pouco mais para cima, longe da busca */
+.template-home .js-logo-container{transform:translateY(-6px)}
+.template-home .js-search-utility{margin-top:10px!important}
 }
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
