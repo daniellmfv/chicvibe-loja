@@ -1444,4 +1444,13 @@ body.template-home{overflow-x:clip}
 .template-home .js-search-utility{margin-top:10px!important}
 }
 
+/* ===== CATEGORIAS (celular): mais próximas, rolagem lateral simples ===== */
+@media (max-width:767px){
+.section-categories-home .cv-cats-perto{overflow:visible!important}
+.section-categories-home .cv-cats-perto .swiper-wrapper{display:flex!important;gap:14px;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 14px!important;scroll-padding-left:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.section-categories-home .cv-cats-perto .swiper-wrapper::-webkit-scrollbar{display:none}
+.section-categories-home .cv-cats-perto .swiper-slide{flex:0 0 auto!important;margin:0!important}
+.section-categories-home .cv-cats-perto~.swiper-button-prev,.section-categories-home .cv-cats-perto~.swiper-button-next,.section-categories-home .cv-cats-perto .swiper-button-prev,.section-categories-home .cv-cats-perto .swiper-button-next{display:none!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
