@@ -1387,4 +1387,9 @@ body.cv-rt-pg [data-store="page-title"],body.cv-rt-pg section.user-content{displ
 .cv-rt-wbox.pronto .cv-rt-load{display:none}
 .cv-rt-widget,.cv-rt-widget iframe{width:100%!important;border:0!important;display:block}
 
+/* ===== CABEÇALHO (celular): só na página inicial ===== */
+@media (max-width:767px){
+body:not(.template-home) .js-head-main,body:not(.template-home) .section-adbar{display:none!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
