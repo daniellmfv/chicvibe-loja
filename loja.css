@@ -1166,9 +1166,10 @@ footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:24px!important;p
 .cv-fav-btn.on svg{fill:#E53935;stroke:#E53935}
 .cv-fav-btn.pulso svg{animation:cvFavPulso .45s ease}
 @keyframes cvFavPulso{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-.cv-bb-fav{background:#fff!important;color:#333!important;border-right:1px solid #eee!important}
-.cv-bb-fav svg{width:22px!important;height:22px!important;stroke:#333}
-.cv-bb-fav.on{color:#E53935!important}
+.cv-bb-fav{background:#E53935!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.35)!important}
+.cv-bb-fav svg{width:22px!important;height:22px!important;fill:none!important;stroke:#fff!important}
+.cv-bb-fav.on{color:#fff!important}
+.cv-bb-fav.on svg{fill:#fff!important;stroke:#fff!important}
 .cv-bb-fav+.cv-bb-ic{border-left:0!important}
 .cv-buybar.cv-bb-com-fav .cv-bb-ic{flex-basis:17%!important}
 .cv-fav-desk{display:none}
