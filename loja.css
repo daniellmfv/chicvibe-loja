@@ -1228,10 +1228,13 @@ body.cv-conta-pg .cv-user,body.cv-conta-pg .cv-nav{display:none!important}
 .cv-ap-promo strong{display:block;font-size:16px;font-weight:700}
 .cv-ap-promo small{display:block;margin-top:1px;color:#c0662f;font-size:12px}
 .cv-ap-promo svg{width:20px;height:20px;fill:none;stroke:#B83E00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cv-ap-atalhos{display:grid;grid-template-columns:repeat(5,1fr);margin:10px 18px 0;padding:14px 4px 12px;border-radius:14px;background:#fff}
+.cv-ap-atalhos{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 18px 0;padding:14px 4px 12px;border-radius:14px;background:#fff}
 .cv-ap-at{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:#444!important;font-size:12px;text-decoration:none!important}
 .cv-ap-at svg{width:28px;height:28px;fill:#ff5b00;stroke:none}
 .cv-ap-at:first-child svg{fill:#E53935}
+.cv-ap-at[href="/#vistos"] svg{fill:#2F80ED}
+.cv-ap-at[href*="rastreamento"] svg{fill:#ff5b00}
+.cv-ap-at svg.cv-zap-of{width:28px;height:28px;transform:scale(1.08)}
 .cv-ap-at .cv-fav-cont{position:absolute;top:-5px;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#E53935;color:#fff;font-size:10px;font-style:normal;font-weight:700;line-height:17px;text-align:center}
 /* Minhas compras como no aplicativo */
 body.cv-conta-pg .cv-tabs-card{margin:0 0 10px!important;padding:14px 12px 12px!important;border-radius:14px!important;box-shadow:none!important}
