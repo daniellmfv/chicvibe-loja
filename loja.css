@@ -1160,4 +1160,83 @@ footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:24px!important;p
 #single-product h1.js-product-name.cv-tit-foto+.cv-var{margin-top:8px!important}
 }
 
+/* ===== FAVORITOS ===== */
+.cv-fav-btn{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cv-fav-btn svg{pointer-events:none;width:18px;height:18px;fill:none;stroke:#222;stroke-width:1.8;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.cv-fav-btn.on svg{fill:#E53935;stroke:#E53935}
+.cv-fav-btn.pulso svg{animation:cvFavPulso .45s ease}
+@keyframes cvFavPulso{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.cv-fav-card{position:absolute!important;top:8px;right:8px;z-index:100;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.cv-fav-prod{position:absolute!important;top:12px;right:12px;z-index:20;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 3px 12px rgba(0,0,0,.14)}
+.cv-fav-prod svg{width:22px;height:22px}
+.cv-fav-toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:2147483600;display:flex;align-items:center;gap:14px;max-width:calc(100% - 32px);padding:11px 14px 11px 18px;border-radius:12px;background:#1a1a1a;color:#fff;font-size:13.5px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .25s,transform .25s}
+html.cv-fav-aberta .cv-fav-toast{opacity:0!important;pointer-events:none!important}
+.cv-fav-toast span{white-space:nowrap}
+.cv-fav-toast.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.cv-fav-toast button{padding:0;border:0;background:none;color:#ff9a5c;font-size:13px;font-weight:700;white-space:nowrap}
+@media (min-width:768px){.cv-fav-toast{bottom:28px}}
+html.cv-fav-aberta,html.cv-fav-aberta body{overflow:hidden!important}
+.cv-fav-tela{position:fixed;inset:0;z-index:2147483500;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.cv-fav-tela.on{opacity:1;pointer-events:auto}
+.cv-fav-painel{position:absolute;top:0;right:0;bottom:0;width:100%;max-width:460px;overflow-y:auto;background:#f6f6f6;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.cv-fav-tela.on .cv-fav-painel{transform:none}
+.cv-fav-topo{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:#fff;border-bottom:1px solid #eee}
+.cv-fav-topo h2{flex:1;margin:0!important;font-size:17px!important;font-weight:600!important;color:#111!important}
+.cv-fav-n{min-width:24px;padding:2px 8px;border-radius:99px;background:#f1f1f1;color:#555;font-size:12px;font-weight:600;text-align:center}
+.cv-fav-fechar{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:#f4f4f4}
+.cv-fav-fechar svg{width:20px;height:20px;fill:none;stroke:#111;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv-fav-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.cv-fav-it{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:#fff;color:#111!important;text-decoration:none!important;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.cv-fav-img{position:relative;display:block;aspect-ratio:1/1;background:#f2f2f2}
+.cv-fav-img img{width:100%;height:100%;object-fit:cover;display:block;font-size:0;color:transparent}
+.cv-fav-rem{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.cv-fav-rem svg{width:17px;height:17px;fill:#E53935;stroke:#E53935;stroke-width:1.8}
+.cv-fav-nome{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:10px 10px 4px;font-size:12.5px;line-height:1.35;color:#333}
+.cv-fav-preco{margin:0 10px 12px;font-size:14px;font-weight:600;color:#111}
+.cv-fav-vazio{display:flex;flex-direction:column;align-items:center;gap:6px;padding:70px 30px;text-align:center}
+.cv-fav-vazio>span svg{width:52px;height:52px;fill:none;stroke:#ccc;stroke-width:1.4}
+.cv-fav-vazio strong{margin-top:8px;font-size:16px;color:#222}
+.cv-fav-vazio p{margin:0 0 14px!important;font-size:13px;color:#888}
+.cv-fav-vazio a{padding:11px 26px;border-radius:99px;background:#111;color:#fff!important;font-size:13.5px;font-weight:600;text-decoration:none!important}
+
+/* ===== CONTA no celular: estilo aplicativo ===== */
+.cv-ap,.cv-ap-voltar{display:none}
+.cv-nav .cv-nav-fav svg{width:20px;height:20px;fill:#E53935}
+.cv-nav .cv-nav-fav .cv-fav-cont{margin-left:auto;padding:1px 7px;border-radius:99px;background:#fdecea;color:#C62828;font-size:11px;font-style:normal;font-weight:700}
+@media (max-width:767px){
+body.cv-conta-pg{background:#f4f4f4!important}
+body.cv-conta-pg .cv-side{padding:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0 calc(50% - 50vw) 10px!important;width:100vw!important;max-width:100vw!important}
+body.cv-conta-pg .cv-user,body.cv-conta-pg .cv-nav{display:none!important}
+.cv-ap{display:block}
+.cv-ap-topo{display:flex;align-items:center;gap:14px;padding:calc(22px + env(safe-area-inset-top)) 18px 16px;background:#fff}
+.cv-ap-av{flex:0 0 62px;display:inline-flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#2b2b2b,#111);color:#fff;font-size:25px;font-weight:600;box-shadow:0 0 0 3px #fff,0 0 0 4px #e9e9e9}
+.cv-ap-id{flex:1;min-width:0}
+.cv-ap-id strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:19px;font-weight:600;color:#111}
+.cv-ap-end{display:inline-flex;align-items:center;gap:3px;margin-top:3px;padding:0;border:0;background:none;color:#777;font-size:13.5px}
+.cv-ap-end svg{width:15px;height:15px;fill:none;stroke:#999;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cv-ap-conf{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid #ddd;border-radius:99px;background:#fff;color:#333;font-size:13px}
+.cv-ap-conf svg{width:17px;height:17px;fill:none;stroke:#777;stroke-width:1.7}
+.cv-ap-promo{display:flex;align-items:center;justify-content:space-between;margin:10px 18px 0;padding:14px 16px;border-radius:14px;background:linear-gradient(90deg,#fff1e8,#fde3d3);color:#B83E00!important;text-decoration:none!important}
+.cv-ap-promo strong{display:block;font-size:16px;font-weight:700}
+.cv-ap-promo small{display:block;margin-top:1px;color:#c0662f;font-size:12px}
+.cv-ap-promo svg{width:20px;height:20px;fill:none;stroke:#B83E00;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv-ap-atalhos{display:grid;grid-template-columns:repeat(5,1fr);margin:10px 18px 0;padding:14px 4px 12px;border-radius:14px;background:#fff}
+.cv-ap-at{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:#444!important;font-size:12px;text-decoration:none!important}
+.cv-ap-at svg{width:28px;height:28px;fill:#D14600;stroke:none}
+.cv-ap-at:first-child svg{fill:#E53935}
+.cv-ap-at .cv-fav-cont{position:absolute;top:-5px;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#E53935;color:#fff;font-size:10px;font-style:normal;font-weight:700;line-height:17px;text-align:center}
+/* Minhas compras como no aplicativo */
+body.cv-conta-pg .cv-tabs-card{margin:0 0 10px!important;padding:14px 12px 12px!important;border-radius:14px!important;box-shadow:none!important}
+body.cv-conta-pg .cv-tabs-card .cv-head-row{display:flex!important;align-items:center;gap:8px;margin-bottom:12px!important}
+body.cv-conta-pg .cv-tabs-card .cv-head-row h2{margin:0!important;font-size:16px!important;font-weight:600!important;color:#111!important;white-space:nowrap}
+.cv-ap-gar{display:inline-flex;align-items:center;gap:4px;min-width:0;padding-left:9px;border-left:1px solid #ddd;color:#1f9d55;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-ap-gar svg{flex:0 0 16px;width:16px;height:16px;fill:#1f9d55;stroke:#fff;stroke-width:1.6}
+body.cv-conta-pg .cv-hist{display:inline-flex!important;align-items:center;margin-left:auto!important;color:#999!important;font-size:13px!important;font-weight:400!important}
+body.cv-conta-pg .cv-hist svg{width:15px;height:15px;fill:none;stroke:#bbb;stroke-width:2}
+body.cv-conta-pg .cv-tab .cv-lb{color:#555!important;font-size:11.5px!important}
+body.cv-conta-pg .cv-tab .cv-ic svg{stroke:#777!important;stroke-width:1.4!important}
+.cv-ap-voltar{display:inline-flex;align-items:center;gap:4px;margin:12px 0 10px;padding:8px 14px 8px 8px;border:0;border-radius:99px;background:#fff;color:#333;font-size:13.5px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cv-ap-voltar svg{width:18px;height:18px;fill:none;stroke:#333;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
