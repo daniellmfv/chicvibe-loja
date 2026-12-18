@@ -1458,14 +1458,17 @@ body.template-home{overflow-x:clip}
 @media (min-width:768px){
 .js-nav-logo-bar{align-items:center!important}
 .js-nav-logo-bar>.js-search-utility,.js-nav-logo-bar>.js-utility-col,.js-nav-logo-bar>.js-logo-container{align-self:center!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
-.js-search-utility>span,.js-search-utility .search-form,.js-search-utility .form-group{display:flex!important;align-items:center;margin:0!important;padding:0!important;width:100%}
+.js-search-utility>span.position-relative,.js-search-utility .search-form,.js-search-utility .form-group{display:flex!important;align-items:center;margin:0!important;padding:0!important;width:100%}
 .js-search-utility .search-input,.js-search-utility input[type="search"]{height:44px!important;background:#fff!important;color:#111!important;border:1px solid #fff!important;box-shadow:none!important}
 .js-search-utility .search-input::placeholder{color:#8a8a8e!important}
 .js-search-utility .search-input:focus{border-color:#ff5b00!important;box-shadow:0 0 0 3px rgba(255,91,0,.3)!important}
 .js-search-utility .search-submit-btn{color:#555!important}
 .js-search-utility .search-submit-btn svg{fill:#555!important}
 .js-search-utility .cv-busca-cam{color:#888!important}
-.js-nav-logo-bar .js-utility-col{display:flex!important;align-items:center!important;gap:6px}
+.js-nav-logo-bar{flex-wrap:nowrap!important;gap:24px!important}
+.js-nav-logo-bar>.js-logo-container{flex:0 0 auto!important}
+.js-nav-logo-bar>.js-search-utility{flex:1 1 auto!important;min-width:0!important;max-width:560px!important;width:auto!important}
+.js-nav-logo-bar>.js-utility-col:not(.d-md-none):not(.js-search-utility){display:flex!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;align-items:center!important;gap:6px}
 .cv-rastrear-wrap{display:inline-flex!important;align-items:center}
 .cv-rastrear{color:#fff!important}
 .cv-rastrear-ic,.cv-rastrear-ic *{fill:none!important;stroke:currentColor!important}
