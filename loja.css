@@ -1455,6 +1455,13 @@ body.template-home{overflow-x:clip}
 .cv-cats-app .home-category-name{bottom:-24px!important;padding:0!important;font-size:12px!important;font-weight:500!important;color:#333!important;text-transform:lowercase!important;letter-spacing:0!important;line-height:1.15!important;white-space:nowrap}
 .cv-cats-app .home-category-name::first-letter{text-transform:uppercase}
 .cv-cats-app .swiper-button-prev,.cv-cats-app .swiper-button-next,.cv-cats-app .swiper-pagination{display:none!important}
+.cv-cats-app .swiper-wrapper{scroll-padding-left:14px;scroll-padding-right:14px;padding-bottom:6px!important}
+.cv-cats-app .home-category-image{background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid #f0f0f2}
+.cv-cats-app .home-category-image img{position:static!important;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;object-fit:contain!important;padding:6px;transform:none!important}
+.cv-cats-app .home-category-name{left:-8px!important;right:-8px!important;overflow:visible!important;text-overflow:clip!important;width:auto!important}
+.cv-cats-app,.cv-cats-app .js-swiper-categories{margin-bottom:0!important;padding-bottom:0!important}
+.cv-cats-app .container>.text-center.mt-4{display:none!important}
+.cv-cats-app+section,.cv-cats-app+div+section{margin-top:4px!important;padding-top:10px!important}
 }
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
