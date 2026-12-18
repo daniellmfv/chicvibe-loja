@@ -1154,4 +1154,10 @@ footer[data-store="footer"]>.container>.mb-4.pb-2{margin-bottom:24px!important;p
 .section-informative-banners .mt-4.d-md-none{margin-top:10px!important}
 }
 
+/* ===== PRODUTO (celular): título logo abaixo da foto ===== */
+@media (max-width:767px){
+#single-product h1.js-product-name.cv-tit-foto{margin:14px 0 4px!important;padding:0 2px!important}
+#single-product h1.js-product-name.cv-tit-foto+.cv-var{margin-top:8px!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
