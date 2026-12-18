@@ -1450,6 +1450,7 @@ body.template-home{overflow-x:clip}
 .section-categories-home .cv-cats-perto .swiper-wrapper{display:flex!important;gap:14px;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 14px!important;scroll-padding-left:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .section-categories-home .cv-cats-perto .swiper-wrapper::-webkit-scrollbar{display:none}
 .section-categories-home .cv-cats-perto .swiper-slide{flex:0 0 auto!important;margin:0!important}
+.cv-cats-perto-sec .swiper-button-prev,.cv-cats-perto-sec .swiper-button-next,.cv-cats-perto-sec .swiper-pagination{display:none!important}
 .section-categories-home .cv-cats-perto~.swiper-button-prev,.section-categories-home .cv-cats-perto~.swiper-button-next,.section-categories-home .cv-cats-perto .swiper-button-prev,.section-categories-home .cv-cats-perto .swiper-button-next{display:none!important}
 }
 
