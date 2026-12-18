@@ -1378,4 +1378,10 @@ body.cv-rt-pg [data-store="page-title"],body.cv-rt-pg section.user-content{displ
 .cv-rt-res-topo{flex-wrap:wrap}
 }
 
+/* ===== RASTREIO: reserva com o widget gratuito ===== */
+.cv-rt-wbox{position:relative;min-height:220px;border-radius:14px;overflow:hidden;background:#fafafa}
+.cv-rt-wbox .cv-rt-load{display:flex;position:absolute;inset:0;align-items:center;justify-content:center;gap:10px;z-index:1;background:#fafafa}
+.cv-rt-wbox.pronto .cv-rt-load{display:none}
+.cv-rt-widget,.cv-rt-widget iframe{width:100%!important;border:0!important;display:block}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */

@@ -2,6 +2,9 @@
 // Busca o rastreio no Cainiao (AliExpress) e, se não achar, na API oficial do 17TRACK
 // (Correios, China Post e outras). Devolve em formato simples para a página da loja.
 // A chave do 17TRACK fica guardada no Supabase como secret com o nome TRACK17_KEY (nunca no código).
+// Proteção da cota do 17TRACK (200 únicos): só códigos no formato dos Correios internacionais,
+// no máximo 3 códigos novos por visitante por dia e 25 no total por dia. Os códigos já cadastrados
+// ficam na tabela rastreio_registros e não gastam cota de novo. Fora disso, a página usa o widget gratuito.
 // No painel do Supabase, deixe "Verify JWT" (Enforce JWT verification) DESLIGADO para esta função.
 
 const CORS = {
@@ -119,20 +122,59 @@ function dados17(item: Record<string, any>) {
   };
 }
 
-async function track17(codigo: string) {
+const LIM_IP = 3, LIM_DIA = 25;
+const SB_URL = Deno.env.get("SUPABASE_URL") || "";
+const SB_SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+
+async function db(caminho: string, init: RequestInit = {}) {
+  return await fetch(`${SB_URL}/rest/v1/${caminho}`, {
+    ...init,
+    headers: { apikey: SB_SRV, Authorization: `Bearer ${SB_SRV}`, "Content-Type": "application/json", ...(init.headers || {}) },
+  });
+}
+async function jaRegistrado(codigo: string) {
+  const r = await db(`rastreio_registros?codigo=eq.${encodeURIComponent(codigo)}&select=codigo`);
+  if (!r.ok) throw new Error("tabela");
+  const j = await r.json();
+  return Array.isArray(j) && j.length > 0;
+}
+async function contar(filtro: string) {
+  const r = await db(`rastreio_registros?${filtro}&select=codigo`, { headers: { Prefer: "count=exact", Range: "0-0" } });
+  const cr = r.headers.get("content-range") || "*/0";
+  return Number(cr.split("/")[1] || 0);
+}
+async function hashIP(ip: string) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("chicvibe:" + ip));
+  return Array.from(new Uint8Array(d)).slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function track17(codigo: string, ip: string) {
   const chave = Deno.env.get("TRACK17_KEY");
-  if (!chave) return null;
+  if (!chave || !SB_URL || !SB_SRV) return { widget: true, motivo: "sem_config" };
   const pega = async () => {
     const j = await chama17("gettrackinfo", [{ number: codigo }], chave);
     const ac = j && j.data && Array.isArray(j.data.accepted) ? j.data.accepted[0] : null;
     return ac ? dados17(ac) : null;
   };
-  let d = await pega();
-  if (d && d.eventos.length) return d;
-  // ainda não cadastrado no 17TRACK: cadastra e tenta de novo (a 1ª busca pode levar alguns segundos)
-  await chama17("register", [{ number: codigo }], chave);
-  await new Promise((r) => setTimeout(r, 3500));
-  d = await pega();
+  let registrado = false;
+  try { registrado = await jaRegistrado(codigo); } catch (_e) { return { widget: true, motivo: "sem_tabela" }; }
+  if (!registrado) {
+    const desde = new Date(Date.now() - 864e5).toISOString();
+    const quem = await hashIP(ip);
+    const [porIP, total] = await Promise.all([
+      contar(`ip=eq.${quem}&criado=gte.${encodeURIComponent(desde)}`),
+      contar(`criado=gte.${encodeURIComponent(desde)}`),
+    ]);
+    if (porIP >= LIM_IP || total >= LIM_DIA) return { widget: true, motivo: "limite" };
+    const reg = await chama17("register", [{ number: codigo }], chave);
+    const ok = reg && reg.data && Array.isArray(reg.data.accepted) && reg.data.accepted.length > 0;
+    const rej = reg && reg.data && Array.isArray(reg.data.rejected) ? reg.data.rejected[0] : null;
+    const jaTinha = rej && rej.error && rej.error.code === -18019901;
+    if (!ok && !jaTinha) return { widget: true, motivo: "cota" };
+    await db("rastreio_registros", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify({ codigo, ip: quem }) });
+    await new Promise((r) => setTimeout(r, 3500));
+  }
+  const d = await pega();
   if (d && d.eventos.length) return d;
   return { fonte: "17track", pendente: true, eventos: [] };
 }
@@ -144,10 +186,14 @@ Deno.serve(async (req) => {
   try {
     const c = await cainiao(codigo).catch(() => null);
     if (c && c.eventos.length) return resposta({ ok: true, codigo, ...c }, 200, 300);
-    const t = await track17(codigo).catch(() => null);
-    if (t && t.eventos.length) return resposta({ ok: true, codigo, ...t }, 200, 300);
-    if (t && (t as { pendente?: boolean }).pendente) return resposta({ ok: true, codigo, pendente: true, eventos: [] });
-    return resposta({ ok: true, codigo, fonte: "cainiao", eventos: [] }, 200, 120);
+    // só códigos no formato dos Correios internacionais (ex.: CP558448785CN) podem usar a cota do 17TRACK
+    if (!/^[A-Z]{2}\d{9}[A-Z]{2}$/.test(codigo)) return resposta({ ok: true, codigo, widget: true, eventos: [] });
+    const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "").split(",")[0].trim();
+    const t: Record<string, unknown> | null = await track17(codigo, ip).catch(() => ({ widget: true, motivo: "erro" }));
+    const ev = t && Array.isArray(t.eventos) ? t.eventos : [];
+    if (ev.length) return resposta({ ok: true, codigo, ...t }, 200, 300);
+    if (t && t.pendente) return resposta({ ok: true, codigo, pendente: true, eventos: [] });
+    return resposta({ ok: true, codigo, widget: true, motivo: t ? t.motivo : "", eventos: [] });
   } catch (_e) {
     return resposta({ ok: false, erro: "falha_consulta" }, 502);
   }
