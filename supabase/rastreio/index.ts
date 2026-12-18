@@ -129,7 +129,13 @@ const SB_SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 async function db(caminho: string, init: RequestInit = {}) {
   return await fetch(`${SB_URL}/rest/v1/${caminho}`, {
     ...init,
-    headers: { apikey: SB_SRV, Authorization: `Bearer ${SB_SRV}`, "Content-Type": "application/json", ...(init.headers || {}) },
+    headers: {
+      apikey: SB_SRV,
+      // chaves novas (sb_secret_...) vão só no apikey; as antigas (JWT) também no Authorization
+      ...(SB_SRV.startsWith("eyJ") ? { Authorization: `Bearer ${SB_SRV}` } : {}),
+      "Content-Type": "application/json",
+      ...(init.headers || {}),
+    },
   });
 }
 async function jaRegistrado(codigo: string) {
