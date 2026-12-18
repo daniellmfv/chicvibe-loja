@@ -1481,4 +1481,13 @@ body.template-home{overflow-x:clip}
 }
 @media (max-width:767px){.cv-rastrear-wrap{display:none!important}}
 
+/* ===== COMPUTADOR: ícones do cabeçalho maiores e categorias mais afastadas do banner ===== */
+@media (min-width:768px){
+.js-nav-logo-bar .js-utility-col .utilities-icon,.js-nav-logo-bar .js-utility-col .btn-utility>svg.icon-inline,.cv-rastrear-ic{width:31px!important;height:31px!important;font-size:31px!important}
+.js-nav-logo-bar .cv-hl-a{gap:10px!important}
+.js-nav-logo-bar .cv-hl small{font-size:12px!important}
+.js-nav-logo-bar .cv-hl strong{font-size:14px!important}
+.section-categories-home{margin-top:44px!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
