@@ -1402,4 +1402,15 @@ body:not(.template-home) footer[data-store="footer"],body:not(.template-home) .j
 body:not(.template-home):not(.template-product):not(.cv-prod-pg){padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
 }
 
+/* ===== BARRA DE TOPO estilo aplicativo (celular) ===== */
+@media (max-width:767px){
+.cv-appbar-wrap{position:sticky!important;top:0;z-index:40;max-width:none!important;padding:0!important;background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
+section.page-header.cv-appbar,#shoppingCartPage section.page-header.cv-appbar{position:relative;display:flex!important;align-items:center;justify-content:center;min-height:52px;margin:0!important;padding:0 54px!important;text-align:center}
+.cv-appbar .breadcrumbs{display:none!important}
+.cv-appbar h1{margin:0!important;font-size:16px!important;font-weight:600!important;letter-spacing:.2px;line-height:1.2!important;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-appbar-volta{position:absolute;left:6px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:none;color:#111;-webkit-tap-highlight-color:transparent}
+.cv-appbar-volta svg{width:24px;height:24px}
+.cv-appbar-volta:active{background:rgba(0,0,0,.06);transform:translateY(-50%) scale(.94)}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
