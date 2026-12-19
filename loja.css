@@ -1686,6 +1686,5 @@ body.cv-pg-contato-ok .contact-page .col-md-6{flex:0 0 100%;max-width:680px}
 @keyframes cvChamaIn{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.12) skewX(4deg)}60%{transform:scale(1.06,.9) skewX(-3deg)}}
 @keyframes cvFogoBrilho{0%,100%{filter:drop-shadow(0 0 2px rgba(255,140,0,.45))}50%{filter:drop-shadow(0 0 6px rgba(255,120,0,.85))}}
 @keyframes cvFagulha{0%{opacity:0;transform:translateY(4px) scale(1)}20%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(.4)}}
-@media (prefers-reduced-motion:reduce){.app-bottom-nav .app-nav-fogo svg,.app-bottom-nav .app-nav-fogo svg path,.app-bottom-nav .app-nav-fogo::before{animation:none!important}}
 
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
