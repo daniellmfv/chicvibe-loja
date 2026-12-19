@@ -1586,4 +1586,10 @@ body.template-home{overflow-x:clip}
 .cv-rt-infos small{font-size:11px!important}
 }
 
+/* ===== FAVORITO: coração no canto da foto do produto ===== */
+.cv-fav-prod{position:absolute!important;top:12px;right:12px;z-index:6;width:42px;height:42px;border-radius:50%!important;background:rgba(255,255,255,.94)!important;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.cv-fav-prod svg{width:21px!important;height:21px!important}
+.cv-fav-prod:active{transform:scale(.9)}
+@media (min-width:768px){.cv-fav-prod{top:16px;right:16px;width:46px;height:46px}.cv-fav-prod svg{width:23px!important;height:23px!important}}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
