@@ -201,7 +201,7 @@ nav.app-bottom-nav a.app-nav-on,nav.app-bottom-nav a.app-nav-on:hover,nav.app-bo
 .js-quickshop-bag{margin-left:8px!important;flex-shrink:0!important;fill:#fff!important;color:#fff!important;opacity:1!important}
 .js-quickshop-bag use{fill:#fff!important;color:#fff!important}
 #single-product h1.js-product-name{font-size:22px;font-weight:800;line-height:1.25;letter-spacing:-0.3px;color:#111;margin-bottom:12px!important}
-#single-product .price-container{text-align:left!important;margin-bottom:14px;padding:16px;border:1px solid #e6e6e6;border-radius:14px;background:#fff}
+#single-product .price-container{text-align:left!important;margin-bottom:14px;padding:16px;border:1px solid #cdcdd2;border-radius:14px;background:#fff}
 #single-product .price-compare{font-size:15px;color:#999;text-decoration:line-through}
 @media (max-width:767px){#single-product h1.js-product-name{font-size:20px}
 }
@@ -688,7 +688,7 @@ body.cv-rv-aberto .cv-buybar,body.cv-rv-aberto .app-bottom-nav,body.cv-rv-aberto
 .pp-dicas li{display:flex;gap:8px;margin:0 0 8px;font-size:12.5px;line-height:1.45;color:#555}
 .pp-dicas svg{width:15px;height:15px;flex-shrink:0;margin-top:2px;color:#ff5b00}
 .pp-intl-fim{margin:10px 0 0!important;font-size:12.5px!important;color:#111!important}
-.pp-trust{gap:18px 14px!important;padding:16px 2px!important;border-top:1px solid #ececec;border-bottom:1px solid #ececec}
+.pp-trust{gap:18px 14px!important;padding:16px 2px!important;border-top:1px solid #dcdce0;border-bottom:1px solid #dcdce0}
 .pp-trust-it{align-items:flex-start!important;padding:0!important;border:0!important;background:none!important}
 .pp-trust-it svg{width:20px!important;height:20px!important;color:#111!important;margin-top:1px}
 .pp-trust-it strong{font-size:13px!important}
