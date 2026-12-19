@@ -1729,4 +1729,7 @@ body.cv-home2 .js-banners-promotional-mobile .js-banner{margin-bottom:6px!import
 .cv-pb-btn{display:inline-flex!important;align-items:center;gap:6px;margin:10px 0 6px;padding:8px 14px;border-radius:999px;background:#111;color:#fff!important;font-size:11px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;text-decoration:none!important;line-height:1}
 .cv-pb-btn:active{transform:scale(.97)}
 }
+/* ===== CARDS DE PRODUTO: linha fina entre o título e os preços ===== */
+.js-item-product .item-price-container{border-top:1px solid #ececee!important;padding-top:8px!important;margin-top:2px!important}
+@media (min-width:768px){.js-item-product .item-price-container{margin-left:16px!important;margin-right:16px!important}}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
