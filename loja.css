@@ -1539,6 +1539,18 @@ body.template-home{overflow-x:clip}
 .cv-rt-etapas::before{top:21px!important;height:1px!important;background:#ececef!important}
 .cv-rt-etapas strong{font-weight:500!important;color:#111}
 .cv-rt-etapas small{color:#9a9aa0!important}
+@media (min-width:768px){
+.cv-rt-et-ic{width:64px!important;height:64px!important;border-width:1.5px!important}
+.cv-rt-et-ic svg{width:28px!important;height:28px!important}
+.cv-rt-etapas{gap:10px!important}
+.cv-rt-etapas::before{top:32px!important}
+.cv-rt-etapas li{gap:12px!important}
+.cv-rt-etapas strong{font-size:15px!important}
+.cv-rt-etapas small{font-size:12.5px!important;margin-top:4px!important}
+.cv-rt-card h2{font-size:12px!important;margin-bottom:28px!important}
+.cv-rt-in.cv-rt-corpo{max-width:1000px!important}
+.cv-rt-et-ic{border-color:#e4e4e7!important}
+}
 /* prazos numa linha, sem caixas */
 .cv-rt-infos{gap:0!important;padding:26px 0!important;border-top:1px solid #eeeef0}
 .cv-rt-infos>div{padding:0 18px!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-align:center;border-left:1px solid #eeeef0}
@@ -1560,8 +1572,12 @@ body.template-home{overflow-x:clip}
 .cv-rt-recentes:empty{display:none!important}
 .cv-rt-hero h1{font-size:27px!important}
 .cv-rt-res{padding:18px 16px!important}
-.cv-rt-etapas::before{display:block!important;left:21px!important;right:auto!important;top:24px!important;bottom:24px!important;width:1px!important;height:auto!important;background:#ececef!important}
-.cv-rt-etapas li{align-items:center!important;gap:14px!important;padding:7px 0!important}
+.cv-rt-etapas::before{display:block!important;left:25px!important;right:auto!important;top:30px!important;bottom:30px!important;width:1px!important;height:auto!important;background:#ececef!important}
+.cv-rt-etapas li{align-items:center!important;gap:16px!important;padding:8px 0!important}
+.cv-rt-et-ic{flex:0 0 50px!important;width:50px!important;height:50px!important}
+.cv-rt-et-ic svg{width:23px!important;height:23px!important}
+.cv-rt-etapas strong{font-size:15px!important}
+.cv-rt-etapas small{font-size:12.5px!important}
 .cv-rt-infos{grid-template-columns:repeat(3,1fr)!important}
 .cv-rt-infos>div{display:block!important;padding:0 8px!important}
 .cv-rt-infos strong{font-size:13.5px!important}
