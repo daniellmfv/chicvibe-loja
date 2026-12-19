@@ -1446,16 +1446,18 @@ body.template-home{overflow-x:clip}
 
 /* ===== CATEGORIAS (celular): mais próximas, rolagem lateral simples ===== */
 @media (max-width:767px){
-.section-categories-home .cv-cats-perto{overflow:visible!important}
-.section-categories-home .cv-cats-perto .swiper-wrapper{display:flex!important;gap:14px;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 14px!important;scroll-padding-left:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.section-categories-home .cv-cats-perto .swiper-wrapper::-webkit-scrollbar{display:none}
-.section-categories-home .cv-cats-perto .swiper-slide{flex:0 0 auto!important;margin:0!important}
-.section-categories-home .cv-cats-perto .home-category,.section-categories-home .cv-cats-perto .home-category-image{width:var(--cv-cw)!important;height:var(--cv-cw)!important;position:relative!important}
-.section-categories-home .cv-cats-perto .home-category-image img{position:absolute!important;left:50%!important;top:50%!important;width:var(--cv-iw)!important;height:var(--cv-iw)!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important;clip-path:inset(calc((var(--cv-iw) - var(--cv-cw))/2))}
-.section-categories-home .cv-cats-perto .home-category-name{left:50%!important;right:auto!important;top:auto!important;width:max-content!important;max-width:none!important;padding:0!important;transform:translateX(-50%)!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:12px!important}
-.section-categories-home .cv-cats-perto .swiper-wrapper{gap:90px!important;padding-left:52px!important;padding-right:52px!important;padding-bottom:40px!important}
-.cv-cats-perto-sec .swiper-button-prev,.cv-cats-perto-sec .swiper-button-next,.cv-cats-perto-sec .swiper-pagination{display:none!important}
-.section-categories-home .cv-cats-perto~.swiper-button-prev,.section-categories-home .cv-cats-perto~.swiper-button-next,.section-categories-home .cv-cats-perto .swiper-button-prev,.section-categories-home .cv-cats-perto .swiper-button-next{display:none!important}
+.template-home .section-categories-home .js-swiper-categories{--cv-iw:160px;--cv-cw:86px}
+.template-home .section-categories-home .js-swiper-categories .swiper-slide{width:var(--cv-cw)!important}
+.template-home .section-categories-home .js-swiper-categories{overflow:visible!important}
+.template-home .section-categories-home .js-swiper-categories .swiper-wrapper{display:flex!important;gap:14px;transform:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 14px!important;scroll-padding-left:14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.template-home .section-categories-home .js-swiper-categories .swiper-wrapper::-webkit-scrollbar{display:none}
+.template-home .section-categories-home .js-swiper-categories .swiper-slide{flex:0 0 auto!important;margin:0!important}
+.template-home .section-categories-home .js-swiper-categories .home-category,.template-home .section-categories-home .js-swiper-categories .home-category-image{width:var(--cv-cw)!important;height:var(--cv-cw)!important;position:relative!important}
+.template-home .section-categories-home .js-swiper-categories .home-category-image img{position:absolute!important;left:50%!important;top:50%!important;width:var(--cv-iw)!important;height:var(--cv-iw)!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important;clip-path:inset(calc((var(--cv-iw) - var(--cv-cw))/2))}
+.template-home .section-categories-home .js-swiper-categories .home-category-name{left:50%!important;right:auto!important;top:auto!important;width:max-content!important;max-width:none!important;padding:0!important;transform:translateX(-50%)!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;font-size:12px!important}
+.template-home .section-categories-home .js-swiper-categories .swiper-wrapper{gap:90px!important;padding-left:52px!important;padding-right:52px!important;padding-bottom:40px!important}
+.template-home .section-categories-home .swiper-button-prev,.template-home .section-categories-home .swiper-button-next,.template-home .section-categories-home .swiper-pagination{display:none!important}
+.template-home .section-categories-home .js-swiper-categories~.swiper-button-prev,.template-home .section-categories-home .js-swiper-categories~.swiper-button-next,.template-home .section-categories-home .js-swiper-categories .swiper-button-prev,.template-home .section-categories-home .js-swiper-categories .swiper-button-next{display:none!important}
 }
 
 /* ===== CABEÇALHO (computador): busca alinhada e branca + atalho Rastrear ===== */
