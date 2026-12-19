@@ -1732,4 +1732,28 @@ body.cv-home2 .js-banners-promotional-mobile .js-banner{margin-bottom:6px!import
 /* ===== CARDS DE PRODUTO: linha fina entre o título e os preços ===== */
 .js-item-product .item-price-container{border-top:1px solid #ececee!important;padding-top:8px!important;margin-top:2px!important}
 @media (min-width:768px){.js-item-product .item-price-container{margin-left:16px!important;margin-right:16px!important}}
+/* ===== INÍCIO (celular): cards Promoção e Venda relâmpago ===== */
+@media (max-width:767px){
+body.cv-vit-on section[data-store="home-banner-promotional"]{display:none!important}
+.cv-vitrine{padding:6px 14px 10px}
+.cv-vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cv-vt-card{background:#fff;border:1px solid #ececee;border-radius:14px;padding:10px 10px 8px;min-width:0}
+.cv-vt-hd{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:9px}
+.cv-vt-tt{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;color:#1d1d1f;white-space:nowrap;letter-spacing:-.1px}
+.cv-vt-promo .cv-vt-tt svg{color:#E53935}
+.cv-vt-flash .cv-vt-tt svg{color:#ff5b00}
+.cv-vt-tt svg{width:14px;height:14px;flex:none}
+.cv-vt-card{overflow:hidden}
+.cv-vt-sub{font-size:11px;font-weight:600;color:#86868b;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cv-vt-promo .cv-vt-sub{color:#E53935}
+.cv-vt-tm{font-size:10.5px;font-weight:700;color:#fff;background:#1d1d1f;border-radius:5px;padding:2px 5px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.cv-vt-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;transition:opacity .28s ease,transform .28s ease}
+.cv-vt-row.cv-vt-sai{opacity:0;transform:translateY(4px)}
+.cv-vt-it{display:block;text-decoration:none!important;min-width:0}
+.cv-vt-im{position:relative;display:block;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#f4f4f5}
+.cv-vt-im img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-vt-im em{position:absolute;left:4px;top:4px;font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:#E53935;border-radius:4px;padding:2px 4px;line-height:1.1}
+.cv-vt-it b{display:block;margin-top:5px;font-size:12.5px;font-weight:700;color:#E53935;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-vt-flash .cv-vt-it b{color:#1d1d1f}
+}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
