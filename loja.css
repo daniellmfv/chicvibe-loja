@@ -1563,7 +1563,7 @@ body.template-home{overflow-x:clip}
 .cv-rt-faq details:last-child{border-bottom:1px solid #eeeef0!important}
 /* ajuda: linha simples */
 .cv-rt-ajuda{margin-top:8px;padding:20px 0!important;border-radius:0!important;background:none!important;color:#111!important;border-top:1px solid #eeeef0;justify-content:center}
-.cv-rt-ajuda>svg{flex-basis:34px!important;width:34px!important;height:34px!important;padding:7px!important;background:#25D366!important}
+.cv-rt-ajuda>svg{flex-basis:38px!important;width:38px!important;height:38px!important;padding:0!important;background:none!important;border-radius:0!important}
 .cv-rt-ajuda strong{font-size:14px!important;font-weight:600!important}
 .cv-rt-ajuda small{color:#9a9aa0!important}
 @media (max-width:767px){
