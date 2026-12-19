@@ -1691,4 +1691,32 @@ body.cv-pg-contato-ok .contact-page .col-md-6{flex:0 0 100%;max-width:680px}
 .js-home-mobile-slider-visibility .js-home-slider-row>.col-12{position:relative;padding-bottom:28px!important}
 .js-home-mobile-slider-visibility .cv-sl-dots{position:absolute;left:0;right:0;bottom:0;margin:0}
 
+/* ===== INÍCIO NOVO (celular): estilo aplicativo ===== */
+@media (max-width:767px){
+/* banner principal mais achatado */
+body.template-home .js-home-mobile-slider-visibility .slider-slide{aspect-ratio:4/3;overflow:hidden}
+body.template-home .js-home-mobile-slider-visibility .slider-slide img.slider-image{width:100%!important;height:100%!important;object-fit:cover;object-position:center}
+body.template-home .js-home-mobile-slider-visibility .js-home-slider-mobile{margin-top:10px!important}
+/* categorias antigas escondidas (as novas ficam no lugar) */
+body.template-home section[data-store="home-categories-featured"]{display:none!important}
+/* atalhos coloridos */
+.cv-atalhos{padding:16px 12px 6px}
+.cv-at-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px}
+.cv-at{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none!important;color:#1d1d1f!important;-webkit-tap-highlight-color:transparent}
+.cv-at-ic{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:18px;box-shadow:0 6px 14px -6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.cv-at:active .cv-at-ic{transform:scale(.92)}
+.cv-at-ic svg{width:28px;height:28px}
+.cv-at-nm{font-size:11.5px;font-weight:500;line-height:1.2;text-align:center;white-space:nowrap}
+/* banners Tendências e Luxo: dois cartões lado a lado */
+body.cv-home2 section[data-store="home-banner-promotional"]{padding:8px 0 4px!important;margin:0!important}
+body.cv-home2 .js-banners-promotional-mobile .js-banner-container{padding:0 12px!important}
+body.cv-home2 .js-banners-promotional-mobile .js-banner-row.cv-ban-car{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;padding:0!important;overflow:visible}
+body.cv-home2 .js-banners-promotional-mobile .cv-ban-car>.js-banner{max-width:none!important;flex:none!important}
+body.cv-home2 .js-banners-promotional-mobile .textbanner,body.cv-home2 .js-banners-promotional-mobile .textbanner-image{border-radius:14px!important;overflow:hidden}
+body.cv-home2 .js-banners-promotional-mobile .textbanner-text{padding:0 10px 10px!important}
+body.cv-home2 .section-banners-home .js-banners-promotional-mobile .textbanner-paragraph{font-size:9.5px!important;padding:6px 10px!important;letter-spacing:.6px!important;gap:5px!important;box-shadow:none!important}
+body.cv-home2 .js-banners-promotional-mobile .textbanner-text{left:0;right:0;bottom:0}
+body.cv-home2 .js-banners-promotional-mobile + .cv-ban-dots,body.cv-home2 .js-banners-promotional-mobile .cv-ban-dots{display:none!important}
+}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
