@@ -1534,7 +1534,7 @@ body.template-home{overflow-x:clip}
 .cv-rt-vazio svg{color:#111!important;width:34px!important;height:34px!important}
 .cv-rt-ext{border-radius:99px!important;font-weight:500!important}
 /* como funciona: ícones finos */
-.cv-rt-et-ic{width:42px!important;height:42px!important;border:1px solid #ececef!important;background:#fff!important;color:#ff5b00!important}
+.cv-rt-et-ic{width:42px!important;height:42px!important;border:1.5px solid #a9a9ae!important;background:#fff!important;color:#ff5b00!important}
 .cv-rt-et-ic svg{width:19px!important;height:19px!important}
 .cv-rt-etapas::before{top:21px!important;height:1px!important;background:#ececef!important}
 .cv-rt-etapas strong{font-weight:500!important;color:#111}
@@ -1549,7 +1549,7 @@ body.template-home{overflow-x:clip}
 .cv-rt-etapas small{font-size:12.5px!important;margin-top:4px!important}
 .cv-rt-card h2{font-size:12px!important;margin-bottom:28px!important}
 .cv-rt-in.cv-rt-corpo{max-width:1000px!important}
-.cv-rt-et-ic{border-color:#e4e4e7!important}
+.cv-rt-et-ic{border-color:#a9a9ae!important}
 }
 /* prazos numa linha, sem caixas */
 .cv-rt-infos{gap:0!important;padding:26px 0!important;border-top:1px solid #eeeef0}
