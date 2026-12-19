@@ -1687,4 +1687,8 @@ body.cv-pg-contato-ok .contact-page .col-md-6{flex:0 0 100%;max-width:680px}
 @keyframes cvFogoBrilho{0%,100%{filter:drop-shadow(0 0 2px rgba(255,140,0,.45))}50%{filter:drop-shadow(0 0 6px rgba(255,120,0,.85))}}
 @keyframes cvFagulha{0%{opacity:0;transform:translateY(4px) scale(1)}20%{opacity:1}100%{opacity:0;transform:translateY(-16px) scale(.4)}}
 
+/* ===== INÍCIO (celular): espaço das bolinhas do banner reservado desde o começo (categorias não pulam) ===== */
+.js-home-mobile-slider-visibility .js-home-slider-row>.col-12{position:relative;padding-bottom:28px!important}
+.js-home-mobile-slider-visibility .cv-sl-dots{position:absolute;left:0;right:0;bottom:0;margin:0}
+
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
