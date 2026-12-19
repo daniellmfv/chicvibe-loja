@@ -1473,7 +1473,7 @@ body.template-home{overflow-x:clip}
 .js-nav-logo-bar>.js-logo-container{flex:0 0 auto!important}
 .js-nav-logo-bar>.js-search-utility{flex:1 1 auto!important;min-width:0!important;max-width:560px!important;width:auto!important}
 .js-nav-logo-bar>.js-utility-col:not(.d-md-none):not(.js-search-utility){display:flex!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;align-items:center!important;gap:6px}
-.cv-rastrear-wrap{display:inline-flex!important;align-items:center}
+.cv-rastrear-wrap{display:inline-flex!important;align-items:center;order:99;margin-left:6px}
 .cv-rastrear{color:#fff!important}
 .cv-rastrear-ic,.cv-rastrear-ic *{fill:none!important;stroke:currentColor!important}
 .cv-rastrear-ic{width:26px;height:26px;stroke-width:1.6;stroke-linejoin:round;flex:0 0 auto}
