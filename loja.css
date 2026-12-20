@@ -1881,4 +1881,48 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .js-offer-label .label-offer-percentage-text{display:none!important}
 .js-offer-label::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent)!important;animation:cvEtqBrilho2 3.5s ease-in-out infinite!important}
 .cv-vt-im em{background:#E53935!important;animation:none!important;border-radius:5px!important;padding:2px 5px!important}
+/* ===== SITE VIVO: MOVIMENTOS EM TODO O SITE (celular e computador) ===== */
+/* produtos entram suavemente ao rolar a página */
+body.cv-rev .js-item-product[data-cv-rev]{transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+body.cv-rev .js-item-product[data-cv-rev]:not(.cv-vis){opacity:0;transform:translateY(18px)}
+/* ícone dos títulos dá um pulinho de vez em quando */
+.cv-sh-ic{animation:cvShPulo 4.5s ease-in-out infinite}
+@keyframes cvShPulo{0%,82%,100%{transform:none}86%{transform:translateY(-4px) rotate(-8deg)}90%{transform:translateY(0) rotate(6deg)}94%{transform:rotate(-2deg)}}
+/* setinha do "Ver todos" se mexe */
+.cv-sh-ver svg{animation:cvSeta 1.8s ease-in-out infinite}
+@keyframes cvSeta{0%,100%{transform:none}50%{transform:translateX(3px)}}
+/* ícone de raio da venda relâmpago pisca e o da promoção balança */
+.cv-vt-flash .cv-vt-tt i{animation:cvRaio 1.4s ease-in-out infinite}
+@keyframes cvRaio{0%,100%{box-shadow:0 0 0 0 rgba(255,91,0,.45)}50%{box-shadow:0 0 0 5px rgba(255,91,0,0)}}
+.cv-vt-promo .cv-vt-tt i svg{animation:cvAtBalanco 4s ease-in-out infinite;transform-origin:30% 30%}
+@keyframes cvAtBalanco{0%,16%,100%{transform:none}3%{transform:rotate(14deg)}7%{transform:rotate(-11deg)}11%{transform:rotate(6deg)}14%{transform:rotate(-2deg)}}
+/* toque nos cards de produto afunda um pouco, como botão de aplicativo */
+.js-item-product:active{transform:scale(.98)}
+/* computador: categorias do início com entrada em sequência e movimento ao passar o mouse */
+@media (min-width:768px){
+.section-categories-home .swiper-slide{animation:cvAtIn .55s cubic-bezier(.34,1.56,.64,1) both}
+.section-categories-home .swiper-slide:nth-child(2){animation-delay:.07s}.section-categories-home .swiper-slide:nth-child(3){animation-delay:.14s}.section-categories-home .swiper-slide:nth-child(4){animation-delay:.21s}.section-categories-home .swiper-slide:nth-child(5){animation-delay:.28s}
+@keyframes cvAtIn{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+.section-categories-home .home-category-image{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.section-categories-home .home-category:hover .home-category-image{transform:translateY(-6px) scale(1.06)}
+.cv-sh-ver:hover svg{transform:translateX(4px)}
+}
+
+/* etiqueta minimalista com a chaminha de volta */
+.js-offer-label,.js-offer-label.label-accent,.js-item-product .js-offer-label,#single-product .js-offer-label{gap:3px!important}
+.js-offer-label::before{display:block!important;content:""!important;flex:none;width:11px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M12 2c.8 3.6-1.6 5.5-3.4 7.7C7.1 11.6 6 13.4 6 15.6a6 6 0 0 0 12 0c0-2.2-.9-3.9-2.1-5.2-.4 1.2-1.1 2-2.1 2.4.7-3.3-.2-6.9-1.8-10.8z'/%3E%3C/svg%3E") center/contain no-repeat;animation:cvEtqChama .6s ease-in-out infinite alternate;transform-origin:50% 90%}
+/* caminhãozinho do Frete grátis anda */
+.cv-frete svg{animation:cvCaminhao 2.2s ease-in-out infinite}
+@keyframes cvCaminhao{0%,60%,100%{transform:none}70%{transform:translateX(2px)}80%{transform:translateX(-1px)}90%{transform:translateX(1px)}}
+/* botão Comprar agora com brilho passando */
+.cv-bb-comprar,.js-addtocart.btn-primary{position:relative;overflow:hidden}
+.cv-bb-comprar::after,.js-addtocart.btn-primary::after{content:"";position:absolute;top:0;left:-60%;width:35%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:cvEtqBrilho2 3.2s ease-in-out infinite;pointer-events:none}
+/* barra de baixo: ícone pula ao tocar */
+.app-bottom-nav a:active svg{transform:scale(.85) translateY(1px);transition:transform .1s}
+.app-bottom-nav a svg{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+/* computador: foto do produto dá um leve zoom ao passar o mouse */
+@media (min-width:768px){
+.js-item-product .item-image img{transition:transform .45s ease}
+.js-item-product:hover .item-image img{transform:scale(1.05)}
+}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
