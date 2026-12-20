@@ -1800,10 +1800,36 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .js-item-product:hover .item,.js-item-product:hover>.item{box-shadow:0 8px 24px rgba(0,0,0,.07)!important;transform:translateY(-2px)}
 #single-product .pp-faq{padding:20px 22px 10px!important}
 }
-/* ===== INÍCIO (celular): atalhos só com 5 categorias, numa linha ===== */
+/* ===== INÍCIO (celular): atalhos só com 5 categorias, numa linha, com movimento (estilo apps chineses) ===== */
 @media (max-width:767px){
-.cv-at-grid{grid-template-columns:repeat(5,1fr)!important;gap:6px 4px!important}
-.cv-atalhos{padding:16px 10px 6px!important}
-.cv-at-nm{font-size:10.5px!important;white-space:nowrap;letter-spacing:0!important}
+.cv-at-grid{grid-template-columns:repeat(5,1fr)!important;gap:6px 2px!important}
+.cv-atalhos{padding:16px 8px 8px!important}
+.cv-at-nm{font-size:11px!important;white-space:nowrap;letter-spacing:0!important;font-weight:500!important}
+.cv-at-ic{position:relative;width:58px!important;height:58px!important;border-radius:19px!important;overflow:hidden;background:linear-gradient(160deg,#fafafa,#f0f0f2)!important}
+.cv-at-ic svg{width:27px!important;height:27px!important}
+/* entrada: cada ícone aparece com um pulinho, um depois do outro */
+.cv-at{animation:cvAtIn .55s cubic-bezier(.34,1.56,.64,1) both}
+.cv-at:nth-child(2){animation-delay:.07s}.cv-at:nth-child(3){animation-delay:.14s}.cv-at:nth-child(4){animation-delay:.21s}.cv-at:nth-child(5){animation-delay:.28s}
+@keyframes cvAtIn{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
+/* brilho que passa pelo ícone, um de cada vez */
+.cv-at-ic::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-18deg);animation:cvAtBrilho 6s ease-in-out infinite}
+.cv-at:nth-child(2) .cv-at-ic::after{animation-delay:.25s}.cv-at:nth-child(3) .cv-at-ic::after{animation-delay:.5s}.cv-at:nth-child(4) .cv-at-ic::after{animation-delay:.75s}.cv-at:nth-child(5) .cv-at-ic::after{animation-delay:1s}
+@keyframes cvAtBrilho{0%,70%{left:-80%}85%,100%{left:140%}}
+/* cada ícone tem o seu movimento, em sequência */
+.cv-at-ic svg{animation-duration:5s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;transform-origin:50% 50%}
+.cv-at:nth-child(1) .cv-at-ic svg{animation-name:cvAtPulo;animation-delay:1s}
+.cv-at:nth-child(2) .cv-at-ic svg{animation-name:cvAtBalanco;animation-delay:1.6s;transform-origin:50% 15%}
+.cv-at:nth-child(3) .cv-at-ic svg{animation-name:cvAtInclina;animation-delay:2.2s}
+.cv-at:nth-child(4) .cv-at-ic svg{animation-name:cvAtBalanco;animation-delay:2.8s;transform-origin:50% 10%}
+.cv-at:nth-child(5) .cv-at-ic svg{animation-name:cvAtGira;animation-delay:3.4s}
+@keyframes cvAtPulo{0%,14%,100%{transform:none}4%{transform:translateY(-6px) scale(1.08)}8%{transform:translateY(0) scale(.96)}11%{transform:translateY(-2px)}}
+@keyframes cvAtBalanco{0%,16%,100%{transform:none}3%{transform:rotate(14deg)}7%{transform:rotate(-11deg)}11%{transform:rotate(6deg)}14%{transform:rotate(-2deg)}}
+@keyframes cvAtInclina{0%,14%,100%{transform:none}4%{transform:translateY(-4px) rotate(-8deg)}9%{transform:translateY(0) rotate(5deg)}}
+@keyframes cvAtGira{0%,16%,100%{transform:none}6%{transform:scale(1.15) rotateY(180deg)}12%{transform:rotateY(360deg)}}
+/* selo HOT piscando em Mais vendidos */
+.cv-at{position:relative}
+.cv-at:first-child::before{content:"HOT";position:absolute;top:-5px;left:50%;margin-left:14px;z-index:2;font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#fff;background:#E53935;border-radius:7px 7px 7px 2px;padding:2px 5px;line-height:1.1;box-shadow:0 2px 6px rgba(229,57,53,.35);animation:cvAtHot 1.6s ease-in-out infinite}
+@keyframes cvAtHot{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.cv-at:active .cv-at-ic{transform:scale(.9)!important}
 }
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
