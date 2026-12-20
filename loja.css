@@ -1925,4 +1925,14 @@ body.cv-rev .js-item-product[data-cv-rev]:not(.cv-vis){opacity:0;transform:trans
 .js-item-product .item-image img{transition:transform .45s ease}
 .js-item-product:hover .item-image img{transform:scale(1.05)}
 }
+/* página do carrinho vazia com mascote */
+.cv-cart-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:420px;margin:10px auto 40px;padding:26px 20px 30px;background:#fff;border:1px solid #eeeef0;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.cv-cart-vazio .cv-masc{display:block;width:140px;height:auto!important;margin-bottom:10px}
+.cv-cart-vazio .cv-masc svg{display:block;width:100%!important;height:auto!important}
+.cv-cart-vazio b{font-size:18px;color:#111}
+.cv-cart-vazio span{font-size:14px;color:#777;line-height:1.45;max-width:300px}
+.cv-cart-vazio-btn{margin-top:14px;background:#ff5b00;color:#fff!important;font-weight:700;font-size:15px;padding:13px 34px;border-radius:999px;text-decoration:none!important;box-shadow:0 6px 16px rgba(255,91,0,.3)}
+.cv-cart-vazio-btn:active{transform:scale(.97)}
+#shoppingCartPage form:has(>.cv-cart-vazio){display:block!important}
+#shoppingCartPage .cv-cart-vazio{margin-left:auto!important;margin-right:auto!important;width:100%}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
