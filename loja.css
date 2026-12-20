@@ -1832,4 +1832,10 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 @keyframes cvAtHot{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .cv-at:active .cv-at-ic{transform:scale(.9)!important}
 }
+/* ===== "Continue de onde parou" (celular): sem faixas brancas nos lados, lista de ponta a ponta ===== */
+@media (max-width:767px){
+.cv-vistos>.container{padding-left:14px!important;padding-right:14px!important;max-width:none!important}
+.cv-vistos-lista{margin:0 -14px!important;padding:2px 14px 6px!important;scroll-padding-left:14px;gap:10px!important}
+.cv-vistos-it{flex-basis:140px!important}
+}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
