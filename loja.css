@@ -1938,4 +1938,6 @@ body.cv-rev .js-item-product[data-cv-rev]:not(.cv-vis){opacity:0;transform:trans
 #logo img.logo-img{display:inline-block!important;aspect-ratio:600/114;object-fit:contain;vertical-align:middle}
 @media (max-width:767px){#logo img.logo-img{width:142px!important;height:27px!important;max-width:none!important;max-height:none!important}}
 @media (min-width:768px){#logo img.logo-img{width:180px!important;height:34px!important;max-height:none!important}}
+#logo .cv-dm-capa{position:absolute;display:block;pointer-events:none;background:#000}
+#logo img.logo-img{filter:none!important}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
