@@ -1875,4 +1875,10 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 @keyframes cvEtqBrilho2{0%,40%{left:-60%}80%,100%{left:130%}}
 /* mesmas cores nos selos dos cards Promoção */
 .cv-vt-im em{background:linear-gradient(90deg,#E53935,#ff5b00,#ff8a00,#ff5b00,#E53935)!important;background-size:300% 100%!important;animation:cvEtqFundo 2.4s linear infinite;border-radius:999px!important;padding:2px 6px!important}
+/* ===== ETIQUETA DE DESCONTO mais minimalista: cor única, sem sombra e sem chaminha, só "-24%" com brilho discreto ===== */
+.js-offer-label,.js-offer-label.label-accent,.js-item-product .js-offer-label,#single-product .js-offer-label{background:#E53935!important;animation:none!important;box-shadow:none!important;padding:4px 8px!important;border-radius:6px!important;gap:0!important;font-size:11px!important;letter-spacing:.2px!important}
+.js-offer-label::before{display:none!important;content:none!important}
+.js-offer-label .label-offer-percentage-text{display:none!important}
+.js-offer-label::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent)!important;animation:cvEtqBrilho2 3.5s ease-in-out infinite!important}
+.cv-vt-im em{background:#E53935!important;animation:none!important;border-radius:5px!important;padding:2px 5px!important}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
