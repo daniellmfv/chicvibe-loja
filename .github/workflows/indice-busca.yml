@@ -25,11 +25,13 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Gerar indice
         run: node ferramentas/indexar.js
+      - name: Embutir vitrine no loja.js
+        run: node ferramentas/vitrine.js
       - name: Salvar se mudou
         run: |
           git config user.name "indice-busca"
           git config user.email "actions@users.noreply.github.com"
-          git add busca
+          git add busca loja.js
           if git diff --cached --quiet; then echo "sem mudancas"; exit 0; fi
           git commit -m "Atualiza indice da busca"
           git push
