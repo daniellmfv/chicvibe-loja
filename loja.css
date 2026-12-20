@@ -1763,31 +1763,41 @@ body.cv-vit-on section[data-store="home-banner-promotional"]{display:none!import
 .cv-vt-sk{display:block;margin-bottom:34px;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(90deg,#f1f1f3 0,#f8f8f9 50%,#f1f1f3 100%);background-size:200% 100%;animation:cvVtSk 1.2s linear infinite}
 @keyframes cvVtSk{from{background-position:200% 0}to{background-position:0 0}}
 }
-/* ===== CELULAR: estilo aplicativo em todo o site (títulos, categoria, página do produto) ===== */
-@media (max-width:767px){
-/* títulos de seção: à esquerda, ícone colorido e "Ver todos" */
+/* ===== ESTILO APLICATIVO EM TODO O SITE (celular e computador): títulos, categoria, página do produto ===== */
 h2.cv-sh,h3.cv-sh,.cv-sh{display:flex!important;align-items:center!important;gap:8px!important;text-align:left!important;justify-content:flex-start!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.2px!important;text-transform:none!important;color:#1d1d1f!important;margin:6px 0 14px!important;padding:0!important;line-height:1.2!important}
 body section h2.cv-sh::after,body section h2.cv-sh::before,body h2.cv-sh::after,body h3.cv-sh::after,.cv-sh::after,.cv-sh::before{display:none!important;content:none!important}
-body section[data-store="home-testimonials"] h2.cv-sh{padding-left:14px!important;padding-right:14px!important}
 .cv-sh-ic{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;color:#fff;flex:none}
 .cv-sh-ic svg{width:14px;height:14px}
 .cv-sh-ver{margin-left:auto;display:inline-flex;align-items:center;gap:1px;font-size:12.5px!important;font-weight:600!important;color:#86868b!important;text-decoration:none!important;letter-spacing:0!important;white-space:nowrap}
-section[data-store^="home-products"] .container,section[data-store="home-testimonials"] .container,section[data-store="home-brands"] .container{padding-left:14px!important;padding-right:14px!important}
-section[data-store^="home-products"]{padding-top:14px!important;padding-bottom:8px!important}
-section[data-store="home-testimonials"],section[data-store="home-brands"]{padding-top:18px!important}
-/* cards de produto: cantos e borda iguais aos cards Promoção/Relâmpago */
 .js-item-product .item,.js-item-product>.item,.js-item-product .js-product-container{border-radius:16px!important;border-color:#efeff1!important;overflow:hidden}
 .js-item-product .item-image,.js-item-product .item-image img{border-radius:0!important}
 .js-offer-label{border-radius:6px!important}
-/* página de categoria e busca */
 body.cv-cat-app .page-header{text-align:left!important;padding:14px 0 4px!important}
 body.cv-cat-app .page-header .breadcrumbs{display:none!important}
 body.cv-cat-app .page-header h1{font-size:22px!important;font-weight:800!important;letter-spacing:-.3px!important;text-transform:none!important;margin:0!important;color:#1d1d1f!important}
 body.cv-cat-app .category-controls-container{text-align:left!important;padding-top:4px!important;padding-bottom:10px!important}
 .cv-filtro{display:inline-flex!important;align-items:center;gap:6px;padding:8px 14px!important;border:1px solid #e5e5e8!important;border-radius:999px!important;background:#fff!important;font-size:13px!important;font-weight:600!important;color:#1d1d1f!important;text-decoration:none!important}
-/* página do produto: blocos em cards arredondados */
 #single-product .pp-faq{background:#fff;border:1px solid #efeff1;border-radius:16px;padding:14px 14px 6px!important;margin-top:14px}
 #single-product .pp-intl{border-radius:16px!important}
 .cv-rv .cv-rv-corpo>*{border-radius:16px!important}
+@media (max-width:767px){
+body section[data-store="home-testimonials"] h2.cv-sh{padding-left:14px!important;padding-right:14px!important}
+section[data-store^="home-products"] .container,section[data-store="home-testimonials"] .container,section[data-store="home-brands"] .container{padding-left:14px!important;padding-right:14px!important}
+section[data-store^="home-products"]{padding-top:14px!important;padding-bottom:8px!important}
+section[data-store="home-testimonials"],section[data-store="home-brands"]{padding-top:18px!important}
+}
+@media (min-width:768px){
+h2.cv-sh,h3.cv-sh,.cv-sh{font-size:24px!important;gap:10px!important;margin:10px 0 22px!important}
+.cv-sh-ic{width:30px;height:30px;border-radius:9px}
+.cv-sh-ic svg{width:17px;height:17px}
+.cv-sh-ver{font-size:14px!important}
+.cv-sh-ver:hover{color:#1d1d1f!important}
+body.cv-cat-app .page-header{padding:26px 0 6px!important}
+body.cv-cat-app .page-header h1{font-size:30px!important}
+body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
+.cv-filtro:hover{border-color:#1d1d1f!important}
+.js-item-product .item,.js-item-product>.item,.js-item-product .js-product-container{transition:box-shadow .2s ease,transform .2s ease}
+.js-item-product:hover .item,.js-item-product:hover>.item{box-shadow:0 8px 24px rgba(0,0,0,.07)!important;transform:translateY(-2px)}
+#single-product .pp-faq{padding:20px 22px 10px!important}
 }
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
