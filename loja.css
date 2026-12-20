@@ -1840,4 +1840,27 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .cv-vistos-lista{margin:0 -14px!important;padding:2px 14px 6px!important;scroll-padding-left:14px;gap:10px!important}
 .cv-vistos-it{flex-basis:140px!important}
 }
+/* ===== MASCOTE (raposinha) nas telas vazias ===== */
+.cv-masc{display:inline-block;line-height:0;animation:cvMascFlutua 3.2s ease-in-out infinite}
+.cv-masc-svg{width:100%;height:auto;display:block;overflow:visible}
+.cv-masc-g{width:130px}
+.cv-masc-m{width:104px;margin:0 auto 6px}
+.cv-masc-p{width:64px;display:block;margin:0 auto 8px}
+.cv-masc .cv-masc-cab{transform-origin:200px 300px;animation:cvMascCab 5s ease-in-out infinite}
+.cv-masc .cv-masc-olhos{transform-origin:200px 212px;animation:cvMascPisca 4.2s infinite}
+.cv-masc .cv-masc-orE{transform-origin:110px 140px;animation:cvMascOrelha 6s ease-in-out infinite}
+.cv-masc .cv-masc-br{animation:cvMascBrilho 2.4s ease-in-out infinite}
+@keyframes cvMascFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes cvMascCab{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}}
+@keyframes cvMascPisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes cvMascOrelha{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-12deg)}88%{transform:rotate(4deg)}}
+@keyframes cvMascBrilho{0%,100%{opacity:1}50%{opacity:.25}}
+.cv-vazio-ic.cv-vazio-ic-masc{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin-bottom:6px!important}
+.cv-alert-masc{text-align:center}
+.cv-vazio-ic .cv-masc-svg,.cv-alert-masc .cv-masc-svg,.cv-fav-masc .cv-masc-svg,.cv-rt-vazio .cv-masc-svg,.cvb-nada .cv-masc-svg{width:100%!important;height:auto!important}
+.cv-vazio:has(.cv-masc)::before{display:none!important;content:none!important}
+.cv-alert-masc>svg:not(.cv-masc-svg),.cv-alert-masc>.icon-inline,.js-empty-ajax-cart .alert.cv-alert-masc::before,.js-empty-ajax-cart .alert.cv-alert-masc::after{display:none!important;content:none!important;background:none!important}
+.cv-alert-masc .cv-masc{display:block}
+.cv-fav-vazio .cv-fav-masc{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important}
+.cv-rt-vazio .cv-masc{display:block}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
