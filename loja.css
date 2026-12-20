@@ -1935,4 +1935,8 @@ body.cv-rev .js-item-product[data-cv-rev]:not(.cv-vis){opacity:0;transform:trans
 .cv-cart-vazio-btn:active{transform:scale(.97)}
 #shoppingCartPage form:has(>.cv-cart-vazio){display:block!important}
 #shoppingCartPage .cv-cart-vazio{margin-left:auto!important;margin-right:auto!important;width:100%}
+/* VELOCIDADE: logo com tamanho fixo (evita a página "pular" quando o logo carrega) */
+#logo img.logo-img{display:inline-block!important;aspect-ratio:600/114;object-fit:contain;vertical-align:middle}
+@media (max-width:767px){#logo img.logo-img{width:142px!important;height:27px!important;max-width:none!important;max-height:none!important}}
+@media (min-width:768px){#logo img.logo-img{width:180px!important;height:34px!important;max-height:none!important}}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
