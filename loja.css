@@ -1805,7 +1805,9 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .cv-at-grid{grid-template-columns:repeat(5,1fr)!important;gap:6px 2px!important}
 .cv-atalhos{padding:16px 8px 8px!important}
 .cv-at-nm{font-size:11px!important;white-space:nowrap;letter-spacing:0!important;font-weight:500!important}
-.cv-at-ic{position:relative;width:58px!important;height:58px!important;border-radius:19px!important;overflow:hidden;background:linear-gradient(160deg,#fafafa,#f0f0f2)!important}
+.cv-at-ic{position:relative;width:58px!important;height:58px!important;border-radius:50%!important;overflow:hidden;background:#fff!important;border:1px solid #eeeef0!important;box-shadow:0 4px 14px rgba(0,0,0,.08)!important}
+/* modelo C: só contorno, sem preenchimento colorido */
+.cv-at-ic svg [fill-opacity]{fill-opacity:0!important}
 .cv-at-ic svg{width:33px!important;height:33px!important}
 /* entrada: cada ícone aparece com um pulinho, um depois do outro */
 .cv-at{animation:cvAtIn .55s cubic-bezier(.34,1.56,.64,1) both}
