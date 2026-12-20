@@ -1800,4 +1800,12 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .js-item-product:hover .item,.js-item-product:hover>.item{box-shadow:0 8px 24px rgba(0,0,0,.07)!important;transform:translateY(-2px)}
 #single-product .pp-faq{padding:20px 22px 10px!important}
 }
+/* ===== INÍCIO (celular): as 5 categorias do tema numa linha só ===== */
+@media (max-width:767px){
+body.template-home section[data-store="home-categories-featured"]{display:block!important;margin-top:14px!important;padding:0 8px!important}
+body.template-home .section-categories-home .js-swiper-categories{--cv-cw:calc((100vw - 16px - 24px) / 5)!important;--cv-iw:calc(var(--cv-cw) * 1.86)!important}
+body.template-home .section-categories-home .js-swiper-categories .swiper-wrapper{display:grid!important;grid-template-columns:repeat(5,1fr)!important;gap:6px!important;padding:0 0 30px!important;overflow:visible!important;justify-items:center}
+body.template-home .section-categories-home .js-swiper-categories .home-category-name{font-size:9.5px!important;letter-spacing:.2px!important;line-height:1.15!important;width:calc(var(--cv-cw) + 6px)!important;max-width:none!important;white-space:normal!important;text-align:center!important;top:calc(100% + 6px)!important;bottom:auto!important;transform:translateX(-50%)!important;left:50%!important}
+body.template-home .section-categories-home .js-swiper-categories .swiper-wrapper{padding-bottom:34px!important}
+}
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
