@@ -1735,25 +1735,32 @@ body.cv-home2 .js-banners-promotional-mobile .js-banner{margin-bottom:6px!import
 /* ===== INÍCIO (celular): cards Promoção e Venda relâmpago ===== */
 @media (max-width:767px){
 body.cv-vit-on section[data-store="home-banner-promotional"]{display:none!important}
-.cv-vitrine{padding:6px 14px 10px}
+.cv-vitrine{padding:4px 14px 12px}
 .cv-vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cv-vt-card{background:#fff;border:1px solid #ececee;border-radius:14px;padding:10px 10px 8px;min-width:0}
-.cv-vt-hd{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-bottom:9px}
-.cv-vt-tt{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;color:#1d1d1f;white-space:nowrap;letter-spacing:-.1px}
-.cv-vt-promo .cv-vt-tt svg{color:#E53935}
-.cv-vt-flash .cv-vt-tt svg{color:#ff5b00}
-.cv-vt-tt svg{width:14px;height:14px;flex:none}
-.cv-vt-card{overflow:hidden}
-.cv-vt-sub{font-size:11px;font-weight:600;color:#86868b;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cv-vt-card{border-radius:16px;padding:11px 10px 10px;min-width:0;overflow:hidden;border:1px solid #f0e6e2;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.cv-vt-promo{background:linear-gradient(180deg,#fff1ef 0,#fff 46%)}
+.cv-vt-flash{background:linear-gradient(180deg,#fff4ea 0,#fff 46%);border-color:#f3e7dc}
+.cv-vt-hd{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:10px;text-decoration:none!important}
+.cv-vt-tt{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#1d1d1f!important;white-space:nowrap;letter-spacing:-.1px}
+.cv-vt-tt i{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:6px;color:#fff;flex:none}
+.cv-vt-tt i svg{width:12px;height:12px}
+.cv-vt-promo .cv-vt-tt i{background:#E53935}
+.cv-vt-flash .cv-vt-tt i{background:#ff5b00}
+.cv-vt-seta{width:13px;height:13px;color:#b0b0b5;margin-left:-1px;flex:none}
+.cv-vt-sub{font-size:10.5px;font-weight:600;color:#86868b;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .cv-vt-promo .cv-vt-sub{color:#E53935}
 .cv-vt-tm{font-size:10.5px;font-weight:700;color:#fff;background:#1d1d1f;border-radius:5px;padding:2px 5px;font-variant-numeric:tabular-nums;letter-spacing:.3px}
-.cv-vt-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;transition:opacity .28s ease,transform .28s ease}
-.cv-vt-row.cv-vt-sai{opacity:0;transform:translateY(4px)}
-.cv-vt-it{display:block;text-decoration:none!important;min-width:0}
-.cv-vt-im{position:relative;display:block;aspect-ratio:1/1;border-radius:9px;overflow:hidden;background:#f4f4f5}
+.cv-vt-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cv-vt-it{display:block;text-decoration:none!important;min-width:0;animation:cvVtIn .4s ease both}
+.cv-vt-it+.cv-vt-it{animation-delay:.08s}
+@keyframes cvVtIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.cv-vt-im{position:relative;display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f4f4f5}
 .cv-vt-im img{width:100%;height:100%;object-fit:cover;display:block}
 .cv-vt-im em{position:absolute;left:4px;top:4px;font-style:normal;font-size:9.5px;font-weight:700;color:#fff;background:#E53935;border-radius:4px;padding:2px 4px;line-height:1.1}
-.cv-vt-it b{display:block;margin-top:5px;font-size:12.5px;font-weight:700;color:#E53935;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-vt-it b{display:block;margin-top:6px;font-size:12.5px;font-weight:700;color:#E53935;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.cv-vt-it s{display:block;font-size:10px;color:#a1a1a6;text-align:center;line-height:1.3;white-space:nowrap}
 .cv-vt-flash .cv-vt-it b{color:#1d1d1f}
+.cv-vt-sk{display:block;margin-bottom:34px;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(90deg,#f1f1f3 0,#f8f8f9 50%,#f1f1f3 100%);background-size:200% 100%;animation:cvVtSk 1.2s linear infinite}
+@keyframes cvVtSk{from{background-position:200% 0}to{background-position:0 0}}
 }
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
