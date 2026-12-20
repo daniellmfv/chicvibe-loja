@@ -1732,10 +1732,9 @@ body.cv-home2 .js-banners-promotional-mobile .js-banner{margin-bottom:6px!import
 /* ===== CARDS DE PRODUTO: linha fina entre o título e os preços ===== */
 .js-item-product .item-price-container{border-top:1px solid #ececee!important;padding-top:8px!important;margin-top:2px!important}
 @media (min-width:768px){.js-item-product .item-price-container{margin-left:16px!important;margin-right:16px!important}}
-/* ===== INÍCIO (celular e computador): cards Promoção e Venda relâmpago ===== */
+/* ===== INÍCIO (celular): cards Promoção e Venda relâmpago ===== */
 @media (max-width:767px){
 body.cv-vit-on section[data-store="home-banner-promotional"]{display:none!important}
-}
 .cv-vitrine{padding:14px 14px 12px}
 .cv-vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cv-vt-card{border-radius:16px;padding:11px 10px 10px;min-width:0;overflow:hidden;border:1px solid #f0e6e2;box-shadow:0 1px 2px rgba(0,0,0,.03)}
@@ -1763,24 +1762,6 @@ body.cv-vit-on section[data-store="home-banner-promotional"]{display:none!import
 .cv-vt-flash .cv-vt-it b{color:#1d1d1f}
 .cv-vt-sk{display:block;margin-bottom:34px;aspect-ratio:1/1;border-radius:10px;background:linear-gradient(90deg,#f1f1f3 0,#f8f8f9 50%,#f1f1f3 100%);background-size:200% 100%;animation:cvVtSk 1.2s linear infinite}
 @keyframes cvVtSk{from{background-position:200% 0}to{background-position:0 0}}
-@media (min-width:768px){
-.cv-vitrine{padding:8px 15px 26px!important;max-width:1170px;margin:0 auto}
-.cv-vt-grid{gap:20px}
-.cv-vt-card{padding:18px 18px 16px;border-radius:20px}
-.cv-vt-tt{font-size:18px}
-.cv-vt-tt i{width:26px;height:26px;border-radius:8px}
-.cv-vt-tt i svg{width:15px;height:15px}
-.cv-vt-sub{font-size:13px}
-.cv-vt-tm{font-size:13px;padding:3px 7px}
-.cv-vt-hd{flex-direction:row;align-items:center;gap:14px;margin-bottom:14px}
-.cv-vt-row{grid-template-columns:repeat(4,1fr);gap:12px}
-.cv-vt-it b{font-size:15px;margin-top:8px}
-.cv-vt-it s{font-size:12px}
-.cv-vt-im{border-radius:12px}
-.cv-vt-im img{transition:transform .35s ease}
-.cv-vt-it:hover .cv-vt-im img{transform:scale(1.06)}
-.cv-vt-sk{margin-bottom:44px}
-.cv-vt-im em{font-size:11px;padding:3px 6px}
 }
 /* ===== ESTILO APLICATIVO EM TODO O SITE (celular e computador): títulos, categoria, página do produto ===== */
 h2.cv-sh,h3.cv-sh,.cv-sh{display:flex!important;align-items:center!important;gap:8px!important;text-align:left!important;justify-content:flex-start!important;font-size:17px!important;font-weight:700!important;letter-spacing:-.2px!important;text-transform:none!important;color:#1d1d1f!important;margin:6px 0 14px!important;padding:0!important;line-height:1.2!important}
@@ -1850,37 +1831,5 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .cv-at:first-child::before{content:"HOT";position:absolute;top:-5px;left:50%;margin-left:14px;z-index:2;font-size:8.5px;font-weight:800;letter-spacing:.3px;color:#fff;background:#E53935;border-radius:7px 7px 7px 2px;padding:2px 5px;line-height:1.1;box-shadow:0 2px 6px rgba(229,57,53,.35);animation:cvAtHot 1.6s ease-in-out infinite}
 @keyframes cvAtHot{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 .cv-at:active .cv-at-ic{transform:scale(.9)!important}
-}
-/* ===== MOVIMENTO ESTILO APLICATIVO CHINÊS EM TODO O SITE (celular e computador) ===== */
-/* produtos entram suavemente ao rolar a página */
-body.cv-rev .js-item-product[data-cv-rev]{transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
-body.cv-rev .js-item-product[data-cv-rev]:not(.cv-vis){opacity:0;transform:translateY(18px)}
-/* ícone dos títulos dá um pulinho de vez em quando */
-.cv-sh-ic{animation:cvShPulo 4.5s ease-in-out infinite}
-@keyframes cvShPulo{0%,82%,100%{transform:none}86%{transform:translateY(-4px) rotate(-8deg)}90%{transform:translateY(0) rotate(6deg)}94%{transform:rotate(-2deg)}}
-/* setinha do "Ver todos" se mexe */
-.cv-sh-ver svg{animation:cvSeta 1.8s ease-in-out infinite}
-@keyframes cvSeta{0%,100%{transform:none}50%{transform:translateX(3px)}}
-/* etiqueta de desconto com brilho passando */
-.js-offer-label{position:relative;overflow:hidden}
-.js-offer-label::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:cvEtqBrilho 3.5s ease-in-out infinite;pointer-events:none}
-@keyframes cvEtqBrilho{0%,65%{left:-70%}90%,100%{left:130%}}
-.cv-vt-im em{overflow:hidden}
-.cv-vt-im em::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:cvEtqBrilho 3.5s ease-in-out infinite}
-/* ícone de raio da venda relâmpago pisca e o da promoção balança */
-.cv-vt-flash .cv-vt-tt i{animation:cvRaio 1.4s ease-in-out infinite}
-@keyframes cvRaio{0%,100%{box-shadow:0 0 0 0 rgba(255,91,0,.45)}50%{box-shadow:0 0 0 5px rgba(255,91,0,0)}}
-.cv-vt-promo .cv-vt-tt i svg{animation:cvAtBalanco 4s ease-in-out infinite;transform-origin:30% 30%}
-@keyframes cvAtBalanco{0%,16%,100%{transform:none}3%{transform:rotate(14deg)}7%{transform:rotate(-11deg)}11%{transform:rotate(6deg)}14%{transform:rotate(-2deg)}}
-/* toque nos cards de produto afunda um pouco, como botão de aplicativo */
-.js-item-product:active{transform:scale(.98)}
-/* computador: categorias do início com entrada em sequência e movimento ao passar o mouse */
-@media (min-width:768px){
-.section-categories-home .swiper-slide{animation:cvAtIn .55s cubic-bezier(.34,1.56,.64,1) both}
-.section-categories-home .swiper-slide:nth-child(2){animation-delay:.07s}.section-categories-home .swiper-slide:nth-child(3){animation-delay:.14s}.section-categories-home .swiper-slide:nth-child(4){animation-delay:.21s}.section-categories-home .swiper-slide:nth-child(5){animation-delay:.28s}
-@keyframes cvAtIn{from{opacity:0;transform:translateY(14px) scale(.8)}to{opacity:1;transform:none}}
-.section-categories-home .home-category-image{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.section-categories-home .home-category:hover .home-category-image{transform:translateY(-6px) scale(1.06)}
-.cv-sh-ver:hover svg{transform:translateX(4px)}
 }
 /* FIM DO CSS — o código acabou aqui. Se esta linha não aparecer no final do campo, o código foi cortado */
