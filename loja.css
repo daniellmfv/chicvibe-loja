@@ -1806,7 +1806,7 @@ body.cv-cat-app .category-controls-container{padding-bottom:18px!important}
 .cv-atalhos{padding:16px 8px 8px!important}
 .cv-at-nm{font-size:11px!important;white-space:nowrap;letter-spacing:0!important;font-weight:500!important}
 .cv-at-ic{position:relative;width:58px!important;height:58px!important;border-radius:19px!important;overflow:hidden;background:linear-gradient(160deg,#fafafa,#f0f0f2)!important}
-.cv-at-ic svg{width:27px!important;height:27px!important}
+.cv-at-ic svg{width:33px!important;height:33px!important}
 /* entrada: cada ícone aparece com um pulinho, um depois do outro */
 .cv-at{animation:cvAtIn .55s cubic-bezier(.34,1.56,.64,1) both}
 .cv-at:nth-child(2){animation-delay:.07s}.cv-at:nth-child(3){animation-delay:.14s}.cv-at:nth-child(4){animation-delay:.21s}.cv-at:nth-child(5){animation-delay:.28s}
