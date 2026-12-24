@@ -56,9 +56,11 @@ async function vetor(modelo, buf) {
   }
   console.log('produtos no sitemap:', urls.length);
   /* o sitemap demora a mostrar produtos novos: completa com a lista de produtos da loja */
+  let listaLida = false; /* a página de produtos abriu de verdade? */
   const vistos = new Set(urls.map(x => new URL(x.loc).pathname));
   for (let pg = 1; pg <= 30; pg++) {
     let html; try { html = await baixar(LOJA + '/produtos/' + (pg > 1 ? 'page/' + pg + '/' : '')); } catch (e) { break; }
+    if (pg === 1) listaLida = /<\/html>/i.test(html);
     let novos = 0;
     for (const m of html.matchAll(/href="(?:https?:\/\/[^"\/]+)?(\/produtos\/[^"\/?#]+\/)/g)) {
       if (/^\/produtos\/page\//.test(m[1])) continue;
@@ -106,7 +108,10 @@ async function vetor(modelo, buf) {
     } catch (e) { console.log('falhou', loc, e.message); }
     await sleep(300);
   }
-  if (!itens.length) throw new Error('nenhum produto encontrado — índice antigo mantido');
+  /* Loja sem nenhum produto publicado: grava a lista vazia, para o site não mostrar produtos apagados.
+     Só vale se o sitemap e a página de produtos abriram; em qualquer falha de leitura, mantém o índice antigo. */
+  const lojaVazia = !urls.length && listaLida && /<urlset[\s>]/.test(sm);
+  if (!itens.length && !lojaVazia) throw new Error('nenhum produto lido — índice antigo mantido');
   fs.mkdirSync(SAIDA, { recursive: true });
   fs.writeFileSync(path.join(SAIDA, 'produtos.json'), JSON.stringify({ itens }));
   fs.writeFileSync(path.join(SAIDA, 'vetores.json'), JSON.stringify({ dim: 1280, v: vetores, cache }));
