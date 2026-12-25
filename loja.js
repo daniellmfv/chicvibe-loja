@@ -1,4 +1,4 @@
-/*CVVIT*/window.__cvVitD={"itens":[]};/*FIMCVVIT*/
+/*CVVIT*/window.__cvVitD={"itens":[{"n":"Relógio feminino de quartzo com brilho","u":"/produtos/relogio-feminino-de-quartzo-com-brilho-jpwsc/","img":"https://dcdn-us.mitiendanube.com/stores/007/669/184/products/o1cn01r21ugg1m4fm5uakff_2214962314900-0-cib-a1128072be15d393a517981371329989-240-0.webp","p":"R$117,83","pc":null,"d":null,"ok":1}]};/*FIMCVVIT*/
 var __cvM=[];
 /* CHIC VIBE — SCRIPT DA LOJA (tudo em um). Cada parte roda separada: se uma der erro, as outras continuam. */
 
