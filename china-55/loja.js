@@ -91,9 +91,18 @@
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('cc-aberto')) abrir(false); });
   /* o botão do tema abria o menu antigo: aqui ele abre o novo */
   d.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.header .menu-trigger-holder, #cc-nav button, .mobile-app-menu [data-page="categorias"]');
+    var t = e.target.closest && e.target.closest('.header .menu-trigger-holder, #cc-nav button');
     if (!t || !$('#cc-menu')) return;
     e.preventDefault(); e.stopPropagation(); abrir(true);
+  }, true);
+
+  /* Categorias, na barra de baixo, abre a tela própria; tocar de novo fecha */
+  d.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.mobile-app-menu .menu-item, .mobile-app-menu a');
+    if (!t) return;
+    var cat = !!e.target.closest('[data-page="categorias"]'), on = h.classList.contains('cc-cats-on');
+    if (cat) { e.preventDefault(); e.stopPropagation(); if (on) fecharTela(); else location.hash = 'categorias'; }
+    else if (on && /^\/?$/.test(location.pathname) && e.target.closest('[data-page="inicio"], [data-page="home"]')) { e.preventDefault(); e.stopPropagation(); fecharTela(); }
   }, true);
 
   function barraTopo() {
@@ -353,11 +362,79 @@
       '<p class="c-nota">Favoritos e vistos ficam guardados só neste aparelho. O preço pode mudar: vale o que aparece na página do produto.</p></div>');
     e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'Minha conta'); e.tabIndex = -1;
     d.body.appendChild(e);
-    $('.c-x', e).addEventListener('click', function () { if (veio) history.back(); else { history.replaceState(null, '', location.pathname + location.search); rota(); } });
+    $('.c-x', e).addEventListener('click', fecharTela);
     return e;
   }
   var veio = false;
+  /* ---------- tela de categorias (botão da barra de baixo) ----------
+     Os produtos vêm da própria página da categoria, lida só quando o cliente toca nela. */
+  var LIDAS = {}, atual = 0;
+  function lerCategoria(u) {
+    return LIDAS[u] || (LIDAS[u] = fetch(u, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (t) {
+      var pg = new DOMParser().parseFromString(t, 'text/html'), vistos = {};
+      return $$('.box-product', pg).map(function (c) {
+        var a = $('a[href$="/p"]', c), i = $('.image-ratio img', c), z = $('product-card-prices', c), v = {};
+        try { v = JSON.parse(z.getAttribute(':product')).prices.data; } catch (e) { v = {}; }
+        return a && { u: a.getAttribute('href').replace(/^https?:\/\/[^/]+/, ''), n: limpo($('.product-name', c)), i: i ? i.getAttribute('data-src') || '' : '', p: v.price_discount > 0 ? v.price_discount_formated : '' };
+      }).filter(function (x) { return x && !vistos[x.u] && (vistos[x.u] = 1); });
+    }).catch(function (e) { delete LIDAS[u]; throw e; }));
+  }
+  function mostraCategoria(n) {
+    atual = n; try { sessionStorage.c55_cat = n; } catch (e) { /* sem memória da aba */ }
+    var c = ATALHOS[n], f = FAIXAS[c[1].slice(1)] || [c[0], ''], q = $('#cc-cats .t-q');
+    $$('#cc-cats .t-l button').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
+    q.innerHTML = '<a class="t-faixa" href="' + c[1] + '">' + foto(c[2] + '-g') + '<b>' + f[0] + '</b><small>' + f[1] + '</small></a><div class="t-p" aria-live="polite"><div class="t-esp"></div><div class="t-esp"></div><div class="t-esp"></div><div class="t-esp"></div></div>';
+    q.scrollTop = 0;
+    var p = $('.t-p', q), poe = function (l, max) {
+      var g = novo('div', '', ''); g.className = 't-g';
+      l.slice(0, max).forEach(function (x) { g.appendChild(cartao(x, true)); });
+      p.appendChild(g);
+    };
+    lerCategoria(c[1]).then(function (l) {
+      if (atual !== n) return;
+      p.innerHTML = '';
+      if (l.length) {
+        poe(l, 12);
+        p.insertAdjacentHTML('beforeend', '<a class="t-tudo" href="' + c[1] + '">' + (n === 7 ? 'Ver a loja inteira' : 'Ver tudo em ' + c[0]) + '</a>');
+        pintaFav(); return;
+      }
+      p.innerHTML = '<div class="t-vz">' + icone(c[3]) + '<b>Ainda sem produtos aqui</b><p>Estamos escolhendo o que vai entrar nesta categoria.</p></div>';
+      if (c[1] === '/mais-vendidos') return;
+      return lerCategoria('/mais-vendidos').then(function (m) {
+        if (atual !== n || !m.length) return;
+        p.insertAdjacentHTML('beforeend', '<h2>Enquanto isso, veja os mais vendidos</h2>'); poe(m, 4); pintaFav();
+      });
+    }).catch(function () {
+      if (atual !== n || $('.t-vz', p)) return;
+      p.innerHTML = '<div class="t-vz"><b>Não deu para carregar</b><p>Confira a sua internet ou abra a página da categoria.</p><a class="t-tudo" href="' + c[1] + '">Abrir ' + c[0] + '</a></div>';
+    });
+  }
+  function telaCategorias() {
+    var e = novo('div', 'cc-cats', '<div class="t-topo"><h1>Categorias</h1><form action="/busca" role="search"><input name="q" type="search" placeholder="O que você procura?" aria-label="Buscar na loja" autocomplete="off"><button aria-label="Buscar"><svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l4.500 4.500"/></svg></button></form></div>' +
+      '<div class="t-m"><div class="t-l">' + ATALHOS.map(function (c) { return '<button type="button"><img src="' + B + 'icone-' + c[3] + '.webp" alt="" width="40" height="40">' + c[0] + '</button>'; }).join('') + '</div><div class="t-q"></div></div>');
+    e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'Categorias'); e.tabIndex = -1;
+    d.body.appendChild(e);
+    $$('.t-l button', e).forEach(function (b, i) { b.addEventListener('click', function () { mostraCategoria(i); }); });
+    var u = location.pathname.split('/')[1], n = ATALHOS.map(function (c) { return c[1]; }).indexOf('/' + u);
+    /* ao voltar de um produto, reabre a mesma categoria */
+    if (n < 0) try { n = +sessionStorage.c55_cat || 0; } catch (x) { n = 0; }
+    mostraCategoria(ATALHOS[n] ? n : 0);
+    return e;
+  }
+  function rotaCategorias() {
+    var sim = location.hash === '#categorias', e = $('#cc-cats');
+    h.classList.toggle('cc-cats-on', sim);
+    if (!sim) return;
+    if (h.classList.contains('cc-aberto')) abrir(false);
+    (e || telaCategorias()).focus();
+  }
+  /* sai da tela aberta sem deixar um passo a mais no botão voltar */
+  function fecharTela() { if (veio) history.back(); else { history.replaceState(null, '', location.pathname + location.search); rota(); } }
   function rota() {
+    rotaCategorias();
     var s = location.hash, sim = s === '#conta' || s === '#favoritos', e = $('#cc-conta');
     if (!sim) { if (e && h.classList.contains('cc-conta-on')) h.classList.remove('cc-conta-on'); return; }
     if (h.classList.contains('cc-aberto')) abrir(false);
