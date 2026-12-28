@@ -1,0 +1,360 @@
+/* China 55: visual da loja na Yampi (tema Stars).
+   Quem decide se este arquivo entra na página é o script "China 55" da Yampi. */
+(function () {
+  if (window.__c55) return;
+  window.__c55 = 1;
+  var d = document, h = d.documentElement;
+  var B = (d.currentScript && d.currentScript.src || 'https://daniellmfv.github.io/chicvibe-loja/china-55/loja.js').replace(/[^/]*$/, '');
+  var WHATS = 'https://wa.me/5586999657173', EMAIL = 'contato@china55.com.br', RASTREIO = 'https://get.rastreio.net/';
+  var CONTA = 'https://chic-vibe.pay.yampi.com.br/minha-conta';
+  var $ = function (s, r) { return (r || d).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+  var foto = function (n) { return '<img src="' + B + n + '.webp" alt="">'; };
+  function novo(tag, id, html) { var e = d.createElement(tag); if (id) e.id = id; e.className = 'cc'; e.innerHTML = html; return e; }
+
+  var P = {
+    menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6L6 18', seta: 'M9 5l7 7-7 7', casa: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
+    estrela: 'M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.500L4 9.7 9.6 9z', novo: 'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',
+    etiqueta: 'M4 4h8l8 8-8 8-8-8zM8.5 8.500h.01', grade: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    caminhao: 'M3 6h11v10H3zM14 10h4l3 3v3h-7zM7 19.500a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.600zM17.5 19.500a1.8 1.8 0 100-3.6 1.8 1.8 0 000 3.600z',
+    fala: 'M20.5 11.500a8 8 0 01-11.8 7L4 20l1.4-4.400A8 8 0 1120.5 11.500z', carta: 'M3.5 6h17v12h-17zM4 7l8 6 8-6', relogio: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3.5 2',
+    ajuda: 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.500a2.5 2.5 0 113.6 2.200c-.8.4-1.1.9-1.1 1.800M12 16.800h.01', volta: 'M4 9h11a5 5 0 010 10H8M4 9l4-4M4 9l4 4',
+    coracao: 'M12 20C7 16.500 3.5 13 3.5 9A4.5 4.500 0 0112 7a4.5 4.500 0 018.5 2c0 4-3.5 7.500-8.5 11z', conta: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-7 8-7s8 3 8 7', cartao: 'M3 6h18v13H3zM3 10h18M7 15h4', caixa: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', certo: 'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6',
+    escudo: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4', aviao: 'M21 4L3 11l6 3 3 6zM9 14l5-5'
+  };
+  var ic = function (n, c) { return '<svg class="c-ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; };
+
+  var CATS = [['Eletrônicos', '/eletronicos', 'celular'], ['Esportes', '/esportes', 'corda'], ['Pet shop', '/pet-shop', 'brinquedos'], ['Automotivo', '/automotivo', 'carro']];
+  var ATALHOS = CATS.concat([['Novidades', '/novidades', 'faixas'], ['Mais vendidos', '/mais-vendidos', 'escova'], ['Ofertas', '/ofertas', 'portacabos'], ['Ver tudo', '/todos-os-produtos', 'portamalas']]);
+  var QUADROS = [['Tecnologia que ajuda', 'Eletrônicos pequenos', 'Ver eletrônicos', '/eletronicos', ['celular']], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', ['corda']],
+    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', ['brinquedos']], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', ['carro', 'portamalas']]];
+  /* endereço da categoria: título, frase, desenho e cor da faixa */
+  var FAIXAS = {
+    'eletronicos': ['Eletrônicos pequenos', 'Acessórios que resolvem o dia a dia.', 'celular', ''],
+    'esportes': ['Esportes e lazer', 'Para treinar em casa, na rua ou na academia.', 'corda', 'f-verde'],
+    'pet-shop': ['Pet shop', 'Brinquedos e cuidados para cães e gatos.', 'brinquedos', 'f-amarelo'],
+    'automotivo': ['Automotivo', 'Organização e praticidade para o seu carro.', 'carro', 'f-rosa'],
+    'novidades': ['Novidades', 'O que acabou de chegar na loja.', 'faixas', ''],
+    'mais-vendidos': ['Mais vendidos', 'Os produtos que mais saem.', 'escova', 'f-amarelo'],
+    'ofertas': ['Ofertas', 'Preços menores por tempo limitado.', 'portacabos', ''],
+    'ofertas-da-semana': ['Ofertas da semana', 'Uma seleção com preço menor.', 'portacabos', ''],
+    'todos-os-produtos': ['Todos os produtos', 'A loja inteira em um só lugar.', 'portamalas', 'f-rosa']
+  };
+  FAIXAS.ofertas[1] = 'Uma seleção com preço menor.';
+  var AJUDA = {
+    'contato': ['Fale com a gente', 'Escolha o jeito mais fácil para você.', ''], 'rastrear-pedido': ['Rastrear pedido', 'Veja onde está a sua encomenda.', 'f-verde'],
+    'faq': ['Perguntas frequentes', 'As dúvidas mais comuns, respondidas.', 'f-amarelo'], 'como-funciona-a-entrega': ['Como funciona a entrega', 'Da China até a sua casa.', 'f-verde'],
+    'trocas-e-devolucoes': ['Trocas e devoluções', '', 'f-rosa'], 'taxas-e-importacao': ['Taxas e importação', '', 'f-amarelo'], 'nossa-historia': ['Nossa história', '', '']
+  };
+
+  /* ---------- peças fixas ---------- */
+  function inicio() {
+    var topo = $('#section-header');
+    if (!topo || !d.body.classList.contains('home') || $('#c55-inicio')) return;
+    var e = d.createElement('div');
+    e.id = 'c55-inicio';
+    e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div></div>' +
+      '<div class="c-w"><div class="c-cats">' + ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + foto(c[2]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
+      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + b[4].map(foto).join('') + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
+    topo.parentNode.insertBefore(e, topo.nextSibling);
+  }
+
+  function linha(icone, texto, href, extra) {
+    return '<li><a href="' + href + '"' + (/^http/.test(href) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(icone) + '<span>' + texto + (extra ? '<small>' + extra + '</small>' : '') + '</span>' + ic('seta', 'c-seta') + '</a></li>';
+  }
+  var antes;
+  function abrir(sim) {
+    if (sim) antes = d.activeElement;
+    h.classList.toggle('cc-aberto', sim);
+    $('#cc-menu').setAttribute('aria-hidden', String(!sim));
+    if (sim) $('#cc-menu').focus(); else if (antes && antes.focus) antes.focus();
+  }
+  function menu() {
+    if ($('#cc-menu')) return;
+    var f = novo('div', 'cc-fundo', ''), m = novo('nav', 'cc-menu',
+      '<header>' + foto('logo') + '<button class="c-x" aria-label="Fechar menu">' + ic('x') + '</button><p>Olá! Boas compras<small>Seus pedidos e favoritos em um só lugar</small></p>' +
+      '<div class="c-bt"><a href="#conta">Minha conta</a><a href="#favoritos">Favoritos</a></div></header>' +
+      '<h3>Categorias</h3><div class="c-g">' + CATS.map(function (c) { return '<a href="' + c[1] + '">' + c[0] + foto(c[2]) + '</a>'; }).join('') + '</div>' +
+      '<ul>' + linha('novo', 'Novidades', '/novidades') + linha('estrela', 'Mais vendidos', '/mais-vendidos') + linha('etiqueta', 'Ofertas', '/ofertas') + linha('grade', 'Todos os produtos', '/todos-os-produtos') + '</ul>' +
+      '<div class="c-sep"></div><h3>Atendimento</h3><ul>' + linha('fala', 'WhatsApp', WHATS, '(86) 99965-7173') + linha('caminhao', 'Rastrear pedido', RASTREIO) +
+      linha('ajuda', 'Perguntas frequentes', '/atendimento/faq') + linha('volta', 'Trocas e devoluções', '/atendimento/trocas-e-devolucoes') + '</ul>');
+    m.setAttribute('aria-label', 'Menu da loja'); m.setAttribute('aria-hidden', 'true'); m.tabIndex = -1;
+    d.body.appendChild(f); d.body.appendChild(m);
+    f.addEventListener('click', function () { abrir(false); });
+    $('.c-x', m).addEventListener('click', function () { abrir(false); });
+  }
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && h.classList.contains('cc-aberto')) abrir(false); });
+  /* o botão do tema abria o menu antigo: aqui ele abre o novo */
+  d.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.header .menu-trigger-holder, #cc-nav button, .mobile-app-menu [data-page="categorias"]');
+    if (!t || !$('#cc-menu')) return;
+    e.preventDefault(); e.stopPropagation(); abrir(true);
+  }, true);
+
+  function barraTopo() {
+    var hd = $('#section-header .header');
+    if (!hd) return;
+    if (!$('#cc-nav')) hd.parentNode.insertBefore(novo('div', 'cc-nav', '<div><button type="button">' + ic('menu') + 'Categorias</button>' +
+      CATS.map(function (c) { return '<a href="' + c[1] + '">' + c[0] + '</a>'; }).join('') + '<a href="/novidades">Novidades</a><a href="/mais-vendidos">Mais vendidos</a><a class="c-of" href="/ofertas">' + ic('etiqueta') + 'Ofertas</a>' +
+      '<a class="c-fim" href="' + RASTREIO + '" target="_blank" rel="noopener">' + ic('caminhao') + 'Rastrear pedido</a></div>'), hd.nextSibling);
+    var b = $('.header .search-bar input');
+    if (b && b.placeholder !== 'O que você procura?') b.placeholder = 'O que você procura?';
+  }
+
+  function selos() {
+    var r = $('.footer');
+    if (!r || $('#cc-selos')) return;
+    var s = [['aviao', 'Direto da China', 'Envio para todo o Brasil'], ['caminhao', 'Pedido com rastreio', 'Acompanhe cada etapa'], ['volta', '7 dias para desistir', 'Contados do recebimento'], ['fala', 'Fale com a gente', 'Atendimento por WhatsApp']];
+    r.parentNode.insertBefore(novo('div', 'cc-selos', '<div>' + s.map(function (x) { return '<p>' + ic(x[0]) + '<span><b>' + x[1] + '</b>' + x[2] + '</span></p>'; }).join('') + '</div>'), r);
+  }
+
+  /* ---------- categorias, busca e ajuda ---------- */
+  function faixa(alvo, f) {
+    if (!alvo || $('#cc-faixa')) return;
+    var e = novo('div', 'cc-faixa', '<div><h1></h1>' + (f[1] ? '<p></p>' : '') + '</div>' + (f[2] ? foto(f[2]) : ''));
+    if (f[3]) e.classList.add(f[3]);
+    $('h1', e).textContent = f[0]; if (f[1]) $('p', e).textContent = f[1];
+    alvo.parentNode.insertBefore(e, alvo);
+    h.classList.add('cc-faixa-on');
+  }
+  function categoria() {
+    var c = $('.category-content'); if (!c) return;
+    var sl = location.pathname.split('/').filter(Boolean)[0] || '', t = $('.category-content h1.theme-title'), f = FAIXAS[sl];
+    if (!f) {
+      if (!t || !t.textContent.trim()) return;
+      var n = t.textContent.trim();
+      f = [n === n.toUpperCase() ? n.charAt(0) + n.slice(1).toLowerCase() : n, '', 'portamalas', ''];
+    }
+    var fl = $('.flex-holder', c);
+    if (fl && !$('#cc-faixa')) { var w = novo('div', '', ''); w.className = 'container'; fl.parentNode.insertBefore(w, fl); var m = d.createElement('i'); w.appendChild(m); faixa(m, f); m.remove(); }
+    var vz = $('.holder-results .alert', c), meu = $('#cc-vazio');
+    var vazio = vz && /Nenhum produto/i.test(vz.textContent);
+    if (vazio && !meu) {
+      vz.parentNode.insertBefore(novo('div', 'cc-vazio', foto(f[2]) + '<h2>Produtos chegando</h2><p>Ainda não há itens aqui. Enquanto isso, veja o que já está na loja.</p><a href="/todos-os-produtos">Ver todos os produtos</a><a href="' + WHATS + '" target="_blank" rel="noopener">Pedir um produto</a>'), vz);
+      if (/^busca/.test(sl)) { $('#cc-vazio h2').textContent = 'Nada encontrado'; $('#cc-vazio p').textContent = 'Tente uma palavra mais curta ou veja a loja inteira.'; }
+    } else if (!vazio && meu) meu.remove();
+  }
+  function ajuda() {
+    var s = $('.section-pages'), c = $('.section-pages .content'); if (!c) return;
+    var sl = location.pathname.split('/').filter(Boolean).pop(), a = AJUDA[sl], t = $('.section-pages .content>.theme-title');
+    if (!a) a = [t ? t.textContent.trim() : 'Atendimento', '', ''];
+    faixa(s, [a[0], a[1], '', a[2]]);
+    if (s.dataset.cc) return;
+    s.dataset.cc = 1;
+    var fx = $('#cc-faixa'); if (fx) { var w = d.createElement('div'); w.className = 'container'; fx.parentNode.insertBefore(w, fx); w.appendChild(fx); }
+    $$('a[href*="/atendimento/"]', s).forEach(function (l) {
+      if (c.contains(l)) return;
+      var u = l.closest('ul') || l.parentNode; u.classList.add('cc-lado');
+      if (l.pathname === location.pathname) l.classList.add('cc-aqui');
+    });
+    var ed = $('.editor-theme', c); if (!ed) return;
+    trocaNome(s);
+    if (sl === 'contato') {
+      ed.innerHTML = '<div id="cc-cont" class="cc"><a href="' + WHATS + '" target="_blank" rel="noopener"><i>' + ic('fala') + '</i><span><b>WhatsApp</b>(86) 99965-7173</span></a>' +
+        '<a href="mailto:' + EMAIL + '"><i>' + ic('carta') + '</i><span><b>E-mail</b>' + EMAIL + '</span></a>' +
+        '<a href="' + RASTREIO + '" target="_blank" rel="noopener"><i>' + ic('caminhao') + '</i><span><b>Rastrear pedido</b>Veja onde está a encomenda</span></a>' +
+        '<div><i>' + ic('relogio') + '</i><span><b>Horário</b>Segunda a sexta, das 9h às 18h. Sábado, das 9h às 12h.</span></div></div>' +
+        '<div><h2>Para agilizar o seu atendimento</h2><p>Informe o nome usado na compra, o número do pedido, o e-mail cadastrado e a sua dúvida.</p><p>Respondemos em até 24 horas úteis.</p></div>';
+    }
+    if (sl === 'rastrear-pedido') ed.insertAdjacentHTML('afterbegin', '<a class="cc-cta" href="' + RASTREIO + '" target="_blank" rel="noopener">' + ic('caminhao') + 'Rastrear agora</a>');
+    if (sl === 'faq') {
+      /* o texto da Yampi vem com títulos dentro de listas: junta tudo em ordem e separa por pergunta */
+      var cx = d.createElement('div'), g = null, peso = function (n) { return n.textContent.replace(/\s/g, '').length; };
+      (function anda(pai, lista) {
+        [].slice.call(pai.childNodes).forEach(function (n) {
+          var el = n.nodeType === 1;
+          if (!el && !(n.nodeType === 3 && n.data.trim())) return;
+          if (el && /^H[1-4]$/.test(n.tagName)) {
+            g = d.createElement('details'); g.innerHTML = '<summary><span></span>' + ic('seta') + '</summary><div></div>';
+            $('span', g).textContent = n.textContent.trim(); cx.appendChild(g); return;
+          }
+          if (el && $('h1,h2,h3,h4', n)) { anda(n, /^[OU]L$/.test(n.tagName) ? n.tagName : lista); return; }
+          var dst = g ? g.lastChild : cx;
+          if (el && n.tagName === 'LI') { var u = dst.lastElementChild; if (!u || u.tagName !== lista || !u.dataset.cc) { u = d.createElement(lista || 'UL'); u.dataset.cc = 1; dst.appendChild(u); } dst = u; }
+          dst.appendChild(n.cloneNode(true));
+        });
+      })(ed, 'UL');
+      if (g && peso(cx) === peso(ed)) { $('details', cx).open = true; ed.innerHTML = ''; ed.appendChild(cx); ed.classList.add('cc-faq'); }
+    }
+  }
+
+  /* ---------- produto ---------- */
+  function produto() {
+    var b = $('.main-product-buy-button-holder'), bt = b && $('.btn', b); if (!bt) return;
+    $$('.sku-option>label').forEach(function (l) {
+      if (/<i|fa-plane/i.test(l.textContent)) l.textContent = 'Produto internacional';
+      if (/^\s*color\s*$/i.test(l.textContent)) l.textContent = 'Cor';
+    });
+    var fr = $('.main-product-shipping>label');
+    if (fr && /SIMULAR/.test(fr.textContent)) fr.textContent = 'Simular frete';
+    var tx = [].slice.call(bt.childNodes).filter(function (n) { return n.nodeType === 3 && /COMPRAR AGORA/.test(n.data); })[0] || $$('*', bt).filter(function (n) { return !n.children.length && /^\s*COMPRAR AGORA\s*$/.test(n.textContent); })[0];
+    if (tx) tx.textContent = 'Comprar agora';
+    if (!$('#cc-conf')) {
+      var li = function (i, t, s) { return '<li>' + ic(i) + '<span><b>' + t + '</b>' + s + '</span></li>'; };
+      b.parentNode.insertBefore(novo('ul', 'cc-conf', li('caminhao', 'Enviado da China com rastreio', 'O código chega depois do envio.') + li('volta', '7 dias para desistir', 'Contados do dia em que você recebe.') +
+        li('fala', 'Ficou com dúvida?', '<a href="' + WHATS + '?text=' + encodeURIComponent('Oi! Tenho uma dúvida sobre este produto: ' + location.origin + location.pathname) + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>')), b.nextSibling);
+    }
+    if (!$('#cc-barra')) {
+      var e = novo('div', 'cc-barra', '<a href="/">' + ic('casa') + 'Início</a><a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Dúvida</a><button type="button">Comprar agora</button>');
+      d.body.appendChild(e);
+      $('button', e).addEventListener('click', function () { var x = $('.main-product-buy-button-holder .btn'); if (x) x.click(); var f = $('.holder-variant-button:not(.disabled)'); if (f && !$('.variant-button.selected', f)) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+    }
+  }
+
+  /* ---------- minha conta, favoritos e vistos ----------
+     O endereço da conta da Yampi não aceita código da loja. Esta tela reúne o que é da loja e leva
+     aos pedidos, que ficam lá. Favoritos e vistos ficam só no aparelho do cliente. */
+  function ler(k) { try { var v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return false; } return true; }
+  var FAV = 'c55_favoritos', VIS = 'c55_vistos';
+  function ehFav(u) { return ler(FAV).some(function (x) { return x.u === u; }); }
+  function aviso(txt, ver) {
+    var e = $('#cc-aviso') || d.body.appendChild(novo('div', 'cc-aviso', '<span></span><a href="#favoritos">Ver favoritos</a>'));
+    e.setAttribute('role', 'status'); $('span', e).textContent = txt; $('a', e).style.display = ver ? '' : 'none';
+    e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 2600);
+  }
+  function trocaFav(it) {
+    var l = ler(FAV), tem = ehFav(it.u);
+    l = l.filter(function (x) { return x.u !== it.u; });
+    if (!tem) l.unshift(it);
+    if (!gravar(FAV, l.slice(0, 60))) { aviso('O seu navegador não deixou salvar.'); return; }
+    aviso(tem ? 'Removido dos favoritos' : 'Salvo nos favoritos', !tem);
+    pintaFav(); if ($('#cc-conta')) listas();
+  }
+  function pintaFav() {
+    $$('.cc-fav').forEach(function (b) {
+      var s = ehFav(b.dataset.u);
+      if (b.getAttribute('aria-pressed') !== String(s)) { b.setAttribute('aria-pressed', String(s)); b.setAttribute('aria-label', s ? 'Tirar dos favoritos' : 'Salvar nos favoritos'); }
+    });
+  }
+  function botaoFav(u, pega) {
+    var b = d.createElement('button');
+    b.type = 'button'; b.className = 'cc-fav'; b.dataset.u = u; b.innerHTML = ic('coracao');
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); trocaFav(pega()); });
+    return b;
+  }
+  function limpo(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function favoritos() {
+    $$('.box-product').forEach(function (c) {
+      var a = $('a[href$="/p"]', c); if (!a) return;
+      var u = a.pathname, b = $('.cc-fav', c);
+      if (b && b.dataset.u === u) return;
+      if (b) b.remove();
+      c.appendChild(botaoFav(u, function () {
+        var i = $('.image-ratio img', c);
+        return { u: u, n: limpo($('.product-name', c)), p: limpo($('.product-actual-price', c)).replace(/, /, ','), i: i ? i.getAttribute('data-src') || i.src : '' };
+      }));
+    });
+    var pg = $('.main-product-image'), n = $('.main-product-name');
+    if (pg && n && /\/p$/.test(location.pathname)) {
+      var este = function () {
+        var i = $('.main-product-image img');
+        return { u: location.pathname, n: limpo(n), p: limpo($('.main-product-prices .actual-price')).replace(/, /, ','), i: i ? i.src : '' };
+      };
+      if (!$('.cc-fav', pg.parentNode)) { pg.parentNode.style.position = 'relative'; var bt = botaoFav(location.pathname, este); bt.classList.add('c-g'); pg.parentNode.appendChild(bt); }
+      var it = este();
+      if (it.i) {
+        var v = ler(VIS);
+        if (!v[0] || v[0].u !== it.u || (it.p && v[0].p !== it.p)) gravar(VIS, [it].concat(v.filter(function (x) { return x.u !== it.u; })).slice(0, 12));
+      }
+    }
+    pintaFav();
+  }
+  function cartao(x, tira) {
+    var e = d.createElement('div'), a = d.createElement('a'), i = d.createElement('img'), n = d.createElement('b');
+    if (!/^\/[^/]/.test(x.u)) return e;
+    a.href = x.u; i.alt = ''; i.loading = 'lazy'; if (/^https:/.test(x.i)) i.src = x.i;
+    n.textContent = x.n; a.appendChild(i); a.appendChild(n);
+    if (/R\$/.test(x.p)) { var s = d.createElement('span'); s.textContent = x.p; a.appendChild(s); }
+    e.appendChild(a);
+    if (tira) e.appendChild(botaoFav(x.u, function () { return x; }));
+    return e;
+  }
+  function listas() {
+    [[FAV, '#cc-favs', true], [VIS, '#cc-vis', false]].forEach(function (k) {
+      var c = $(k[1]), l = ler(k[0]); c.innerHTML = '';
+      l.forEach(function (x) { c.appendChild(cartao(x, k[2])); });
+      c.parentNode.classList.toggle('c-nada', !l.length);
+    });
+    $('#cc-conta .c-qt').textContent = ler(FAV).length || '';
+    pintaFav();
+  }
+  function telaConta() {
+    var PED = CONTA + '/pedidos', p = function (i, t, s) { return '<a href="' + PED + '"><i>' + ic(i) + '</i><b>' + t + '</b><small>' + s + '</small></a>'; };
+    var at = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + t + '</a>'; };
+    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + foto('logo') + '</div></div>' +
+      '<div class="c-in c-corpo"><section class="c-ola"><i>' + ic('conta') + '</i><div><h2>Olá! Que bom ver você.</h2><p>Entre com o e-mail usado na compra. Não precisa criar cadastro antes.</p></div><a href="' + CONTA + '/login">Entrar</a></section>' +
+      '<section class="c-ped"><header><h2>Minhas compras</h2><a href="' + PED + '">Ver todas</a></header><div>' +
+      p('cartao', 'A pagar', 'Pix ou boleto esperando') + p('caixa', 'Pago', 'Preparando o envio') + p('caminhao', 'A caminho', 'Com código de rastreio') + p('certo', 'Entregue', 'Compra concluída') +
+      '</div><p>Abra a compra para ver em qual etapa ela está, pagar o Pix e pegar o código de rastreio.</p></section>' +
+      '<section class="c-ata">' + at('caminhao', 'Rastrear encomenda', RASTREIO) + at('fala', 'Falar no WhatsApp', WHATS) + at('volta', 'Trocas e devoluções', '/atendimento/trocas-e-devolucoes') + at('ajuda', 'Perguntas frequentes', '/atendimento/faq') + '</section>' +
+      '<section class="c-lista" id="cc-sfav"><h2>Meus favoritos <em class="c-qt"></em></h2><div class="c-gr" id="cc-favs"></div><div class="c-vz">' + ic('coracao') + '<b>Nenhum favorito ainda</b><p>Toque no coração de um produto para guardar aqui.</p><a href="/todos-os-produtos">Ver produtos</a></div></section>' +
+      '<section class="c-lista"><h2>Vistos por último</h2><div class="c-gr" id="cc-vis"></div><div class="c-vz"><p>Os produtos que você abrir aparecem aqui.</p></div></section>' +
+      '<p class="c-nota">Favoritos e vistos ficam guardados só neste aparelho. O preço pode mudar: vale o que aparece na página do produto.</p></div>');
+    e.setAttribute('role', 'dialog'); e.setAttribute('aria-label', 'Minha conta'); e.tabIndex = -1;
+    d.body.appendChild(e);
+    $('.c-x', e).addEventListener('click', function () { if (veio) history.back(); else { history.replaceState(null, '', location.pathname + location.search); rota(); } });
+    return e;
+  }
+  var veio = false;
+  function rota() {
+    var s = location.hash, sim = s === '#conta' || s === '#favoritos', e = $('#cc-conta');
+    if (!sim) { if (e && h.classList.contains('cc-conta-on')) h.classList.remove('cc-conta-on'); return; }
+    if (h.classList.contains('cc-aberto')) abrir(false);
+    if (!e) e = telaConta();
+    listas(); h.classList.add('cc-conta-on'); e.scrollTop = 0; e.focus();
+    if (s === '#favoritos') $('#cc-sfav').scrollIntoView();
+  }
+  addEventListener('hashchange', function () { veio = true; rota(); });
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="/minha-conta"]');
+    if (!a || a.closest('#cc-conta') || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); e.stopPropagation(); location.hash = 'conta';
+  }, true);
+
+  /* ---------- marca ---------- */
+  function trocaNome(r) {
+    if (!r) return;
+    var w = d.createTreeWalker(r, 4), n;
+    while ((n = w.nextNode())) {
+      if (!/1688/.test(n.data) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+      n.data = n.data.replace(/[\w.]+@1688global\.com\.br/ig, EMAIL).replace(/1688 ?(global|brazil|brasil)/ig, 'China 55');
+      var l = n.parentNode.closest('a[href^="mailto:"]');
+      if (l) l.href = 'mailto:' + EMAIL;
+    }
+  }
+  var LAN = '<svg viewBox="0 0 40 40" class="c-lan"><path d="M20 1v6M20 33v6M16 33v4M24 33v4" stroke="#0A6B38" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="6" width="14" height="4" rx="1.5" fill="#0A6B38"/><rect x="13" y="30" width="14" height="4" rx="1.5" fill="#0A6B38"/><ellipse cx="20" cy="20" rx="16" ry="11" fill="#D3121F"/><path d="M20 9v22M12 10.500q-5 9.5 0 19M28 10.500q5 9.5 0 19" stroke="#8E0A14" stroke-width="1.4" fill="none"/></svg>';
+  function marca() {
+    var logo = B + 'logo.webp';
+    $$('.header .logo img, .holder-footer-logo .logo img').forEach(function (i) {
+      if (i.getAttribute('src') !== logo) { i.src = logo; i.alt = 'China 55'; i.removeAttribute('data-src'); }
+    });
+    var t = $('.holder-footer-logo .-description');
+    if (t && !t.dataset.c55) { t.dataset.c55 = 1; t.textContent = 'Achados da China, com envio para todo o Brasil.'; }
+    var o = $('.mobile-app-menu .destaque svg:not(.c-lan)');
+    if (o) o.outerHTML = LAN;
+    if (/1688/.test(d.title)) d.title = d.title.replace(/1688 ?(brazil|brasil|global)?/ig, 'China 55');
+    $$('.collection-name').forEach(function (c) { if (/^\s*Ultimos Lan/.test(c.textContent) && !c.children.length) c.textContent = 'Últimos lançamentos'; });
+    trocaNome($('.footer')); trocaNome($('#section-header'));
+  }
+  /* o tema antigo tem laranja fixo em vários estilos: troca pelo vermelho */
+  function cores() {
+    $$('style:not([data-c55])').forEach(function (s) {
+      s.dataset.c55 = 1;
+      var a = s.textContent, b = a.replace(/#ff5c00|#ff6b00|#ff6a1a/ig, '#D3121F').replace(/255, ?92, ?0/g, '211,18,31').replace(/#fff8f5/ig, '#FFF4F3');
+      if (a !== b) s.textContent = b;
+    });
+  }
+
+  function tudo() {
+    [cores, menu, barraTopo, inicio, categoria, ajuda, produto, favoritos, selos, marca].forEach(function (f) {
+      try { f(); } catch (e) { if (window.console) console.warn('China 55:', f.name, e); }
+    });
+  }
+  var fila;
+  function vigia() {
+    tudo(); rota();
+    new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
+  }
+  if (d.readyState === 'complete') vigia(); else addEventListener('load', vigia);
+})();
