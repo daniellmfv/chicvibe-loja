@@ -244,6 +244,17 @@ html.c55 .main-product-prices .installment-text,html.c55 .main-product-prices .i
 html.c55 .show-installments{color:var(--m)!important;font-size:14px!important}
 html.c55 .china-brasil-box{border-radius:22px!important;border:0!important;background:#fff!important;box-shadow:none!important;overflow:hidden;margin:12px 0!important}
 html.c55 .china-top-row{background:#fff!important}
+html.c55 .china-top-row{display:block!important;padding:18px 18px 16px!important}
+.cc-rota{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px}
+.cc-rota>div:not(.cc-voo){display:grid;justify-items:center;text-align:center;line-height:1.25}
+.cc-band{width:48px;height:32px;border-radius:6px;box-shadow:0 0 0 1px #0000001a,0 4px 10px #0000001f;margin-bottom:8px}
+.cc-rota b{font-size:15px;font-weight:700;color:var(--k)}
+.cc-rota small{font-size:12px;color:var(--m)}
+.cc-voo{position:relative;height:34px;margin-bottom:38px;overflow:hidden;background:radial-gradient(circle,#d9b9b4 1.6px,transparent 2px) 0 50%/11px 4px repeat-x}
+.cc-voo i{position:absolute;inset:0;animation:cc-voa 4s cubic-bezier(.45,.05,.55,.95) infinite}
+.cc-voo svg{position:absolute;left:0;top:3px;width:28px;height:28px;fill:var(--r);background:#fff;box-shadow:0 0 0 3px #fff;border-radius:4px}
+@keyframes cc-voa{0%{transform:translateX(0);opacity:0}10%{opacity:1}88%{opacity:1}100%{transform:translateX(calc(100% - 28px));opacity:0}}
+@media(prefers-reduced-motion:reduce){.cc-voo i{animation:none;transform:translateX(calc(50% - 14px))}}
 html.c55 .china-footer,html.c55 .china-tax,html.c55 .china-delivery{background:#F6F4F2!important;border:0!important;color:var(--k)!important;border-radius:14px!important;font-size:14px!important}
 html.c55 .china-footer{display:none!important}
 html.c55 .china-tax{color:var(--m)!important;font-size:13px!important}
@@ -423,7 +434,10 @@ html.c55 .c55-prod .mobile-app-menu,html.c55 body.product .mobile-app-menu{displ
 #cc-barra{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 34px #3b0a0e24;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
 #cc-barra a{width:52px;display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--m);text-decoration:none}
 #cc-barra button{flex:1;height:54px;border-radius:99px;border:0;background:linear-gradient(100deg,#E8222F,#B80D19);color:#fff;font:800 17px Onest,system-ui,sans-serif;cursor:pointer}
-html.c55 .main-product-buy-button-holder .btn{box-shadow:none!important}
+/* no celular, quem compra é a barra fixa de baixo (#cc-barra): ela aciona este botão escondido */
+html.c55:has(#cc-barra) .main-product-buy-button-holder>.btn{display:none!important}
+html.c55 .main-product-buy-button-holder{align-items:center!important;gap:14px}
+html.c55 .main-product-buy-button-holder::before{content:"Quantidade";font-size:15px;font-weight:700;color:var(--k)}
 html.c55 .product-reviews{margin-left:12px!important;margin-right:12px!important;width:calc(100% - 24px)!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
 html.c55 .product-reviews *{max-width:100%;box-sizing:border-box}
 html.c55 .holder-newsletter{width:calc(100% - 24px)!important;padding:26px 18px!important;margin-top:14px!important}

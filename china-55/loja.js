@@ -180,6 +180,9 @@
   }
 
   /* ---------- produto ---------- */
+  // Bandeiras em SVG: o Windows não desenha os emojis de bandeira, mostra só "CN" e "BR".
+  var CHINA = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#EE1C25" d="M0 0h30v20H0z"/><path fill="#FFDE00" d="M5.00 2.00L5.67 4.07L7.85 4.07L6.09 5.35L6.76 7.43L5.00 6.15L3.24 7.43L3.91 5.35L2.15 4.07L4.33 4.07zM9.14 2.51L9.62 1.97L9.25 1.34L9.91 1.63L10.39 1.08L10.33 1.80L11.00 2.09L10.29 2.25L10.22 2.97L9.85 2.35zM11.01 4.14L11.66 3.82L11.56 3.10L12.07 3.62L12.72 3.30L12.38 3.95L12.88 4.47L12.17 4.34L11.83 4.99L11.73 4.27zM11.04 6.73L11.76 6.70L11.96 6.00L12.21 6.68L12.94 6.66L12.37 7.10L12.62 7.79L12.01 7.38L11.44 7.83L11.64 7.13zM9.22 8.38L9.90 8.63L10.35 8.06L10.32 8.79L11.00 9.05L10.30 9.24L10.26 9.96L9.87 9.36L9.16 9.55L9.62 8.98z"/></svg>';
+  var BRASIL = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#009739" d="M0 0h30v20H0z"/><path fill="#FEDD00" d="M15 1.8L27.4 10 15 18.200 2.600 10z"/><circle cx="15" cy="10" r="4.900" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1" d="M10.400 8.700q5.200-.7 9.300 2.900"/></svg>';
   function produto() {
     var b = $('.main-product-buy-button-holder'), bt = b && $('.btn', b); if (!bt) return;
     $$('.sku-option>label').forEach(function (l) {
@@ -190,6 +193,12 @@
     if (fr && /SIMULAR/.test(fr.textContent)) fr.textContent = 'Simular frete';
     var tx = [].slice.call(bt.childNodes).filter(function (n) { return n.nodeType === 3 && /COMPRAR AGORA/.test(n.data); })[0] || $$('*', bt).filter(function (n) { return !n.children.length && /^\s*COMPRAR AGORA\s*$/.test(n.textContent); })[0];
     if (tx) tx.textContent = 'Comprar agora';
+    var rota = $('.china-top-row');
+    if (rota && !$('.cc-rota', rota)) {
+      rota.innerHTML = '<div class="cc-rota"><div>' + CHINA + '<b>China</b><small>Envio internacional</small></div>' +
+        '<div class="cc-voo" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M22.500 12c0-.9-.8-1.600-1.900-1.600h-5.400L10.200 2.500H8l2.600 7.900H5.700L3.900 8.100H2.200L3.400 12l-1.200 3.900h1.700l1.800-2.300h4.900L8 21.500h2.200l5-7.900h5.400c1.100 0 1.900-.7 1.900-1.600z"/></svg></i></div>' +
+        '<div>' + BRASIL + '<b>Brasil</b><small>Entrega nacional</small></div></div>';
+    }
     if (!$('#cc-conf')) {
       var li = function (i, t, s) { return '<li>' + ic(i) + '<span><b>' + t + '</b>' + s + '</span></li>'; };
       b.parentNode.insertBefore(novo('ul', 'cc-conf', li('caminhao', 'Enviado da China com rastreio', 'O código chega depois do envio.') + li('volta', '7 dias para desistir', 'Contados do dia em que você recebe.') +
@@ -198,7 +207,7 @@
     if (!$('#cc-barra')) {
       var e = novo('div', 'cc-barra', '<a href="/">' + ic('casa') + 'Início</a><a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Dúvida</a><button type="button">Comprar agora</button>');
       d.body.appendChild(e);
-      $('button', e).addEventListener('click', function () { var x = $('.main-product-buy-button-holder .btn'); if (x) x.click(); var f = $('.holder-variant-button:not(.disabled)'); if (f && !$('.variant-button.selected', f)) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+      $('button', e).addEventListener('click', function () { var x = $('.main-product-buy-button-holder .btn'); if (x) x.click(); else { var q = $('.main-product-prices'); if (q) q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } var f = $('.holder-variant-button:not(.disabled)'); if (f && !$('.variant-button.selected', f)) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
     }
   }
 
