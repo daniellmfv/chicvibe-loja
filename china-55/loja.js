@@ -113,6 +113,27 @@
     r.parentNode.insertBefore(novo('div', 'cc-selos', '<div>' + s.map(function (x) { return '<p>' + ic(x[0]) + '<span><b>' + x[1] + '</b>' + x[2] + '</span></p>'; }).join('') + '</div>'), r);
   }
 
+  /* rodapé do computador; no celular segue o da Yampi, que abre e fecha cada lista */
+  function rodape() {
+    var r = $('.footer .holder-footer');
+    if (!r || $('#cc-pe')) return;
+    var aj = '/atendimento/';
+    function lista(t, l) {
+      return '<nav aria-label="' + t + '"><h3>' + t + '</h3>' + l.map(function (x) {
+        return '<a href="' + x[1] + '"' + (/^http/.test(x[1]) ? ' target="_blank" rel="noopener"' : '') + '>' + x[0] + '</a>';
+      }).join('') + '</nav>';
+    }
+    var pg = $$('.holder-cards img', r).map(function (i) { return '<img src="' + (i.dataset.src || i.src) + '" alt="' + i.alt + '" width="46" height="32">'; }).join('');
+    r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
+      '<a class="p-zap" href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + '<span>Falar no WhatsApp<small>(86) 99965-7173</small></span></a><a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a></div>' +
+      lista('Comprar', CATS.map(function (c) { return [c[0], c[1]]; }).concat([['Novidades', '/novidades'], ['Mais vendidos', '/mais-vendidos'], ['Ofertas', '/ofertas']])) +
+      lista('Ajuda', [['Rastrear pedido', RASTREIO], ['Como funciona a entrega', aj + 'como-funciona-a-entrega'], ['Trocas e devoluções', aj + 'trocas-e-devolucoes'], ['Taxas e importação', aj + 'taxas-e-importacao'], ['Perguntas frequentes', aj + 'faq'], ['Contato', aj + 'contato']]) +
+      lista('China 55', [['Nossa história', aj + 'nossa-historia'], ['Compra segura', aj + 'compra-segura'], ['Garantia', aj + 'garantia-1688-global'], ['Minha conta', '#conta'], ['Favoritos', '#favoritos']]) + '</div>' +
+      (pg ? '<div class="p-pagar"><span>Formas de pagamento</span><div>' + pg + '</div></div>' : '') +
+      '<div class="p-fim"><span>China 55</span><a href="' + aj + 'politica-de-privacidade">Privacidade</a><a href="' + aj + 'termos-de-uso">Termos de uso</a><a href="' + aj + 'politica-de-cookies">Cookies</a></div>' +
+      '<div class="p-nome" aria-hidden="true">China 55</div>'), r);
+  }
+
   /* ---------- categorias, busca e ajuda ---------- */
   function faixa(alvo, f) {
     if (!alvo || $('#cc-faixa')) return;
@@ -386,7 +407,7 @@
   }
 
   function tudo() {
-    [cores, menu, barraTopo, inicio, categoria, ajuda, produto, favoritos, selos, marca].forEach(function (f) {
+    [cores, menu, barraTopo, inicio, categoria, ajuda, produto, favoritos, selos, rodape, marca].forEach(function (f) {
       try { f(); } catch (e) { if (window.console) console.warn('China 55:', f.name, e); }
     });
   }
