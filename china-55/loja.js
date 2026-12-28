@@ -20,7 +20,7 @@
     fala: 'M20.5 11.500a8 8 0 01-11.8 7L4 20l1.4-4.400A8 8 0 1120.5 11.500z', carta: 'M3.5 6h17v12h-17zM4 7l8 6 8-6', relogio: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3.5 2',
     ajuda: 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.500a2.5 2.5 0 113.6 2.200c-.8.4-1.1.9-1.1 1.800M12 16.800h.01', volta: 'M4 9h11a5 5 0 010 10H8M4 9l4-4M4 9l4 4',
     coracao: 'M12 20C7 16.500 3.5 13 3.5 9A4.5 4.500 0 0112 7a4.5 4.500 0 018.5 2c0 4-3.5 7.500-8.5 11z', conta: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-7 8-7s8 3 8 7', cartao: 'M3 6h18v13H3zM3 10h18M7 15h4', caixa: 'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8', certo: 'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12l3 3 5-6',
-    escudo: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4', aviao: 'M21 4L3 11l6 3 3 6zM9 14l5-5'
+    carrinho: 'M3 4h2.500l2 11h10.500l2-8H6.500M9 20h.01M17 20h.01M13.500 8.500v4M11.500 10.500h4', escudo: 'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4', aviao: 'M21 4L3 11l6 3 3 6zM9 14l5-5'
   };
   var ic = function (n, c) { return '<svg class="c-ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; };
 
@@ -58,7 +58,7 @@
     var e = d.createElement('div');
     e.id = 'c55-inicio';
     e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div><div class="c-solto" aria-hidden="true">' +
-      ['etiqueta', 'taca', 'pata'].map(function (n) { return '<i>' + icone(n) + '</i>'; }).join('') + '</div></div>' +
+      ['aviao', 'presente', 'leque'].map(function (n) { return '<i class="s-' + n + '"><img src="' + B + 'topo-' + n + '.webp" alt="" width="360" height="360"></i>'; }).join('') + '</div></div>' +
       '<div class="c-w"><div class="c-cats">' + ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
       '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
@@ -210,10 +210,34 @@
         li('fala', 'Ficou com dúvida?', '<a href="' + WHATS + '?text=' + encodeURIComponent('Oi! Tenho uma dúvida sobre este produto: ' + location.origin + location.pathname) + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>')), b.nextSibling);
     }
     if (!$('#cc-barra')) {
-      var e = novo('div', 'cc-barra', '<a href="/">' + ic('casa') + 'Início</a><a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Dúvida</a><button type="button">Comprar agora</button>');
+      var e = novo('div', 'cc-barra', '<a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Dúvidas</a><button type="button" class="b-por" aria-label="Adicionar ao carrinho">' + ic('carrinho') + '</button><button type="button" class="b-ja">Comprar agora</button>');
       d.body.appendChild(e);
-      $('button', e).addEventListener('click', function () { var x = $('.main-product-buy-button-holder .btn'); if (x) x.click(); else { var q = $('.main-product-prices'); if (q) q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } var f = $('.holder-variant-button:not(.disabled)'); if (f && !$('.variant-button.selected', f)) f.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+      $('.b-por', e).addEventListener('click', function () { querPagar = 0; porNoCarrinho(); });
+      $('.b-ja', e).addEventListener('click', function () { querPagar = Date.now(); ouvirCarrinho(); porNoCarrinho(); });
     }
+  }
+
+  /* Os dois botões da barra usam o botão da própria Yampi, que põe o item e abre o carrinho lateral.
+     "Comprar agora" segue dali direto para o pagamento; se a Yampi mudar, ele só abre o carrinho. */
+  var querPagar = 0, ouvindo = false;
+  function porNoCarrinho() {
+    var x = $('.main-product-buy-button-holder .btn'), q = $('.main-product-prices'), f = $('.holder-variant-button:not(.disabled)');
+    if (x) x.click(); else if (q) q.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (f && !$('.variant-button.selected', f)) f.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function ouvirCarrinho() {
+    if (ouvindo) return;
+    var x = $('.main-product-buy-button-holder'), v = null, loja;
+    while (x && !(v = x.__vue__)) x = x.parentElement;
+    loja = v && v.$store;
+    if (!loja || !loja.subscribe || !loja._actions || !loja._actions['cart/redirectToCart']) return;
+    ouvindo = true;
+    loja.subscribe(function (m) {
+      if (m.type !== 'cart/EVENT_ADDED_TO_CART') return;
+      var ir = Date.now() - querPagar < 20000 && !(m.payload && m.payload.error);
+      querPagar = 0;
+      if (ir) loja.dispatch('cart/redirectToCart');
+    });
   }
 
   /* ---------- minha conta, favoritos e vistos ----------

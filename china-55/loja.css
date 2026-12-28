@@ -434,6 +434,9 @@ html.c55 .c55-prod .mobile-app-menu,html.c55 body.product .mobile-app-menu{displ
 #cc-barra{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 34px #3b0a0e24;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
 #cc-barra a{width:52px;display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--m);text-decoration:none}
 #cc-barra button{flex:1;height:54px;border-radius:99px;border:0;background:linear-gradient(100deg,#E8222F,#B80D19);color:#fff;font:800 17px Onest,system-ui,sans-serif;cursor:pointer}
+#cc-barra .b-por{flex:0 0 62px;display:grid;place-items:center;background:#fff;border:2px solid var(--r);color:var(--r)}
+#cc-barra .b-por .c-ic{width:27px;height:27px}
+#cc-barra button:active{transform:scale(.97)}
 /* no celular, quem compra é a barra fixa de baixo (#cc-barra): ela aciona este botão escondido */
 html.c55:has(#cc-barra) .main-product-buy-button-holder>.btn{display:none!important}
 html.c55 .main-product-buy-button-holder{align-items:flex-start!important;gap:14px}
@@ -523,27 +526,21 @@ html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;co
 #c55-inicio .c-hero>div:first-child{position:relative;z-index:2}
 #c55-inicio .c-hero h1{font-size:clamp(44px,5.200vw,76px);line-height:1;max-width:7em}
 #c55-inicio .c-hero>.c-solto{position:absolute;inset:0;max-width:none;margin:0;padding:0;pointer-events:none;z-index:1}
-.c-solto i{position:absolute;width:clamp(84px,9.500vw,136px);filter:drop-shadow(0 16px 16px #5a020a80);animation:cc-boia 5s ease-in-out infinite}
+.c-solto i{position:absolute;filter:drop-shadow(0 18px 18px #5a020a80);animation:cc-boia 5s ease-in-out infinite}
 .c-solto img{display:block;width:100%;height:auto}
-.c-solto i:nth-child(1){left:55%;top:9%}
-.c-solto i:nth-child(2){left:47%;top:38%;animation-delay:-1.700s}
-.c-solto i:nth-child(3){left:58%;top:58%;width:clamp(66px,7vw,100px);animation-delay:-3.300s}
+.c-solto .s-aviao{left:47%;top:3%;width:clamp(150px,16vw,250px)}
+.c-solto .s-presente{left:44%;top:47%;width:clamp(110px,11vw,170px);animation-delay:-1.700s}
+.c-solto .s-leque{left:57%;top:47%;width:clamp(100px,10vw,155px);animation-delay:-3.300s}
 @keyframes cc-boia{50%{transform:translateY(-10px)}}
-#c55-inicio .c-bento a.c-b2{background:#FBE01F;color:var(--k)!important}
-#c55-inicio .c-bento a.c-b2::after{background:linear-gradient(90deg,#fbdf24b3,#fbdf2400 55%)}
-#c55-inicio .c-bento a.c-b2 h2,#c55-inicio .c-bento a.c-b2 p{color:var(--k)}
+#c55-inicio .c-bento a.c-b2{background:#0d0203;color:#fff!important}
+#c55-inicio .c-bento a.c-b2::after{background:linear-gradient(90deg,#0d0203cc,#0d020300 60%)}
 #c55-inicio .c-bento a.c-b4::after{background:linear-gradient(180deg,#0d020300 35%,#0d0203d9)}
-#cc-faixa.f-foto:has(img[src*="esportes"]){background:#F9DC20;color:var(--k)}
-#cc-faixa.f-foto:has(img[src*="esportes"]) *{color:var(--k)!important}
 @media(max-width:768px){
 #c55-inicio .c-bento a.c-b2 h2{max-width:4.500em}
-#c55-inicio .c-bento a.c-b2::after{background:linear-gradient(90deg,#fbdf24f2 25%,#fbdf2400 75%)}
-#cc-faixa.f-foto:has(img[src*="esportes"])::before{background:linear-gradient(90deg,#f9dc20 30%,#f9dc2000 75%)}
-#cc-faixa.f-foto:has(img[src*="esportes"])>div{max-width:52%}
 #c55-inicio .c-hero{background-image:linear-gradient(180deg,#8e081200 52%,#8e0812f2 92%),url(foto-topo-cel.webp);background-position:center top}
 #c55-inicio .c-hero h1{font-size:clamp(32px,9.600vw,44px)}
 #c55-inicio .c-hero>.c-solto{display:block}
-.c-solto i:nth-child(1){left:4%;top:5%;width:22%}
-.c-solto i:nth-child(2){left:3%;top:33%;width:21%}
-.c-solto i:nth-child(3){display:none}
+.c-solto .s-aviao{left:1%;top:2%;width:37%}
+.c-solto .s-presente{left:3%;top:31%;width:24%}
+.c-solto .s-leque{left:auto;right:2%;top:58%;width:27%}
 }
