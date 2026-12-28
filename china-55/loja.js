@@ -24,21 +24,21 @@
   };
   var ic = function (n, c) { return '<svg class="c-ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; };
 
-  var CATS = [['Eletrônicos', '/eletronicos', 'celular'], ['Esportes', '/esportes', 'corda'], ['Pet shop', '/pet-shop', 'brinquedos'], ['Automotivo', '/automotivo', 'carro']];
-  var ATALHOS = CATS.concat([['Novidades', '/novidades', 'faixas'], ['Mais vendidos', '/mais-vendidos', 'escova'], ['Ofertas', '/ofertas', 'portacabos'], ['Ver tudo', '/todos-os-produtos', 'portamalas']]);
-  var QUADROS = [['Tecnologia que ajuda', 'Eletrônicos pequenos', 'Ver eletrônicos', '/eletronicos', ['celular']], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', ['corda']],
-    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', ['brinquedos']], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', ['carro', 'portamalas']]];
-  /* endereço da categoria: título, frase, desenho e cor da faixa */
+  var CATS = [['Eletrônicos', '/eletronicos', 'foto-eletronicos'], ['Esportes', '/esportes', 'foto-esportes'], ['Pet shop', '/pet-shop', 'foto-pet'], ['Automotivo', '/automotivo', 'foto-automotivo']];
+  var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos'], ['Ofertas', '/ofertas', 'foto-ofertas'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo']]);
+  var QUADROS = [['Tecnologia que ajuda', 'Eletrônicos pequenos', 'Ver eletrônicos', '/eletronicos', 'foto-eletronicos-a'], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', 'foto-esportes-g'],
+    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'foto-pet-g'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'foto-automotivo-g']];
+  /* endereço da categoria: título, frase e foto */
   var FAIXAS = {
-    'eletronicos': ['Eletrônicos pequenos', 'Acessórios que resolvem o dia a dia.', 'celular', ''],
-    'esportes': ['Esportes e lazer', 'Para treinar em casa, na rua ou na academia.', 'corda', 'f-verde'],
-    'pet-shop': ['Pet shop', 'Brinquedos e cuidados para cães e gatos.', 'brinquedos', 'f-amarelo'],
-    'automotivo': ['Automotivo', 'Organização e praticidade para o seu carro.', 'carro', 'f-rosa'],
-    'novidades': ['Novidades', 'O que acabou de chegar na loja.', 'faixas', ''],
-    'mais-vendidos': ['Mais vendidos', 'Os produtos que mais saem.', 'escova', 'f-amarelo'],
-    'ofertas': ['Ofertas', 'Preços menores por tempo limitado.', 'portacabos', ''],
-    'ofertas-da-semana': ['Ofertas da semana', 'Uma seleção com preço menor.', 'portacabos', ''],
-    'todos-os-produtos': ['Todos os produtos', 'A loja inteira em um só lugar.', 'portamalas', 'f-rosa']
+    'eletronicos': ['Eletrônicos pequenos', 'Acessórios que resolvem o dia a dia.', 'foto-eletronicos', ''],
+    'esportes': ['Esportes e lazer', 'Para treinar em casa, na rua ou na academia.', 'foto-esportes', ''],
+    'pet-shop': ['Pet shop', 'Brinquedos e cuidados para cães e gatos.', 'foto-pet', ''],
+    'automotivo': ['Automotivo', 'Organização e praticidade para o seu carro.', 'foto-automotivo', ''],
+    'novidades': ['Novidades', 'O que acabou de chegar na loja.', 'foto-novidades', ''],
+    'mais-vendidos': ['Mais vendidos', 'Os produtos que mais saem.', 'foto-vendidos', ''],
+    'ofertas': ['Ofertas', 'Preços menores por tempo limitado.', 'foto-ofertas', ''],
+    'ofertas-da-semana': ['Ofertas da semana', 'Uma seleção com preço menor.', 'foto-ofertas', ''],
+    'todos-os-produtos': ['Todos os produtos', 'A loja inteira em um só lugar.', 'foto-tudo', '']
   };
   FAIXAS.ofertas[1] = 'Uma seleção com preço menor.';
   var AJUDA = {
@@ -55,7 +55,7 @@
     e.id = 'c55-inicio';
     e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div></div>' +
       '<div class="c-w"><div class="c-cats">' + ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + foto(c[2]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
-      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + b[4].map(foto).join('') + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
+      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
   }
 
@@ -111,8 +111,9 @@
   /* ---------- categorias, busca e ajuda ---------- */
   function faixa(alvo, f) {
     if (!alvo || $('#cc-faixa')) return;
-    var e = novo('div', 'cc-faixa', '<div><h1></h1>' + (f[1] ? '<p></p>' : '') + '</div>' + (f[2] ? foto(f[2]) : ''));
+    var e = novo('div', 'cc-faixa', '<div><h1></h1>' + (f[1] ? '<p></p>' : '') + '</div>' + (f[2] ? foto(f[2] + '-g') : ''));
     if (f[3]) e.classList.add(f[3]);
+    if (f[2]) e.classList.add('f-foto');
     $('h1', e).textContent = f[0]; if (f[1]) $('p', e).textContent = f[1];
     alvo.parentNode.insertBefore(e, alvo);
     h.classList.add('cc-faixa-on');
@@ -123,7 +124,7 @@
     if (!f) {
       if (!t || !t.textContent.trim()) return;
       var n = t.textContent.trim();
-      f = [n === n.toUpperCase() ? n.charAt(0) + n.slice(1).toLowerCase() : n, '', 'portamalas', ''];
+      f = [n === n.toUpperCase() ? n.charAt(0) + n.slice(1).toLowerCase() : n, '', 'foto-tudo', ''];
     }
     var fl = $('.flex-holder', c);
     if (fl && !$('#cc-faixa')) { var w = novo('div', '', ''); w.className = 'container'; fl.parentNode.insertBefore(w, fl); var m = d.createElement('i'); w.appendChild(m); faixa(m, f); m.remove(); }
