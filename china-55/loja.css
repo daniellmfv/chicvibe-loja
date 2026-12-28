@@ -528,9 +528,8 @@ html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;co
 #c55-inicio .c-hero>.c-solto{position:absolute;inset:0;max-width:none;margin:0;padding:0;pointer-events:none;z-index:1}
 .c-solto i{position:absolute;filter:drop-shadow(0 18px 18px #5a020a80);animation:cc-boia 5s ease-in-out infinite}
 .c-solto img{display:block;width:100%;height:auto}
-.c-solto .s-aviao{left:47%;top:3%;width:clamp(150px,16vw,250px)}
-.c-solto .s-presente{left:44%;top:47%;width:clamp(110px,11vw,170px);animation-delay:-1.700s}
-.c-solto .s-leque{left:57%;top:47%;width:clamp(100px,10vw,155px);animation-delay:-3.300s}
+.c-solto .s-presente{left:44%;top:42%;width:clamp(140px,14vw,215px);animation-delay:-1.700s}
+.c-solto .s-leque{left:54%;top:9%;width:clamp(130px,13vw,200px);animation-delay:-3.300s}
 @keyframes cc-boia{50%{transform:translateY(-10px)}}
 #c55-inicio .c-bento a.c-b2{background:#0d0203;color:#fff!important}
 #c55-inicio .c-bento a.c-b2::after{background:linear-gradient(90deg,#0d0203cc,#0d020300 60%)}
@@ -540,7 +539,6 @@ html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;co
 #c55-inicio .c-hero{background-image:linear-gradient(180deg,#8e081200 52%,#8e0812f2 92%),url(foto-topo-cel.webp);background-position:center top}
 #c55-inicio .c-hero h1{font-size:clamp(32px,9.600vw,44px)}
 #c55-inicio .c-hero>.c-solto{display:block}
-.c-solto .s-aviao{left:1%;top:2%;width:37%}
-.c-solto .s-presente{left:3%;top:31%;width:24%}
+.c-solto .s-presente{left:3%;top:24%;width:30%}
 .c-solto .s-leque{left:auto;right:2%;top:58%;width:27%}
 }
