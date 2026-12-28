@@ -24,9 +24,9 @@
   };
   var ic = function (n, c) { return '<svg class="c-ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; };
 
-  // Ícones em 3D próprios (cenas em china-55/icones-3d, na pasta do projeto). Quem desativa animações no aparelho vê o ícone parado.
+  // Ícones em 3D próprios (cenas em china-55/icones-3d, na pasta do projeto). O balanço é pequeno e pausado, por isso segue também em aparelhos com animações reduzidas (pedido de DanieLL em 28/12).
   function icone(n) {
-    return '<picture><source media="(prefers-reduced-motion:reduce)" srcset="' + B + 'icone-' + n + '.webp"><img src="' + B + 'icone-' + n + '-mexe.webp" alt="" width="224" height="224"></picture>';
+    return '<img src="' + B + 'icone-' + n + '-mexe.webp" alt="" width="192" height="192">';
   }
   var CATS = [['Eletrônicos', '/eletronicos', 'foto-eletronicos', 'fone'], ['Esportes', '/esportes', 'foto-esportes', 'halter'], ['Pet shop', '/pet-shop', 'foto-pet', 'pata'], ['Automotivo', '/automotivo', 'foto-automotivo', 'carro']];
   var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiqueta'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'blocos']]);
@@ -57,7 +57,8 @@
     if (!topo || !d.body.classList.contains('home') || $('#c55-inicio')) return;
     var e = d.createElement('div');
     e.id = 'c55-inicio';
-    e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div></div>' +
+    e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div><div class="c-solto" aria-hidden="true">' +
+      ['etiqueta', 'taca', 'pata'].map(function (n) { return '<i>' + icone(n) + '</i>'; }).join('') + '</div></div>' +
       '<div class="c-w"><div class="c-cats">' + ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
       '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
