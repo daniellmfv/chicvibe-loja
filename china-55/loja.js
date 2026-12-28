@@ -24,20 +24,12 @@
   };
   var ic = function (n, c) { return '<svg class="c-ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; };
 
-  // Ícones das categorias, desenhados para a loja: traço escuro, vermelho e dourado.
-  var ICONES = {
-    fone: '<path d="M9 28v-4a15 15 0 0130 0v4"/><rect class="v" x="6" y="26" width="9" height="14" rx="4"/><rect class="v" x="33" y="26" width="9" height="14" rx="4"/><path class="o" d="M21 21q3-2.500 6 0M18.500 17.500q5.500-4.500 11 0"/>',
-    halter: '<g transform="rotate(-35 24 24)"><path d="M17 24h14"/><rect class="v" x="11" y="14" width="6.500" height="20" rx="2.500"/><rect class="v" x="30.500" y="14" width="6.500" height="20" rx="2.500"/><path d="M7.500 19v10M40.500 19v10"/></g><path class="o" d="M37 38l3 3M41 34l2.500.8M33.200 41l.8 2.500"/>',
-    pata: '<path class="v" d="M24 24c-6 0-11.500 6.200-11.500 11 0 3.300 2.600 5 5.500 5 2.300 0 3.700-1 6-1s3.700 1 6 1c2.900 0 5.500-1.700 5.500-5 0-4.800-5.500-11-11.500-11z"/><ellipse cx="10" cy="21.500" rx="3.300" ry="4.500" transform="rotate(-22 10 21.500)"/><ellipse cx="18.500" cy="13" rx="3.500" ry="5"/><ellipse cx="29.500" cy="13" rx="3.500" ry="5"/><ellipse cx="38" cy="21.500" rx="3.300" ry="4.500" transform="rotate(22 38 21.500)"/>',
-    carro: '<path class="v" d="M10 23l3.600-9.300A4 4 0 0117.300 11h13.400a4 4 0 013.700 2.700L38 23"/><rect x="6" y="23" width="36" height="12" rx="4"/><path d="M10 35v4M38 35v4"/><path class="o" d="M12.500 29h3.500M32 29h3.500"/><path d="M21 30h6"/>',
-    brilho: '<path class="v" d="M21 8l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path class="o" d="M37 7v8M33 11h8M38 35v6M35 38h6"/>',
-    taca: '<path class="v" d="M15 8h18v11a9 9 0 01-18 0z"/><path d="M15 12H8c0 6 2.500 9.500 7.500 10M33 12h7c0 6-2.500 9.500-7.500 10M24 28v7M16.500 40h15M19 40c0-3 2-5 5-5s5 2 5 5"/><path class="o" d="M24 12.500l1.500 3 3.300.4-2.400 2.300.6 3.300-3-1.600-3 1.600.6-3.300-2.400-2.300 3.300-.4z"/>',
-    etiq: '<path class="v" d="M25.500 7H39a2 2 0 012 2v13.500L23.500 40a3 3 0 01-4.200 0L8 28.700a3 3 0 010-4.200z"/><circle class="b" cx="33.500" cy="14.500" r="2.700"/><path class="o" d="M6 37l5.500 5.500"/>',
-    grade: '<rect class="v" x="7" y="7" width="14" height="14" rx="4"/><rect x="27" y="7" width="14" height="14" rx="4"/><rect x="7" y="27" width="14" height="14" rx="4"/><rect class="o" x="27" y="27" width="14" height="14" rx="4"/>'
-  };
-  function icone(n) { return '<svg viewBox="0 0 48 48" aria-hidden="true">' + ICONES[n] + '</svg>'; }
+  // Ícones em 3D próprios (cenas em china-55/icones-3d, na pasta do projeto). Quem desativa animações no aparelho vê o ícone parado.
+  function icone(n) {
+    return '<picture><source media="(prefers-reduced-motion:reduce)" srcset="' + B + 'icone-' + n + '.webp"><img src="' + B + 'icone-' + n + '-mexe.webp" alt="" width="224" height="224"></picture>';
+  }
   var CATS = [['Eletrônicos', '/eletronicos', 'foto-eletronicos', 'fone'], ['Esportes', '/esportes', 'foto-esportes', 'halter'], ['Pet shop', '/pet-shop', 'foto-pet', 'pata'], ['Automotivo', '/automotivo', 'foto-automotivo', 'carro']];
-  var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiq'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'grade']]);
+  var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiqueta'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'blocos']]);
   var QUADROS = [['Tecnologia que ajuda', 'Eletrônicos pequenos', 'Ver eletrônicos', '/eletronicos', 'foto-eletronicos-a'], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', 'foto-esportes-g'],
     ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'foto-pet-g'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'foto-automotivo-g']];
   /* endereço da categoria: título, frase e foto */
