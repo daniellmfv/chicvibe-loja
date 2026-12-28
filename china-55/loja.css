@@ -480,9 +480,12 @@ html.c55 .box-product .discount-tag{left:10px!important;right:auto!important;top
 
 /* ===== fotos reais (origem em china-55/fotos/origem-das-fotos.md, na pasta do projeto) ===== */
 #c55-inicio .c-hero{background-image:linear-gradient(90deg,#3d0509f2 0,#5c0810c4 34%,#5c081000 66%),url(foto-topo.webp);background-position:center,center 30%}
-#c55-inicio .c-cats span{overflow:hidden;background:#eadfd9!important}
-#c55-inicio .c-cats img{height:100%;object-fit:cover;transform:none;transition:transform .3s}
-#c55-inicio .c-cats a:hover img{transform:scale(1.07)}
+#c55-inicio .c-cats span{overflow:visible;background:#fff!important;border:1px solid #f0e6e1;box-shadow:0 10px 24px #3b0a0e14;display:grid;place-items:center;transition:transform .25s,box-shadow .25s}
+#c55-inicio .c-cats a:hover span{transform:translateY(-4px);box-shadow:0 16px 30px #3b0a0e26}
+#c55-inicio .c-cats svg{width:58%;height:58%;fill:none;stroke:#1d1412;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#c55-inicio .c-cats .v{fill:var(--r)}
+#c55-inicio .c-cats .o{stroke:#F5A800}
+#c55-inicio .c-cats .b{fill:#fff}
 #c55-inicio .c-bento a{background:#3a1512;color:#fff!important;justify-content:flex-end}
 #c55-inicio .c-bento a img,#c55-inicio .c-bento a.c-b1 img,#c55-inicio .c-bento a.c-b2 img,#c55-inicio .c-bento a.c-b3 img,#c55-inicio .c-bento a.c-b4 img{inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 #c55-inicio .c-bento a:hover img{transform:scale(1.04)}
