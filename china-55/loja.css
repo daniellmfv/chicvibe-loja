@@ -458,3 +458,6 @@ html.c55.cc-conta-on .mobile-app-menu [data-page=conta] svg{stroke:var(--r)!impo
 #cc-nav .c-fim{display:none}
 #c55-inicio .c-hero p{max-width:34ch}
 }
+
+/* o coração fica à direita: a etiqueta de desconto vai para a esquerda */
+html.c55 .box-product .discount-tag{left:10px!important;right:auto!important;top:10px!important}
