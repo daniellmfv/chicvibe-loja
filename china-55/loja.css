@@ -436,8 +436,10 @@ html.c55 .c55-prod .mobile-app-menu,html.c55 body.product .mobile-app-menu{displ
 #cc-barra button{flex:1;height:54px;border-radius:99px;border:0;background:linear-gradient(100deg,#E8222F,#B80D19);color:#fff;font:800 17px Onest,system-ui,sans-serif;cursor:pointer}
 /* no celular, quem compra é a barra fixa de baixo (#cc-barra): ela aciona este botão escondido */
 html.c55:has(#cc-barra) .main-product-buy-button-holder>.btn{display:none!important}
-html.c55 .main-product-buy-button-holder{align-items:center!important;gap:14px}
-html.c55 .main-product-buy-button-holder::before{content:"Quantidade";font-size:15px;font-weight:700;color:var(--k)}
+html.c55 .main-product-buy-button-holder{align-items:flex-start!important;gap:14px}
+html.c55 .quantity-selector{display:flex!important;align-items:center!important}
+html.c55 .quantity-selector .quantity-btn{display:grid!important;place-items:center;height:100%!important;top:0!important}
+html.c55 .main-product-buy-button-holder::before{content:"Quantidade";align-self:flex-start;line-height:56px;font-size:15px;font-weight:700;color:var(--k)}
 html.c55 .product-reviews{margin-left:12px!important;margin-right:12px!important;width:calc(100% - 24px)!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
 html.c55 .product-reviews *{max-width:100%;box-sizing:border-box}
 html.c55 .holder-newsletter{width:calc(100% - 24px)!important;padding:26px 18px!important;margin-top:14px!important}
