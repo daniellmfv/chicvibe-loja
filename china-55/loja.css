@@ -409,7 +409,7 @@ html.c55 .category-content>.container,html.c55 .category-content .container{padd
 #cc-faixa h1{font-size:27px}#cc-faixa p{font-size:14px;margin-top:6px}
 #cc-faixa img{height:auto;width:46%;right:-4%;bottom:-6px}
 html.c55 .category-content .breadcrumbs{display:none!important}
-html.c55 .category-content .products-list.-grid{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:0!important;gap:12px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:0!important}
+html.c55 .category-content .products-list.-grid{width:calc(100vw - 24px)!important;max-width:calc(100vw - 24px)!important;padding:0!important;gap:12px!important;grid-template-columns:repeat(2,calc(50vw - 18px))!important;min-width:0!important;justify-content:start!important;margin:0!important}
 html.c55 .category-content .products-list .box-product{margin:0!important;min-width:0}
 html.c55 .category-content .holder-results{margin:0!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1 1 100%!important}
 html.c55 .category-content,html.c55 .section-pages{padding-top:0!important}
