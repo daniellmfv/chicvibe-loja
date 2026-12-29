@@ -154,7 +154,7 @@ html.app .side-cart-container .quantity-btn{position:static!important;flex:none;
 html.app .side-cart-container .quantity-btn:active{transform:scale(.85)!important}
 html.app .product-cart-box__text--remove{font-size:13px!important;text-transform:none!important;text-decoration:none!important;color:#75655F!important;padding:10px 0 10px 10px!important;margin:0!important}
 html.app .side-cart-container .quantity-btn .icon{display:none!important}
-html.app .side-cart-container .quantity-btn::before{content:"+";font:500 20px/1 Onest,sans-serif;color:#1c1210}html.app .side-cart-container .quantity-btn.-minus::before{content:"\2212"}
+html.app .side-cart-container .quantity-btn{line-height:0!important;padding:0!important;margin:0!important;font-size:0!important;background:linear-gradient(#1c1210,#1c1210) center/12px 2px no-repeat,linear-gradient(#1c1210,#1c1210) center/2px 12px no-repeat!important}html.app .side-cart-container .quantity-btn::before{content:none!important}html.app .side-cart-container .quantity-btn.-minus{background:linear-gradient(#1c1210,#1c1210) center/12px 2px no-repeat!important}
 html.app .product-cart-box__text--sku{padding:0!important;margin:0!important}html.app .side-cart-savings-text,html.app .side-cart-row *{text-transform:none!important}
 /* resumo numa faixa só: total de um lado, botão do outro */
 html.app .side-cart-button-container{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:2px 16px;border-radius:0!important;box-shadow:none!important;border-top:1px solid #f0ebe8!important;padding:14px 16px calc(14px + env(safe-area-inset-bottom))!important}
