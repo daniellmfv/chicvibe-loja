@@ -7,7 +7,7 @@
   var ic = C.ic, $ = function (s, r) { return (r || d).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
   function el(tag, id, html) { var e = d.createElement(tag); if (id) e.id = id; e.className = 'cc'; e.innerHTML = html || ''; return e; }
   var LUPA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l4.5 4.5"/></svg>';
-  var SACOLA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.500H4zM8.500 10V7a3.500 3.500 0 017 0v3"/></svg>';
+  var SACOLA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 4h2.300l2.300 11.200h10.900L20.500 7.200H5.500M8.700 18.300a1.300 1.300 0 100 2.600 1.300 1.300 0 000-2.600zM16.700 18.300a1.300 1.300 0 100 2.600 1.300 1.300 0 000-2.600z"/></svg>';
   var GRADE = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><circle cx="16.750" cy="16.750" r="3.250"/></svg>';
   var ENVIA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M5 12v8.500h14V12"/></svg>';
   var casa = location.pathname === '/', prod = /\/p\/?$/.test(location.pathname);
