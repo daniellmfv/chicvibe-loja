@@ -499,11 +499,11 @@
 
   /* modo aplicativo do celular, no ar para todos desde 29/12/2026. Para desligar: APP = false.
      ?previa=sair mostra o visual anterior só naquela aba; ?previa=app volta. */
-  var APP = true, fora = false, novo2 = false; /* novo2: versão em teste, só com ?previa=novo */
+  var APP = true, fora = false;
   try {
     var pv = /[?&]previa=(app|novo|sair)\b/.exec(location.search);
-    if (pv) sessionStorage.c55_app = { app: '1', novo: '2', sair: '0' }[pv[1]];
-    fora = sessionStorage.c55_app === '0'; novo2 = sessionStorage.c55_app === '2';
+    if (pv) sessionStorage.c55_app = { app: '1', novo: '1', sair: '0' }[pv[1]];
+    fora = sessionStorage.c55_app === '0';
   } catch (e) { /* sem memória da aba */ }
   try {
     var hh = d.documentElement;
@@ -513,8 +513,8 @@
       hh.classList.add('app', 'x-abre');
       var solta = function () { hh.classList.remove('x-abre'); };
       setTimeout(solta, 2500);
-      fo.rel = 'stylesheet'; fo.href = B + (novo2 ? 'app-novo' : 'app') + '.css' + vz; fo.onload = fo.onerror = solta;
-      co.src = B + (novo2 ? 'app-novo' : 'app') + '.js' + vz;
+      fo.rel = 'stylesheet'; fo.href = B + 'app.css' + vz; fo.onload = fo.onerror = solta;
+      co.src = B + 'app.js' + vz;
       d.head.appendChild(es); d.head.appendChild(fo); d.head.appendChild(co);
     }
   } catch (e) { if (window.console) console.warn('China 55 app:', e); }
