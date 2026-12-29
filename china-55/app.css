@@ -40,9 +40,9 @@ html.app.x-rolou #cx-topo{box-shadow:0 1px 0 #0000000d}
 html.app #c55-inicio,html.app body.home section:not(#cx-ini section):not(#cc-conta section):not(#cc-cats section):not(.section-header):not([class*=cookie]),html.app #cc-selos,html.app .footer{display:none!important}
 #cx-ini{display:block;font-family:Onest,system-ui,sans-serif;color:#1c1210;overflow:clip}
 #cx-ini a{color:inherit;text-decoration:none}#cx-ini h1,#cx-ini h2{margin:0;color:inherit;text-transform:none;letter-spacing:-.035em}
-.x-capa{position:relative;height:calc(74vw + 28px);min-height:290px;max-height:420px;overflow:hidden;background:linear-gradient(#A50F17,#B91219 40%);color:#fff}
+.x-capa{position:relative;height:calc(74vw + 28px);min-height:290px;max-height:420px;overflow:hidden;background:radial-gradient(90% 90% at 78% 45%,#D01620,#0000),linear-gradient(#A50F17,#B31018 40%);color:#fff}
 .x-foto{position:absolute;inset:0;will-change:transform}
-.x-foto::before{content:"";position:absolute;top:52px;right:-13%;bottom:calc(-19vw - 24px);aspect-ratio:1000/1100;background:url(foto-topo-cel.webp) 0 0/100% 100% no-repeat;-webkit-mask:linear-gradient(transparent,#000 8%),linear-gradient(90deg,transparent,#000 26%);mask:linear-gradient(transparent,#000 8%),linear-gradient(90deg,transparent,#000 26%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.x-foto::before{content:"";position:absolute;top:56px;right:-4%;bottom:0;aspect-ratio:1267/1416;background:url(topo-mulher.webp) 0 0/100% 100% no-repeat}
 .x-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(#7c0a1255,transparent 24%),linear-gradient(90deg,#8e0a1480,transparent 50%),linear-gradient(transparent 62%,#5a060d99 96%)}
 .x-tx{position:absolute;z-index:2;left:20px;right:20px;bottom:48px}
 .x-tx h1{font-size:clamp(32px,9.8vw,46px);line-height:.96;font-weight:800;animation:x-sobe .7s var(--ease) both}
