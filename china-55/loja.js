@@ -378,7 +378,7 @@
       return $$('.box-product', pg).map(function (c) {
         var a = $('a[href$="/p"]', c), i = $('.image-ratio img', c), z = $('product-card-prices', c), v = {};
         try { v = JSON.parse(z.getAttribute(':product')).prices.data; } catch (e) { v = {}; }
-        return a && { u: a.getAttribute('href').replace(/^https?:\/\/[^/]+/, ''), n: limpo($('.product-name', c)), i: i ? i.getAttribute('data-src') || '' : '', p: v.price_discount > 0 ? v.price_discount_formated : '' };
+        return a && { u: a.getAttribute('href').replace(/^https?:\/\/[^/]+/, ''), n: limpo($('.product-name', c)), i: i ? i.getAttribute('data-src') || '' : '', p: v.price_discount > 0 ? v.price_discount_formated : '', d: v.percent_discount > 0 ? Math.round(v.percent_discount) : 0, k: v.installments && v.installments.data && v.installments.data.max_installment > 1 ? v.installments.data.text || '' : '' };
       }).filter(function (x) { return x && !vistos[x.u] && (vistos[x.u] = 1); });
     }).catch(function (e) { delete LIDAS[u]; throw e; }));
   }
@@ -493,5 +493,23 @@
     tudo(); rota();
     new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
   }
+  /* peças usadas por app.js, o modo aplicativo do celular */
+  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela };
   if (d.readyState === 'complete') vigia(); else addEventListener('load', vigia);
+
+  /* modo aplicativo do celular: em teste, só para quem abre com ?previa=app (sai com ?previa=sair) */
+  try {
+    var pv = /[?&]previa=(app|sair)\b/.exec(location.search), hh = d.documentElement;
+    if (pv) { if (pv[1] === 'app') sessionStorage.c55_app = '1'; else sessionStorage.removeItem('c55_app'); }
+    if (sessionStorage.c55_app === '1' && innerWidth <= 768) {
+      var vz = '?v=' + Math.floor(Date.now() / 6e5), es = d.createElement('style'), fo = d.createElement('link'), co = d.createElement('script');
+      es.textContent = 'html.x-abre body{opacity:0}@view-transition{navigation:auto}';
+      hh.classList.add('app', 'x-abre');
+      var solta = function () { hh.classList.remove('x-abre'); };
+      setTimeout(solta, 2500);
+      fo.rel = 'stylesheet'; fo.href = B + 'app.css' + vz; fo.onload = fo.onerror = solta;
+      co.src = B + 'app.js' + vz;
+      d.head.appendChild(es); d.head.appendChild(fo); d.head.appendChild(co);
+    }
+  } catch (e) { /* sem memória da aba, fica o visual normal */ }
 })();
