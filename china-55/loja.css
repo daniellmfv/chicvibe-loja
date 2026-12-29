@@ -159,7 +159,7 @@ html.c55 .home .main-banner,html.c55 .home .categories_highlight,html.c55 .home 
 #c55-inicio .c-hero a{display:inline-block;background:var(--y);color:var(--k);font-weight:700;font-size:16px;border-radius:99px;padding:15px 30px}
 #c55-inicio .c-cats{position:relative;margin-top:-56px;background:#fff;border-radius:28px;display:grid;grid-template-columns:repeat(8,1fr);padding:20px 12px 18px;box-shadow:0 18px 50px #3b0a0e1f}
 #c55-inicio .c-cats a{text-align:center;font-weight:600;font-size:14px;padding:4px}
-#c55-inicio .c-cats span{display:block;width:88px;height:88px;margin:0 auto 8px;border-radius:30px;background:linear-gradient(160deg,#FFF3D6,#FBE0D6);transition:transform .2s}
+#c55-inicio .c-cats span{display:block;width:76px;height:76px;margin:0 auto 8px;border-radius:30px;background:linear-gradient(160deg,#FFF3D6,#FBE0D6);transition:transform .2s}
 #c55-inicio .c-cats a:nth-child(even) span{background:linear-gradient(160deg,#FFE9E4,#F9D3CE)}
 #c55-inicio .c-cats a:hover span{transform:translateY(-4px)}
 #c55-inicio .c-cats img{width:100%;height:auto;display:block;transform:scale(1.1)}
@@ -188,7 +188,7 @@ html.c55 .box-product .product-name{font-size:15px!important;line-height:1.35!im
 html.c55 .box-product .product-prices,html.c55 .box-product .product-prices *{text-align:left!important;justify-content:flex-start!important}
 html.c55 .box-product .product-actual-price,html.c55 .box-product .product-actual-price *{color:var(--k)!important;font-weight:800!important}
 html.c55 .btn{border-radius:99px!important}
-@media(max-width:1000px){#c55-inicio .c-cats span{width:70px;height:70px;border-radius:24px}#c55-inicio .c-cats a{font-size:13px}}
+@media(max-width:1000px){#c55-inicio .c-cats span{width:62px;height:62px;border-radius:24px}#c55-inicio .c-cats a{font-size:13px}}
 @media(max-width:768px){
 #c55-inicio .c-w{padding:0 12px}
 #c55-inicio{background:linear-gradient(#C20E1A,#F6F4F2 260px)}
