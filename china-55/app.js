@@ -98,7 +98,7 @@
   }
   function inicio() {
     if (!casa) return;
-    var e = el('main', 'cx-ini', '<section class="x-capa"><div class="x-foto"></div><div class="x-obj" aria-hidden="true"><img class="o-p" src="' + C.B + 'topo-presente.webp" alt="" width="300" height="300"><img class="o-l" src="' + C.B + 'topo-leque.webp" alt="" width="300" height="300"></div>' +
+    var e = el('main', 'cx-ini', '<section class="x-capa"><div class="x-foto"></div>' +
       '<div class="x-tx"><h1>Achados<br>da China</h1><a href="/novidades">Ver novidades' + ic('seta') + '</a></div></section>' +
       '<div class="x-folha"><div class="x-aviso" hidden></div><nav class="x-cats" aria-label="Categorias">' + C.ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + C.icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</nav>' +
       '<div class="x-quad">' + [['Eletrônicos', 'eletronicos'], ['Esportes', 'esportes'], ['Pet shop', 'pet-shop'], ['Automotivo', 'automotivo']].map(function (b) { return '<a href="/' + b[1] + '"><img src="' + C.B + 'quadro-' + b[1].replace('-shop', '') + '.webp" alt="" width="450" height="505" loading="lazy"><h2>' + b[0] + '</h2>' + ic('seta') + '</a>'; }).join('') + '</div>' +

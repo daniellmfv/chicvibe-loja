@@ -57,8 +57,7 @@
     if (!topo || !d.body.classList.contains('home') || $('#c55-inicio')) return;
     var e = d.createElement('div');
     e.id = 'c55-inicio';
-    e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div><div class="c-solto" aria-hidden="true">' +
-      ['presente', 'leque'].map(function (n) { return '<i class="s-' + n + '"><img src="' + B + 'topo-' + n + '.webp" alt="" width="360" height="360"></i>'; }).join('') + '</div></div>' +
+    e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div></div>' +
       '<div class="c-w"><div class="c-cats">' + ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
       '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);

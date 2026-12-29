@@ -48,8 +48,6 @@ html.app #c55-inicio,html.app body.home section:not(#cx-ini section):not(#cc-con
 .x-tx h1{font-size:clamp(40px,12.4vw,54px);line-height:.96;font-weight:800;animation:x-sobe .7s var(--ease) both}
 .x-tx a{display:inline-flex;align-items:center;gap:6px;margin-top:18px;background:#fff;color:#1c1210!important;font-weight:700;font-size:15px;border-radius:99px;padding:13px 16px 13px 22px;animation:x-sobe .7s .1s var(--ease) both;transition:transform .18s var(--ease)}
 .x-tx a:active{transform:scale(.95)}.x-tx a svg{width:18px;height:18px}
-.x-obj img{position:absolute;z-index:1;height:auto}
-.x-obj .o-p{width:92px;left:16px;top:27%}.x-obj .o-l{width:104px;right:12px;bottom:58px;z-index:2}
 @keyframes x-sobe{from{opacity:0;transform:translateY(22px)}}
 .x-folha{position:relative;z-index:3;margin-top:-28px;padding-top:18px;border-radius:28px 28px 0 0;background:#fff}
 .x-aviso{display:flex;gap:18px;justify-content:center;padding:0 16px 14px;font-size:13px;font-weight:600;color:#5d4d47}
