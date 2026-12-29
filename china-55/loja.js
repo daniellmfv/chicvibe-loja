@@ -497,11 +497,17 @@
   window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela };
   if (d.readyState === 'complete') vigia(); else addEventListener('load', vigia);
 
-  /* modo aplicativo do celular: em teste, só para quem abre com ?previa=app (sai com ?previa=sair) */
+  /* modo aplicativo do celular, no ar para todos desde 29/12/2026. Para desligar: APP = false.
+     ?previa=sair mostra o visual anterior só naquela aba; ?previa=app volta. */
+  var APP = true, fora = false;
   try {
-    var pv = /[?&]previa=(app|sair)\b/.exec(location.search), hh = d.documentElement;
-    if (pv) { if (pv[1] === 'app') sessionStorage.c55_app = '1'; else sessionStorage.removeItem('c55_app'); }
-    if (sessionStorage.c55_app === '1' && innerWidth <= 768) {
+    var pv = /[?&]previa=(app|sair)\b/.exec(location.search);
+    if (pv) sessionStorage.c55_app = pv[1] === 'app' ? '1' : '0';
+    fora = sessionStorage.c55_app === '0';
+  } catch (e) { /* sem memória da aba */ }
+  try {
+    var hh = d.documentElement;
+    if (APP && !fora && innerWidth <= 768) {
       var vz = '?v=' + Math.floor(Date.now() / 6e5), es = d.createElement('style'), fo = d.createElement('link'), co = d.createElement('script');
       es.textContent = 'html.x-abre body{opacity:0}@view-transition{navigation:auto}';
       hh.classList.add('app', 'x-abre');
@@ -511,5 +517,5 @@
       co.src = B + 'app.js' + vz;
       d.head.appendChild(es); d.head.appendChild(fo); d.head.appendChild(co);
     }
-  } catch (e) { /* sem memória da aba, fica o visual normal */ }
+  } catch (e) { if (window.console) console.warn('China 55 app:', e); }
 })();
