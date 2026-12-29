@@ -90,7 +90,7 @@
     var e = el('main', 'cx-ini', '<section class="x-capa"><div class="x-foto"></div><div class="x-obj" aria-hidden="true"><img class="o-p" src="' + C.B + 'topo-presente.webp" alt="" width="300" height="300"><img class="o-l" src="' + C.B + 'topo-leque.webp" alt="" width="300" height="300"></div>' +
       '<div class="x-tx"><h1>Achados<br>da China</h1><a href="/novidades">Ver novidades' + ic('seta') + '</a></div></section>' +
       '<div class="x-folha"><div class="x-aviso" hidden></div><nav class="x-cats" aria-label="Categorias">' + C.ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + C.icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</nav>' +
-      '<div class="x-quad">' + C.QUADROS.map(function (b, i) { return '<a class="q' + (i + 1) + '" href="' + b[3] + '"><img src="' + C.B + b[4] + '.webp" alt="" loading="lazy"><small>' + b[1] + '</small><h2>' + b[0] + '</h2>' + ic('seta') + '</a>'; }).join('') + '</div>' +
+      '<div class="x-quad">' + [['Eletrônicos', 'eletronicos', 'claro-eletronicos'], ['Esportes', 'esportes', 'claro-esportes'], ['Pet shop', 'pet-shop', 'claro-pet'], ['Automotivo', 'automotivo', 'claro-automotivo']].map(function (b) { return '<a href="/' + b[1] + '"><h2>' + b[0] + '</h2><img src="' + C.B + b[2] + '.webp" alt="" width="450" height="450" loading="lazy"></a>'; }).join('') + '</div>' +
       '<section id="cx-feed"><div class="x-abas" role="group" aria-label="Escolher a lista">' + FEED.map(function (f) { return '<button type="button">' + f[0] + '</button>'; }).join('') + '</div><div class="x-grade" aria-live="polite"></div></section></div>');
     d.body.insertBefore(e, d.body.firstChild);
     $$('.x-abas button', e).forEach(function (b, i) { b.addEventListener('click', function () { toque(); abreAba(i, true); }); });
@@ -171,6 +171,14 @@
       [['Entrega', 'como-funciona-a-entrega'], ['Taxas e importação', 'taxas-e-importacao'], ['Garantia', 'garantia-china-55'], ['Nossa história', 'nossa-historia'], ['Contato', 'contato'], ['Privacidade', 'politica-de-privacidade'], ['Termos de uso', 'termos-de-uso'], ['Cookies', 'politica-de-cookies']].map(function (x) { return '<a href="' + a + x[1] + '">' + x[0] + '</a>'; }).join('') + '</p><img src="' + C.B + 'logo-cor.webp" alt="China 55" loading="lazy">'));
   }
 
+  /* ---------- carrinho vazio: atalhos para as categorias ---------- */
+  function carrinho() {
+    var v = $('.side-cart-container .empty-cart'); if (!v || $('.x-cv', v)) return;
+    var e = d.createElement('nav'); e.className = 'x-cv'; e.setAttribute('aria-label', 'Categorias');
+    e.innerHTML = C.ATALHOS.slice(0, 4).map(function (c) { return '<a href="' + c[1] + '"><img src="' + C.B + 'icone-' + c[3] + '.webp" alt="" width="52" height="52">' + c[0] + '</a>'; }).join('');
+    v.appendChild(e);
+  }
+
   /* ---------- toque ---------- */
   d.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('.mobile-app-menu .menu-item,.cc-fav,.b-por,.b-ja,.variant-button');
@@ -190,7 +198,7 @@
   var m = $('meta[name=theme-color]') || d.head.appendChild(Object.assign(d.createElement('meta'), { name: 'theme-color' }));
   m.content = casa ? '#B0121A' : '#ffffff';
 
-  function tudo() { [sacola, frases].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.warn('China 55 app:', f.name, e); } }); }
+  function tudo() { [sacola, frases, carrinho].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.warn('China 55 app:', f.name, e); } }); }
   function comeca() {
     topo(); inicio(); fim(); rota(); tudo();
     var fila; new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 150); }).observe(d.body, { childList: true, subtree: true, characterData: true });
