@@ -1,4 +1,136 @@
 @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap');
+/* nada aparece antes de o visual novo estar montado (com limite, se algo falhar) */
+@keyframes c55-mostra{to{opacity:1}}
+html.c55:not(.c55-ok) body{opacity:0;animation:c55-mostra 1ms 2.5s forwards}
+html.c55.app.c55-ok:not(.c55-pronto) #app{opacity:0;animation:c55-mostra 1ms 2.5s forwards}
+html.c55.app.c55-pronto #app{animation:c55-mostra .2s}
+/* base herdada do CSS que ficava na Yampi: só o que ainda serve (original em yampi/scripts-antigos) */
+@media (max-width:768px){html.c55 body{padding-bottom:72px !important}
+html.c55 .side-cart-button{margin-bottom:25px !important;position:relative !important;top:-2px !important}
+}
+html.c55 .lazy-visibility{opacity:1 !important;visibility:visible !important;transform:none !important}
+html.c55 .products-list,html.c55 .products-list.-carousel,html.c55 .splide,html.c55 .splide__track,html.c55 .splide__list,html.c55 .splide__slide{border:none !important;outline:none !important;background:transparent !important;box-sizing:border-box !important}
+html.c55 .box-product{padding:6px !important;box-sizing:border-box !important;width:100% !important}
+html.c55 .product-card{background:#fff !important;border:1px solid #efefef !important;border-radius:18px !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;width:100% !important;box-sizing:border-box !important;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease !important;box-shadow:0 2px 10px rgba(0,0,0,.05) !important;cursor:pointer !important;position:relative !important}
+html.c55 .product-card:hover{transform:translateY(-5px) !important;box-shadow:0 14px 36px rgba(0,0,0,.10) !important;border-color:#D3121F !important}
+html.c55 .product-card:hover .holder-image img{transform:scale(1.05) !important}
+html.c55 .product-card a.block.-clean{display:flex !important;flex-direction:column !important;flex:1 !important;text-decoration:none !important}
+html.c55 .holder-image{padding:14px !important;background:#f8f8f8 !important;overflow:hidden !important;position:relative !important;width:100% !important;box-sizing:border-box !important}
+html.c55 .image-ratio{display:block !important;width:100% !important;overflow:hidden !important;border-radius:10px !important}
+html.c55 .holder-image img{width:100% !important;height:auto !important;display:block !important;transition:transform .4s ease !important;border-radius:10px !important}
+html.c55 .holder-info{padding:10px 14px 16px !important;display:flex !important;flex-direction:column !important;flex:1 !important;width:100% !important;box-sizing:border-box !important}
+html.c55 .average-rating-container{margin-bottom:5px !important}
+html.c55 .product-brand{font-size:10px !important;font-weight:700 !important;color:#D3121F !important;text-transform:uppercase !important;letter-spacing:1.8px !important;margin-bottom:4px !important}
+html.c55 .product-name{font-size:13px !important;font-weight:600 !important;color:#111 !important;line-height:1.4 !important;display:-webkit-box !important;-webkit-line-clamp:2 !important;-webkit-box-orient:vertical !important;overflow:hidden !important}
+html.c55 .product-prices{margin-top:10px !important;padding-top:10px !important;border-top:1px solid #f2f2f2 !important;width:100% !important}
+html.c55 .product-old-price{font-size:11px !important;color:#bbb !important;text-decoration:line-through !important;display:block !important;margin-bottom:2px !important}
+html.c55 .product-actual-price{display:block !important;font-size:22px !important;font-weight:600 !important;color:#111 !important;line-height:1.1 !important;letter-spacing:-0.5px !important}
+html.c55 .fraction-amount{font-size:13px !important;font-weight:700 !important;vertical-align:super !important}
+html.c55 .installment-text{margin-top:4px !important;color:#27ae60 !important;font-size:11px !important;font-weight:600 !important;line-height:1.3 !important}
+html.c55 .collection-name.theme-title{font-size:20px !important;font-weight:700 !important;color:#111 !important;position:relative !important;display:inline-block !important;padding-bottom:8px !important;margin-bottom:0 !important}
+html.c55 .collection-name.theme-title::after{content:'' !important;position:absolute !important;bottom:0 !important;left:0 !important;width:28px !important;height:2px !important;background:#D3121F !important;border-radius:2px !important;display:block !important}
+html.c55 .collection-link{font-size:11px !important;letter-spacing:0.1em !important;text-transform:uppercase !important;color:#aaa !important;text-decoration:none !important;border:1px solid #e0e0e0 !important;padding:5px 14px !important;border-radius:8px !important;transition:color .2s,border-color .2s !important}
+html.c55 .collection-link:hover{color:#D3121F !important;border-color:#D3121F !important}
+html.c55 .splide__pagination{margin-top:18px !important;display:flex !important;justify-content:center !important;align-items:center !important;gap:4px !important;position:static !important;padding:0 !important}
+html.c55 .splide__pagination__page{width:18px !important;height:3px !important;border-radius:2px !important;background:#ddd !important;border:none !important;padding:0 !important;margin:0 !important;opacity:1 !important;display:block !important;transition:background .25s,width .3s !important;cursor:pointer !important}
+html.c55 .splide__pagination__page.is-active{background:#D3121F !important;width:30px !important}
+html.c55 .category-content .products-list,html.c55 .category-content .products-search-list{column-gap:12px !important}
+@media (max-width:768px){html.c55 .collection .container,html.c55 .holder-collection,html.c55 .products-list,html.c55 .products-list.-carousel{overflow:visible !important;max-width:100% !important}
+html.c55 .box-product{padding:3px !important}
+html.c55 .product-card{border-radius:14px !important;overflow:hidden !important}
+html.c55 .holder-image{padding:8px !important}
+html.c55 .holder-info{padding:8px 10px 12px !important}
+html.c55 .product-brand{font-size:9px !important;letter-spacing:1.5px !important}
+html.c55 .product-name{font-size:12px !important}
+html.c55 .product-actual-price{font-size:18px !important}
+html.c55 .fraction-amount{font-size:11px !important}
+html.c55 .installment-text{font-size:10px !important}
+html.c55 .product-card:hover{transform:none !important;border-color:#efefef !important}
+html.c55 .collection-name.theme-title{font-size:17px !important;display:block !important;text-align:center !important}
+html.c55 .collection-name.theme-title::after{left:50% !important;transform:translateX(-50%) !important}
+html.c55 .category-content .products-list,html.c55 .category-content .products-search-list{column-gap:8px !important;padding:0 4px !important;box-sizing:border-box !important}
+html.c55 .mosaic-column{width:calc(50% - 4px) !important;min-width:0 !important;box-sizing:border-box !important}
+html.c55 .mosaic-column .box-product{padding:0 0 8px 0 !important;width:100% !important;box-sizing:border-box !important}
+html.c55 .mosaic-column .product-card{width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+html.c55 .splide__slide{padding:0 2px !important;box-sizing:border-box !important}
+}
+html.c55 .holder-collection .container,html.c55 .collection .container{padding-left:8px !important;padding-right:8px !important}
+html.c55 .holder-collection .container,html.c55 .collection .container{padding-left:8px !important;padding-right:8px !important}
+html.c55 .china-brasil-box{margin:16px 0 !important;background:#fff !important;border:1px solid #efefef !important;border-radius:16px !important;box-shadow:0 4px 20px rgba(0,0,0,.06) !important;overflow:hidden !important}
+html.c55 .china-top-row{display:flex !important;align-items:center !important;justify-content:space-between !important;padding:16px 20px !important;background:linear-gradient(135deg,#FFF4F3 0%,#fff 100%) !important;border-bottom:1px solid #f5f5f5 !important;gap:8px !important}
+html.c55 .china-box-left,html.c55 .china-box-right{display:flex !important;align-items:center !important;gap:10px !important}
+html.c55 .flag{width:40px !important;height:40px !important;border-radius:10px !important;background:#f4f4f4 !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:22px !important;box-shadow:0 2px 6px rgba(0,0,0,.08) !important;flex-shrink:0 !important}
+html.c55 .china-box-left strong,html.c55 .china-box-right strong{display:block !important;font-size:14px !important;font-weight:700 !important;color:#111 !important}
+html.c55 .china-box-left small,html.c55 .china-box-right small{display:block !important;font-size:11px !important;color:#999 !important;margin-top:1px !important}
+html.c55 .china-box-center{font-size:22px !important}
+html.c55 .china-divider{display:none !important}
+html.c55 .china-delivery{display:flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;font-size:13px !important;font-weight:500 !important;color:#444 !important;background:#f9f9f9 !important;border-radius:10px !important;padding:10px 14px !important;margin:14px 16px 0 !important}
+html.c55 .china-delivery strong{color:#111 !important;font-weight:700 !important}
+html.c55 .china-footer{display:flex !important;align-items:center !important;justify-content:center !important;gap:6px !important;font-size:12px !important;font-weight:700 !important;color:#D3121F !important;background:rgba(211,18,31,0.07) !important;border:1px solid rgba(211,18,31,0.15) !important;border-radius:10px !important;padding:8px 14px !important;margin:8px 16px !important}
+html.c55 .china-tax{font-size:11.5px !important;line-height:1.5 !important;text-align:center !important;color:#888 !important;background:#f8f8f8 !important;padding:10px 16px !important;margin:0 16px 16px !important;border-radius:10px !important;border:1px solid #eee !important}
+html.c55 .main-product-buy-button-holder{display:flex !important;align-items:center !important;gap:10px !important;width:100% !important}
+html.c55 .main-product-buy-button-holder .quantity-selector{flex:0 0 120px !important;width:120px !important;min-width:120px !important}
+html.c55 .main-product-buy-button-holder .loader-button{flex:1 1 auto !important;height:56px !important;border-radius:12px !important;font-size:16px !important;font-weight:800 !important;letter-spacing:0.05em !important;padding:0 15px !important;background:linear-gradient(135deg,#D3121F 0%,#D3121F 100%) !important;box-shadow:0 6px 20px rgba(211,18,31,0.32) !important;border:none !important;transition:transform .2s,box-shadow .2s !important}
+html.c55 .main-product-buy-button-holder .loader-button:hover{transform:translateY(-2px) !important;box-shadow:0 10px 28px rgba(211,18,31,0.42) !important}
+@media (max-width:768px){html.c55 .main-product-buy-button-holder .quantity-selector{flex:0 0 110px !important;width:110px !important;min-width:110px !important}
+html.c55 .main-product-buy-button-holder .loader-button{font-size:15px !important;height:52px !important}
+html.c55 .china-brasil-box{border-radius:14px !important}
+html.c55 .flag{width:36px !important;height:36px !important;font-size:20px !important}
+}
+html.c55 .product-reviews{padding:48px 0 !important;background:#fff !important}
+html.c55 .holder-product-reviews-title{border:none !important;border-bottom:1.5px solid #efefef !important;background:transparent !important;border-radius:0 !important;padding:0 !important;margin-bottom:28px !important}
+html.c55 .active-slider{display:none !important}
+html.c55 .holder-product-reviews-title .titles{display:flex !important;gap:0 !important;align-items:flex-end !important}
+html.c55 .holder-product-reviews-title .theme-title{flex:0 0 auto !important;padding:13px 28px !important;border-radius:0 !important;cursor:pointer !important;font-size:15px !important;font-weight:600 !important;color:#bbb !important;border-bottom:3px solid transparent !important;margin-bottom:-1.5px !important;display:inline-flex !important;align-items:center !important;gap:8px !important;background:transparent !important;box-shadow:none !important;transition:color .2s,border-color .2s !important;white-space:nowrap !important}
+html.c55 .holder-product-reviews-title .theme-title.active{color:#111 !important;border-bottom-color:#D3121F !important;font-weight:700 !important}
+html.c55 .holder-reviews.grid{display:grid !important;grid-template-columns:270px 1fr !important;gap:28px !important;align-items:start !important}
+html.c55 .average-reviews{background:#fff !important;border:1px solid #ebebeb !important;border-radius:16px !important;padding:26px 22px !important;box-shadow:0 4px 18px rgba(0,0,0,.05) !important;position:sticky !important;top:20px !important}
+html.c55 .average-reviews__number{font-size:58px !important;font-weight:900 !important;color:#111 !important;line-height:1 !important;margin-bottom:8px !important;letter-spacing:-2px !important}
+html.c55 .average-reviews .helper-text{font-size:12px !important;color:#aaa !important;margin-top:6px !important;margin-bottom:18px !important}
+html.c55 .holder-grades{border-top:1px solid #f5f5f5 !important;padding-top:14px !important}
+html.c55 .grade{display:flex !important;align-items:center !important;gap:8px !important;margin-bottom:8px !important;font-size:12px !important;color:#888 !important}
+html.c55 .grade .bar{flex:1 !important;height:5px !important;background:#f0f0f0 !important;border-radius:10px !important;overflow:hidden !important;position:relative !important}
+html.c55 .grade .bar.w-100::after{content:"" !important;position:absolute !important;inset:0 !important;background:linear-gradient(90deg,#ff8c42,#D3121F) !important;border-radius:10px !important}
+html.c55 .grade .review-count{font-size:11px !important;color:#ccc !important;min-width:14px !important;text-align:right !important;font-weight:600 !important}
+html.c55 .average-reviews .btn-secundary{margin-top:20px !important;border-radius:10px !important;font-size:13px !important;font-weight:700 !important;width:100% !important;padding:12px !important;display:block !important;text-align:center !important}
+html.c55 .holder-review{background:#fff !important;border:1px solid #ebebeb !important;border-radius:14px !important;padding:20px !important;box-shadow:0 2px 10px rgba(0,0,0,.04) !important;transition:box-shadow .25s,transform .25s !important;margin-bottom:14px !important}
+html.c55 .holder-review:hover{box-shadow:0 6px 22px rgba(0,0,0,.08) !important;transform:translateY(-2px) !important}
+html.c55 .review-content .-rating{margin-bottom:8px !important}
+html.c55 .review-content .flex{align-items:center !important;gap:8px !important;margin-bottom:8px !important}
+html.c55 .review-content .-name{font-weight:700 !important;font-size:14px !important;color:#111 !important}
+html.c55 .review-content .-time-ago{font-size:11px !important;color:#ccc !important;background:#f8f8f8 !important;padding:2px 8px !important;border-radius:10px !important}
+html.c55 .review-content .-text{font-size:14px !important;color:#555 !important;line-height:1.65 !important;margin-bottom:10px !important}
+html.c55 .select-order .-title{font-size:10px !important;letter-spacing:1.5px !important;text-transform:uppercase !important;color:#ccc !important;font-weight:600 !important}
+html.c55 .custom-select select{border:1px solid #e8e8e8 !important;border-radius:8px !important;padding:7px 28px 7px 12px !important;font-size:12px !important;font-weight:600 !important;color:#333 !important;background:#fff !important;outline:none !important}
+@media (max-width:768px){html.c55 .holder-reviews.grid{grid-template-columns:1fr !important;gap:18px !important}
+html.c55 .average-reviews{position:static !important;border-radius:14px !important;padding:18px !important}
+html.c55 .average-reviews__number{font-size:46px !important}
+html.c55 .holder-review{border-radius:12px !important;padding:16px !important}
+html.c55 .holder-review:hover{transform:none !important}
+html.c55 .holder-product-reviews-title .theme-title{font-size:14px !important;padding:12px 18px !important}
+}
+html.c55 .main-product-image{border-radius:16px !important;overflow:hidden !important;background:#f8f8f8 !important;border:1px solid #efefef !important}
+html.c55 .main-product-images-nav .splide__slide{border-radius:10px !important;overflow:hidden !important;border:2px solid transparent !important;transition:border-color .2s !important;background:#f8f8f8 !important;cursor:pointer !important}
+html.c55 .main-product-images-nav .splide__slide.is-active{border-color:#D3121F !important}
+html.c55 .main-product-name.theme-title{font-size:24px !important;font-weight:800 !important;color:#0d0d0d !important;line-height:1.3 !important;letter-spacing:-0.3px !important;margin-bottom:12px !important}
+html.c55 .main-product-prices{margin:16px 0 !important;padding:18px 20px !important;background:#fafafa !important;border:1px solid #f0f0f0 !important;border-radius:14px !important}
+html.c55 .main-product-prices .installment-text{font-size:13px !important;color:#27ae60 !important;font-weight:600 !important;margin-top:6px !important;display:block !important}
+html.c55 .main-product-freight input[type="text"]{border:1.5px solid #e8e8e8 !important;border-radius:10px !important;padding:0 14px !important;height:44px !important;font-size:14px !important;outline:none !important;transition:border-color .2s !important}
+html.c55 .main-product-freight input[type="text"]:focus{border-color:#D3121F !important;box-shadow:0 0 0 3px rgba(211,18,31,0.1) !important}
+html.c55 .main-product-freight button{height:44px !important;padding:0 20px !important;background:#111 !important;color:#fff !important;border:none !important;border-radius:10px !important;font-size:13px !important;font-weight:700 !important;cursor:pointer !important;transition:background .2s !important}
+html.c55 .main-product-freight button:hover{background:#D3121F !important}
+@media (max-width:768px){html.c55 .main-product-name.theme-title{font-size:19px !important}
+html.c55 .main-product-image{border-radius:12px !important;overflow:visible !important}
+html.c55 .main-product-image .splide__pagination{bottom:0 !important;transform:translateY(-8px) !important;z-index:99 !important}
+}
+html.c55 .cookies-warning{z-index:9999 !important;bottom:70px !important}
+html.c55 body{padding-bottom:75px !important}
+html.c55 body:has(.navigation-drawer){overflow-x:hidden !important}
+@media(max-width:768px){html.c55 .mobile-app-menu{position:fixed;z-index:9999;left:0;bottom:0;width:100%;height:64px;padding:0 4px;box-sizing:border-box;display:flex;justify-content:space-around;align-items:center;background:#fff;border-top:1px solid #00000012}
+html.c55 .mobile-app-menu .menu-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:20%;padding:6px 0;color:#aaa;text-decoration:none;font-family:Onest,system-ui,sans-serif}
+html.c55 .mobile-app-menu .menu-item svg{width:22px;height:22px;stroke:#aaa;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+html.c55 .mobile-app-menu .menu-item.destaque svg{stroke:none}
+html.c55 body:has(.navigation-drawer) .mobile-app-menu{opacity:0;visibility:hidden;pointer-events:none;transition:.2s}}
 html.c55{--r:#D3121F;--dr:#8E0A14;--y:#FFC21F;--k:#1D1412;--color-general-primary:#D3121F!important;--color-btn-primary-background:#D3121F!important;--color-btn-primary-background-rgb:211,18,31!important;--color-btn-primary-background-outline:#D3121F!important;--color-btn-secundary-background:#D3121F!important;--color-btn-secundary-background-outline:#D3121F!important;--discount-tag-background:#D3121F!important;--discount-tag-color:#fff!important;--fonts-texts-family:Onest!important;--fonts-titles-family:Onest!important;--container-max-width:1240px!important}
 html.c55 body{background:#F6F4F2!important;color:var(--k)}
 html.c55 body,html.c55 button,html.c55 input,html.c55 .theme-title,html.c55 .product-name,html.c55 h1,html.c55 h2{font-family:Onest,system-ui,sans-serif!important}

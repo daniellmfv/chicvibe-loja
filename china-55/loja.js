@@ -12,6 +12,9 @@
   var foto = function (n) { return '<img src="' + B + n + '.webp" alt="">'; };
   function novo(tag, id, html) { var e = d.createElement(tag); if (id) e.id = id; e.className = 'cc'; e.innerHTML = html; return e; }
 
+  /* NOVO: o que está em teste, só com ?previa=novo naquela aba (?previa=sair volta) */
+  var NOVO = false;
+  try { var pv = /[?&]previa=(novo|sair)\b/.exec(location.search); if (pv) sessionStorage.c55_novo = pv[1] === 'novo' ? 1 : ''; NOVO = !!sessionStorage.c55_novo; } catch (e) { /* sem memória da aba */ }
   var P = {
     menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6L6 18', seta: 'M9 5l7 7-7 7', casa: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
     estrela: 'M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.500L4 9.7 9.6 9z', novo: 'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',
@@ -226,8 +229,10 @@
     });
     var fr = $('.main-product-shipping>label');
     if (fr && /SIMULAR/.test(fr.textContent)) fr.textContent = 'Simular frete';
-    var tx = [].slice.call(bt.childNodes).filter(function (n) { return n.nodeType === 3 && /COMPRAR AGORA/.test(n.data); })[0] || $$('*', bt).filter(function (n) { return !n.children.length && /^\s*COMPRAR AGORA\s*$/.test(n.textContent); })[0];
+    var tx = [].slice.call(bt.childNodes).filter(function (n) { return n.nodeType === 3 && /^\s*comprar/i.test(n.data) && !/^Comprar agora$/.test(n.data); })[0] || $$('*', bt).filter(function (n) { return !n.children.length && /^\s*comprar( agora)?\s*$/i.test(n.textContent) && n.textContent !== 'Comprar agora'; })[0];
     if (tx) tx.textContent = 'Comprar agora';
+    var pr = $('.main-product-prices');
+    if (pr && !$('.china-brasil-box')) pr.insertAdjacentElement('afterend', novo('div', '', '<div class="china-top-row"></div><div class="china-divider"></div><div class="china-delivery">📦 Prazo estimado: <strong>15 a 30 dias úteis</strong></div><div class="china-tax">ℹ️ Pode haver incidência de imposto de importação e ICMS.</div>')).className = 'china-brasil-box';
     var rota = $('.china-top-row');
     if (rota && !$('.cc-rota', rota)) {
       rota.innerHTML = '<div class="cc-rota"><div>' + CHINA + '<b>China</b><small>Envio internacional</small></div>' +
@@ -468,8 +473,6 @@
     });
     var t = $('.holder-footer-logo .-description');
     if (t && !t.dataset.c55) { t.dataset.c55 = 1; t.textContent = 'Achados da China, com envio para todo o Brasil.'; }
-    var o = $('.mobile-app-menu .destaque svg:not(.c-lan)');
-    if (o) o.outerHTML = LAN;
     if (/1688/.test(d.title)) d.title = d.title.replace(/1688 ?(brazil|brasil|global)?/ig, 'China 55');
     $$('.collection-name').forEach(function (c) { if (/^\s*Ultimos Lan/.test(c.textContent) && !c.children.length) c.textContent = 'Últimos lançamentos'; });
     trocaNome($('.footer')); trocaNome($('#section-header'));
@@ -489,33 +492,51 @@
     });
   }
   var fila;
+  /* a página só aparece com o visual novo montado: celular espera o app.css e o app.js; computador, a primeira passada */
+  var faltam = 2, comecou = false, celular = innerWidth <= 768;
+  function passo() { if (!--faltam) h.classList.add('c55-ok'); }
+
+  /* ---------- barra de baixo do celular ---------- */
+  var IB = {
+    inicio: '<svg viewBox="0 0 24 24"><path d="M3.500 11L12 3.800 20.500 11v8.200a1.300 1.300 0 01-1.300 1.300H15v-5.700H9v5.700H4.800a1.300 1.300 0 01-1.300-1.300z"/></svg>',
+    categorias: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/></svg>',
+    atendimento: '<svg viewBox="0 0 24 24"><path d="M12 3.500c-5 0-9 3.500-9 7.900 0 2.500 1.300 4.700 3.300 6.100L5.700 21l4-2c.7.200 1.500.300 2.300.300 5 0 9-3.500 9-7.900s-4-7.900-9-7.900z"/><path class="b" d="M8.300 11.400h.01M12 11.400h.01M15.700 11.400h.01"/></svg>',
+    carrinho: '<svg viewBox="0 0 24 24"><path d="M5 8h14l1 11.200a1.300 1.300 0 01-1.300 1.300H5.300A1.300 1.300 0 014 19.200z"/><path class="b" d="M8.500 11V7a3.500 3.500 0 017 0v4"/></svg>',
+    conta: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.300"/><path d="M4 20.500c0-4 3.500-6.300 8-6.300s8 2.300 8 6.300z"/></svg>'
+  };
+  function barra() {
+    if (!celular || $('.mobile-app-menu.c55-b')) return;
+    var velha = $('.mobile-app-menu'); if (velha) velha.remove();
+    var i = function (n, u, tx, x) { return '<a class="menu-item' + (n === 'ofertas' ? ' destaque' : '') + '" data-page="' + n + '" href="' + u + '"' + (x || '') + '>' + (n === 'ofertas' ? LAN : IB[n]) + '<small>' + tx + '</small></a>'; },
+      at = i('atendimento', WHATS, 'Atendimento', ' target="_blank" rel="noopener"'), ini = i('inicio', '/', 'Início'), of = i('ofertas', '/ofertas', 'Ofertas'), co = i('conta', '#conta', 'Conta');
+    var e = novo('nav', '', NOVO ? ini + at + of + i('carrinho', '#carrinho', 'Carrinho') + co : ini + i('categorias', '#categorias', 'Categorias') + of + at + co);
+    e.className = 'mobile-app-menu c55-b' + (NOVO ? ' nova' : ''); e.setAttribute('aria-label', 'Menu principal');
+    var p = location.pathname, on = p === '/' ? 'inicio' : /^\/ofertas/.test(p) ? 'ofertas' : /^\/atendimento/.test(p) ? 'atendimento' : '';
+    if (on) $('[data-page=' + on + ']', e).classList.add('active');
+    d.body.appendChild(e);
+  }
+
   function vigia() {
-    tudo(); rota();
+    if (comecou) return; comecou = true;
+    tudo(); rota(); h.classList.add('c55-pronto'); if (!celular) h.classList.add('c55-ok');
     new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
   }
   /* peças usadas por app.js, o modo aplicativo do celular */
-  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela };
-  if (d.readyState === 'complete') vigia(); else addEventListener('load', vigia);
+  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo, NOVO: NOVO };
+  /* começa assim que a loja da Yampi monta a página, sem esperar as imagens */
+  (function espera() { var a = $('#app'); if (a && a.__vue__ || d.readyState === 'complete') vigia(); else setTimeout(espera, 30); })();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', barra); else barra();
 
-  /* modo aplicativo do celular, no ar para todos desde 29/12/2026. Para desligar: APP = false.
-     ?previa=sair mostra o visual anterior só naquela aba; ?previa=app volta. */
-  var APP = true, fora = false;
+  /* modo aplicativo do celular, no ar para todos desde 29/12/2026. Para desligar: APP = false. */
+  var APP = true;
   try {
-    var pv = /[?&]previa=(app|novo|sair)\b/.exec(location.search);
-    if (pv) sessionStorage.c55_app = { app: '1', novo: '1', sair: '0' }[pv[1]];
-    fora = sessionStorage.c55_app === '0';
-  } catch (e) { /* sem memória da aba */ }
-  try {
-    var hh = d.documentElement;
-    if (APP && !fora && innerWidth <= 768) {
+    if (APP && celular) {
       var vz = '?v=' + Math.floor(Date.now() / 6e5), es = d.createElement('style'), fo = d.createElement('link'), co = d.createElement('script');
-      es.textContent = 'html.x-abre body{opacity:0}@view-transition{navigation:auto}';
-      hh.classList.add('app', 'x-abre');
-      var solta = function () { hh.classList.remove('x-abre'); };
-      setTimeout(solta, 2500);
-      fo.rel = 'stylesheet'; fo.href = B + 'app.css' + vz; fo.onload = fo.onerror = solta;
-      co.src = B + 'app.js' + vz;
+      es.textContent = '@view-transition{navigation:auto}';
+      h.classList.add('app');
+      fo.rel = 'stylesheet'; fo.href = B + 'app.css' + vz; fo.onload = fo.onerror = passo;
+      co.src = B + 'app.js' + vz; co.onerror = passo;
       d.head.appendChild(es); d.head.appendChild(fo); d.head.appendChild(co);
-    }
+    } else if (celular) { faltam = 1; d.addEventListener('DOMContentLoaded', passo); }
   } catch (e) { if (window.console) console.warn('China 55 app:', e); }
 })();

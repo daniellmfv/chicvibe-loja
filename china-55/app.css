@@ -256,3 +256,22 @@ html.app #cc-conta .c-topo{padding-bottom:16px!important;min-height:0!important}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 @media(max-width:768px){html.c55.app .header-hightlightbar{display:none!important}}
+
+/* barra de baixo nova: cápsula solta, com a lanterna no meio */
+@media(max-width:768px){
+html.app .mobile-app-menu.nova{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));width:auto;height:66px;padding:0 6px;border:0!important;border-radius:24px;background:#fffffff2!important;box-shadow:0 10px 34px #2b0a0c2e,0 0 0 1px #2b0a0c0d!important}
+html.app .nova .menu-item{position:relative;height:100%;gap:4px;padding:0;color:#4a3e3a}
+html.app .nova .menu-item:not(.destaque) svg{width:25px;height:25px;stroke:#2b1f1c;stroke-width:1.700}
+html.app .nova .menu-item .b{stroke-width:2.200}
+html.app .nova .menu-item small{font-size:10.500px!important;font-weight:600;line-height:1;color:#5d504b;letter-spacing:-.01em}
+html.app .nova .menu-item.active:not(.destaque) svg,html.app.cc-conta-on .nova [data-page=conta] svg{fill:#D3121F;stroke:#D3121F!important}
+html.app .nova .menu-item.active .b{stroke:#fff}
+html.app.cc-conta-on .nova .menu-item.active:not([data-page=conta]) svg:not(.c-lan),html.app.cc-cats-on .nova .menu-item.active svg:not(.c-lan){fill:none;stroke:#2b1f1c!important}
+html.app .nova .destaque{justify-content:flex-end;padding-bottom:10.500px;height:100%;box-sizing:border-box}
+html.app .nova .destaque svg.c-lan{bottom:25px;width:58px!important;height:58px!important;padding:9px;border:4px solid #fff;background:linear-gradient(160deg,#FFDD73,#FFB400);box-shadow:0 8px 18px #d3121f38}
+html.app .nova [data-page=carrinho] i{position:absolute;top:8px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:#D3121F;color:#fff;font:700 11px/18px Onest,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
+html.app .nova [data-page=carrinho] i[hidden]{display:none}
+html.app.x-desce .mobile-app-menu.nova{transform:translateY(calc(100% + 40px))}
+html.app body:has(.mobile-app-menu.nova){padding-bottom:96px!important}
+#cx-topo .x-todas{margin-right:-6px}
+}

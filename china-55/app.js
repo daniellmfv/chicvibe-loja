@@ -8,16 +8,23 @@
   function el(tag, id, html) { var e = d.createElement(tag); if (id) e.id = id; e.className = 'cc'; e.innerHTML = html || ''; return e; }
   var LUPA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l4.5 4.5"/></svg>';
   var SACOLA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.500H4zM8.500 10V7a3.500 3.500 0 017 0v3"/></svg>';
+  var GRADE = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><circle cx="16.750" cy="16.750" r="3.250"/></svg>';
   var ENVIA = '<svg class="c-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8 7l4-4 4 4M5 12v8.500h14V12"/></svg>';
   var casa = location.pathname === '/', prod = /\/p\/?$/.test(location.pathname);
   function toque() { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { /* sem vibração */ } }
+
+  function abreCarrinho() { toque(); var c = $('.mini-cart-holder .-align'); if (c) c.click(); }
+  d.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.mobile-app-menu [data-page=carrinho]')) return;
+    e.preventDefault(); abreCarrinho();
+  });
 
   /* ---------- topo ---------- */
   function topo() {
     var e = el('div', 'cx-topo', (casa ? '<a class="x-logo" href="/" aria-label="China 55"><img class="l-claro" src="' + C.B + 'logo.webp" alt="China 55"><img class="l-cor" src="' + C.B + 'logo-cor.webp" alt=""></a>' : '<button class="x-b x-volta" type="button" aria-label="Voltar">' + ic('seta') + '</button>') +
       '<button class="x-busca" type="button">' + LUPA + '<span>O que você procura?</span></button>' +
       (prod ? '<button class="x-b x-envia" type="button" aria-label="Compartilhar">' + ENVIA + '</button>' : '') +
-      '<button class="x-b x-sacola" type="button" aria-label="Abrir o carrinho">' + SACOLA + '<i hidden></i></button>');
+      (C.NOVO && !prod ? '<button class="x-b x-todas" type="button" aria-label="Todas as categorias">' + GRADE + '</button>' : '<button class="x-b x-sacola" type="button" aria-label="Abrir o carrinho">' + SACOLA + '<i hidden></i></button>'));
     e.setAttribute('role', 'banner');
     d.body.appendChild(e);
     var v = $('.x-volta', e);
@@ -25,7 +32,9 @@
       if (history.length > 1 && d.referrer.indexOf(location.origin) === 0) history.back(); else location.href = '/';
     });
     $('.x-busca', e).addEventListener('click', function () { location.hash = 'busca'; });
-    $('.x-sacola', e).addEventListener('click', function () { toque(); var c = $('.mini-cart-holder .-align'); if (c) c.click(); });
+    var sc = $('.x-sacola', e), td = $('.x-todas', e);
+    if (sc) sc.addEventListener('click', abreCarrinho);
+    if (td) td.addEventListener('click', function () { toque(); if (h.classList.contains('cc-cats-on')) C.fecharTela(); else location.hash = 'categorias'; });
     var s = $('.x-envia', e);
     if (s) s.addEventListener('click', function () {
       var u = location.origin + location.pathname;
@@ -44,10 +53,12 @@
     rola();
   }
   function sacola() {
-    var q = $('.mini-cart-holder .cart-quantity'), i = $('#cx-topo .x-sacola i'); if (!i) return;
-    var n = q ? parseInt(q.textContent, 10) || 0 : 0, t = n > 99 ? '99+' : String(n);
-    if (i.textContent !== t) { if (n) { i.classList.remove('x-pulo'); void i.offsetWidth; i.classList.add('x-pulo'); } i.textContent = t; }
-    i.hidden = !n;
+    var k = $('.mobile-app-menu [data-page=carrinho]'); if (k && !$('i', k)) k.insertAdjacentHTML('beforeend', '<i hidden></i>');
+    var q = $('.mini-cart-holder .cart-quantity'), n = q ? parseInt(q.textContent, 10) || 0 : 0, t = n > 99 ? '99+' : String(n);
+    $$('#cx-topo .x-sacola i, .mobile-app-menu [data-page=carrinho] i').forEach(function (i) {
+      if (i.textContent !== t) { if (n) { i.classList.remove('x-pulo'); void i.offsetWidth; i.classList.add('x-pulo'); } i.textContent = t; }
+      i.hidden = !n;
+    });
   }
 
   /* ---------- cartões ---------- */
@@ -200,7 +211,7 @@
 
   function tudo() { [sacola, frases, carrinho].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.warn('China 55 app:', f.name, e); } }); }
   function comeca() {
-    topo(); inicio(); fim(); rota(); tudo();
+    try { topo(); inicio(); fim(); rota(); tudo(); } finally { C.passo(); }
     var fila; new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 150); }).observe(d.body, { childList: true, subtree: true, characterData: true });
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', comeca); else comeca();
