@@ -1,12 +1,7 @@
 <script>
-/* China 55: liga o visual novo. Só aparece com ?previa=china55 no endereço. */
+/* China 55: visual da loja, para todos desde 29/12/2026. Para voltar ao visual antigo, desative este script. */
 (function () {
 var d = document, h = d.documentElement, B = 'https://daniellmfv.github.io/chicvibe-loja/china-55/';
-try {
-if (/[?&]previa=sair/.test(location.search)) sessionStorage.removeItem('c55');
-if (/[?&]previa=china55/.test(location.search)) sessionStorage.setItem('c55', '1');
-if (sessionStorage.getItem('c55') !== '1') return;
-} catch (e) { return; }
 var v = '?v=' + Math.floor(Date.now() / 6e5), s = d.createElement('style'), l = d.createElement('link'), j = d.createElement('script');
 h.classList.add('c55');
 s.textContent = 'html.c55-espera body{opacity:0}';
