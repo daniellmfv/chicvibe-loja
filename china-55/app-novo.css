@@ -252,3 +252,5 @@ html.app #cc-conta .c-topo{padding-bottom:16px!important;min-height:0!important}
 @keyframes x-sai{to{opacity:0}}
 @keyframes x-entra{from{opacity:0;transform:translateX(28px)}}
 @media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+@media(max-width:768px){html.app .header-hightlightbar{display:none!important}}
