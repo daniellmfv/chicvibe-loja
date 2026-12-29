@@ -30,6 +30,8 @@
   }
   var CATS = [['Eletrônicos', '/eletronicos', 'foto-eletronicos', 'fone'], ['Esportes', '/esportes', 'foto-esportes', 'halter'], ['Pet shop', '/pet-shop', 'foto-pet', 'pata'], ['Automotivo', '/automotivo', 'foto-automotivo', 'carro']];
   var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiqueta'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'blocos']]);
+  /* ícones da página inicial: Mais vendidos e Novidades na frente (as outras telas seguem ATALHOS) */
+  var NA_FRENTE = [ATALHOS[5], ATALHOS[4]].concat(ATALHOS.filter(function (c, i) { return i !== 4 && i !== 5; }));
   var QUADROS = [['Tecnologia que ajuda', 'Eletrônicos pequenos', 'Ver eletrônicos', '/eletronicos', 'foto-eletronicos-a'], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', 'foto-esportes-g'],
     ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'foto-pet-g'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'foto-automotivo-g']];
   /* endereço da categoria: título, frase e foto */
@@ -58,7 +60,7 @@
     var e = d.createElement('div');
     e.id = 'c55-inicio';
     e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div></div>' +
-      '<div class="c-w"><div class="c-cats">' + ATALHOS.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
+      '<div class="c-w"><div class="c-cats">' + NA_FRENTE.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
       '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
   }
@@ -518,7 +520,7 @@
     new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
   }
   /* peças usadas por app.js, o modo aplicativo do celular */
-  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
+  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, NA_FRENTE: NA_FRENTE, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
   /* começa assim que a loja da Yampi monta a página, sem esperar as imagens */
   (function espera() { var a = $('#app'); if (a && a.__vue__ || d.readyState === 'complete') vigia(); else setTimeout(espera, 30); })();
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', barra); else barra();
