@@ -5,7 +5,7 @@
   window.__c55 = 1;
   var d = document, h = d.documentElement;
   var B = (d.currentScript && d.currentScript.src || 'https://daniellmfv.github.io/chicvibe-loja/china-55/loja.js').replace(/[^/]*$/, '');
-  var WHATS = 'https://wa.me/5586999657173', EMAIL = 'contato@china55.com.br', RASTREIO = 'https://get.rastreio.net/';
+  var WHATS = 'https://wa.me/5586999657173', EMAIL = '', /* pôr contato@china55.com.br quando a caixa receber mensagens */ RASTREIO = 'https://get.rastreio.net/';
   var CONTA = 'https://chic-vibe.pay.yampi.com.br/minha-conta';
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
@@ -134,10 +134,10 @@
     }
     var pg = $$('.holder-cards img', r).map(function (i) { return '<img src="' + (i.dataset.src || i.src) + '" alt="' + i.alt + '" width="46" height="32">'; }).join('');
     r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
-      '<a class="p-zap" href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + '<span>Falar no WhatsApp<small>(86) 99965-7173</small></span></a><a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a></div>' +
+      '<a class="p-zap" href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + '<span>Falar no WhatsApp<small>(86) 99965-7173</small></span></a>' + (EMAIL ? '<a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a>' : '') + '</div>' +
       lista('Comprar', CATS.map(function (c) { return [c[0], c[1]]; }).concat([['Novidades', '/novidades'], ['Mais vendidos', '/mais-vendidos'], ['Ofertas', '/ofertas']])) +
       lista('Ajuda', [['Rastrear pedido', RASTREIO], ['Como funciona a entrega', aj + 'como-funciona-a-entrega'], ['Trocas e devoluções', aj + 'trocas-e-devolucoes'], ['Taxas e importação', aj + 'taxas-e-importacao'], ['Perguntas frequentes', aj + 'faq'], ['Contato', aj + 'contato']]) +
-      lista('China 55', [['Nossa história', aj + 'nossa-historia'], ['Compra segura', aj + 'compra-segura'], ['Garantia', aj + 'garantia-1688-global'], ['Minha conta', '#conta'], ['Favoritos', '#favoritos']]) + '</div>' +
+      lista('China 55', [['Nossa história', aj + 'nossa-historia'], ['Compra segura', aj + 'compra-segura'], ['Garantia', aj + 'garantia-china-55'], ['Minha conta', '#conta'], ['Favoritos', '#favoritos']]) + '</div>' +
       (pg ? '<div class="p-pagar"><span>Formas de pagamento</span><div>' + pg + '</div></div>' : '') +
       '<div class="p-fim"><span>China 55</span><a href="' + aj + 'politica-de-privacidade">Privacidade</a><a href="' + aj + 'termos-de-uso">Termos de uso</a><a href="' + aj + 'politica-de-cookies">Cookies</a></div>' +
       '<div class="p-nome" aria-hidden="true">China 55</div>'), r);
@@ -187,10 +187,10 @@
     trocaNome(s);
     if (sl === 'contato') {
       ed.innerHTML = '<div id="cc-cont" class="cc"><a href="' + WHATS + '" target="_blank" rel="noopener"><i>' + ic('fala') + '</i><span><b>WhatsApp</b>(86) 99965-7173</span></a>' +
-        '<a href="mailto:' + EMAIL + '"><i>' + ic('carta') + '</i><span><b>E-mail</b>' + EMAIL + '</span></a>' +
+        (EMAIL ? '<a href="mailto:' + EMAIL + '"><i>' + ic('carta') + '</i><span><b>E-mail</b>' + EMAIL + '</span></a>' : '') +
         '<a href="' + RASTREIO + '" target="_blank" rel="noopener"><i>' + ic('caminhao') + '</i><span><b>Rastrear pedido</b>Veja onde está a encomenda</span></a>' +
         '<div><i>' + ic('relogio') + '</i><span><b>Horário</b>Segunda a sexta, das 9h às 18h. Sábado, das 9h às 12h.</span></div></div>' +
-        '<div><h2>Para agilizar o seu atendimento</h2><p>Informe o nome usado na compra, o número do pedido, o e-mail cadastrado e a sua dúvida.</p><p>Respondemos em até 24 horas úteis.</p></div>';
+        '<div><h2>Para agilizar o seu atendimento</h2><p>Informe o número do pedido e o nome usado na compra. Se o produto tiver problema, mande fotos ou um vídeo curto.</p><p>Respondemos em até 1 dia útil.</p></div>';
     }
     if (sl === 'rastrear-pedido') ed.insertAdjacentHTML('afterbegin', '<a class="cc-cta" href="' + RASTREIO + '" target="_blank" rel="noopener">' + ic('caminhao') + 'Rastrear agora</a>');
     if (sl === 'faq') {
@@ -454,10 +454,10 @@
     if (!r) return;
     var w = d.createTreeWalker(r, 4), n;
     while ((n = w.nextNode())) {
-      if (!/1688/.test(n.data) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
-      n.data = n.data.replace(/[\w.]+@1688global\.com\.br/ig, EMAIL).replace(/1688 ?(global|brazil|brasil)/ig, 'China 55');
+      if (!/1688|@china55/.test(n.data) || /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) continue;
+      n.data = n.data.replace(/[\w.]+@(1688global|china55)\.com\.br/ig, EMAIL).replace(/1688 ?(global|brazil|brasil)/ig, 'China 55');
       var l = n.parentNode.closest('a[href^="mailto:"]');
-      if (l) l.href = 'mailto:' + EMAIL;
+      if (l) { if (EMAIL) l.href = 'mailto:' + EMAIL; else (l.closest('li') || l).style.display = 'none'; }
     }
   }
   var LAN = '<svg viewBox="0 0 40 40" class="c-lan"><path d="M20 1v6M20 33v6M16 33v4M24 33v4" stroke="#0A6B38" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="6" width="14" height="4" rx="1.5" fill="#0A6B38"/><rect x="13" y="30" width="14" height="4" rx="1.5" fill="#0A6B38"/><ellipse cx="20" cy="20" rx="16" ry="11" fill="#D3121F"/><path d="M20 9v22M12 10.500q-5 9.5 0 19M28 10.500q5 9.5 0 19" stroke="#8E0A14" stroke-width="1.4" fill="none"/></svg>';
