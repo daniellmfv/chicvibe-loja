@@ -12,9 +12,6 @@
   var foto = function (n) { return '<img src="' + B + n + '.webp" alt="">'; };
   function novo(tag, id, html) { var e = d.createElement(tag); if (id) e.id = id; e.className = 'cc'; e.innerHTML = html; return e; }
 
-  /* NOVO: o que está em teste, só com ?previa=novo naquela aba (?previa=sair volta) */
-  var NOVO = false;
-  try { var pv = /[?&]previa=(novo|sair)\b/.exec(location.search); if (pv) sessionStorage.c55_novo = pv[1] === 'novo' ? 1 : ''; NOVO = !!sessionStorage.c55_novo; } catch (e) { /* sem memória da aba */ }
   var P = {
     menu: 'M4 7h16M4 12h16M4 17h10', x: 'M6 6l12 12M18 6L6 18', seta: 'M9 5l7 7-7 7', casa: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z',
     estrela: 'M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.7-5 2.7 1.1-5.500L4 9.7 9.6 9z', novo: 'M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3',
@@ -509,8 +506,8 @@
     var velha = $('.mobile-app-menu'); if (velha) velha.remove();
     var i = function (n, u, tx, x) { return '<a class="menu-item' + (n === 'ofertas' ? ' destaque' : '') + '" data-page="' + n + '" href="' + u + '"' + (x || '') + '>' + (n === 'ofertas' ? LAN : IB[n]) + '<small>' + tx + '</small></a>'; },
       at = i('atendimento', WHATS, 'Atendimento', ' target="_blank" rel="noopener"'), ini = i('inicio', '/', 'Início'), of = i('ofertas', '/ofertas', 'Ofertas'), co = i('conta', '#conta', 'Conta');
-    var e = novo('nav', '', NOVO ? ini + at + of + i('carrinho', '#carrinho', 'Carrinho') + co : ini + i('categorias', '#categorias', 'Categorias') + of + at + co);
-    e.className = 'mobile-app-menu c55-b' + (NOVO ? ' nova' : ''); e.setAttribute('aria-label', 'Menu principal');
+    var e = novo('nav', '', ini + at + of + i('carrinho', '#carrinho', 'Carrinho') + co);
+    e.className = 'mobile-app-menu c55-b nova'; e.setAttribute('aria-label', 'Menu principal');
     var p = location.pathname, on = p === '/' ? 'inicio' : /^\/ofertas/.test(p) ? 'ofertas' : /^\/atendimento/.test(p) ? 'atendimento' : '';
     if (on) $('[data-page=' + on + ']', e).classList.add('active');
     d.body.appendChild(e);
@@ -522,7 +519,7 @@
     new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
   }
   /* peças usadas por app.js, o modo aplicativo do celular */
-  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo, NOVO: NOVO };
+  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
   /* começa assim que a loja da Yampi monta a página, sem esperar as imagens */
   (function espera() { var a = $('#app'); if (a && a.__vue__ || d.readyState === 'complete') vigia(); else setTimeout(espera, 30); })();
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', barra); else barra();

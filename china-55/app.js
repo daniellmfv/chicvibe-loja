@@ -24,7 +24,7 @@
     var e = el('div', 'cx-topo', (casa ? '<a class="x-logo" href="/" aria-label="China 55"><img class="l-claro" src="' + C.B + 'logo.webp" alt="China 55"><img class="l-cor" src="' + C.B + 'logo-cor.webp" alt=""></a>' : '<button class="x-b x-volta" type="button" aria-label="Voltar">' + ic('seta') + '</button>') +
       '<button class="x-busca" type="button">' + LUPA + '<span>O que você procura?</span></button>' +
       (prod ? '<button class="x-b x-envia" type="button" aria-label="Compartilhar">' + ENVIA + '</button>' : '') +
-      (C.NOVO && !prod ? '<button class="x-b x-todas" type="button" aria-label="Todas as categorias">' + GRADE + '</button>' : '<button class="x-b x-sacola" type="button" aria-label="Abrir o carrinho">' + SACOLA + '<i hidden></i></button>'));
+      (!prod ? '<button class="x-b x-todas" type="button" aria-label="Todas as categorias">' + GRADE + '</button>' : '<button class="x-b x-sacola" type="button" aria-label="Abrir o carrinho">' + SACOLA + '<i hidden></i></button>'));
     e.setAttribute('role', 'banner');
     d.body.appendChild(e);
     var v = $('.x-volta', e);
