@@ -41,7 +41,7 @@
       if (navigator.share) navigator.share({ title: d.title, url: u }).catch(function () { /* o cliente fechou */ });
       else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { C.aviso('Link copiado'); }, function () { C.aviso('Não deu para copiar o link.'); });
     });
-    var antes = 0, corre = false, lim = casa ? 250 : prod ? 260 : 8;
+    var antes = 0, corre = false, lim = casa ? 48 : prod ? 260 : 8;
     function rola() {
       corre = false;
       var y = Math.max(0, scrollY);
