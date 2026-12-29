@@ -654,7 +654,7 @@ html.c55 .box-product .discount-tag{left:10px!important;right:auto!important;top
 /* ===== ajustes de 28/12: preços em preto, desconto em vermelho, topo novo ===== */
 html.c55 .product-prices .installment-text,html.c55 .product-prices .installment-text *{color:var(--r)!important}
 html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;color:#fff!important;border-color:var(--r)!important}
-#c55-inicio .c-hero{position:relative;overflow:hidden;background:url(topo-mulher.webp) right bottom/auto 95% no-repeat,radial-gradient(45% 90% at 82% 45%,#D3161F,#0000),linear-gradient(100deg,#A00C16,#B80F19 60%)}
+#c55-inicio .c-hero{position:relative;overflow:hidden;background:url(topo-celular.webp) right 3vw bottom/auto 95% no-repeat,radial-gradient(45% 90% at 82% 45%,#D3161F,#0000),linear-gradient(100deg,#A00C16,#B80F19 60%)}
 #c55-inicio .c-hero>div:first-child{position:relative;z-index:2}
 #c55-inicio .c-hero h1{font-size:clamp(44px,5.200vw,76px);line-height:1;max-width:7em}
 @keyframes cc-boia{50%{transform:translateY(-10px)}}
