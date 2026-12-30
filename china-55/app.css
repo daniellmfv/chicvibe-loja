@@ -15,7 +15,7 @@ html.app #section-header .side-cart-emitter>div>*,html.app #section-header .side
 #cx-topo button,#cx-busca button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 #cx-topo .x-logo{position:relative;flex:none;width:92px;height:34px;display:block}
 #cx-topo .x-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left;transition:opacity .25s}
-#cx-topo .l-claro,html.x-rolou #cx-topo .l-cor{opacity:0}
+#cx-topo .l-claro{opacity:0}
 #cx-topo .x-busca{flex:1;min-width:0;height:42px;display:flex;align-items:center;gap:9px;padding:0 15px;border-radius:99px;background:#F1EEEC;color:#6d5f5a;font-size:15px;text-align:left}
 #cx-topo .x-busca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cx-topo .x-busca svg{width:19px;height:19px}
@@ -27,26 +27,21 @@ html.app #section-header .side-cart-emitter>div>*,html.app #section-header .side
 #cx-topo .x-sacola i{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#D3121F;color:#fff;font:700 11px/19px Onest,sans-serif;text-align:center}
 #cx-topo .x-sacola i[hidden]{display:none}
 .x-pulo{animation:x-pulo .45s var(--ease)}@keyframes x-pulo{40%{transform:scale(1.5)}}
-/* no início, o topo flutua sobre a foto até o cliente rolar */
 html.app body.home~*,html.app #cx-ini{--x:0}
-html.app:not(.x-rolou) body.home #cx-topo{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#fff}
-html.app:not(.x-rolou) body.home #cx-topo .l-claro{opacity:1}html.app:not(.x-rolou) body.home #cx-topo .l-cor{opacity:0}
-html.app.x-rolou body.home #cx-topo .l-cor{opacity:1}
-html.app:not(.x-rolou) body.home #cx-topo .x-busca{background:#ffffff2e;color:#fff}
-html.app:not(.x-rolou) body.home #cx-topo .x-sacola i{background:#FFC928;color:#2B1B16}
 html.app.x-rolou #cx-topo{box-shadow:0 1px 0 #0000000d}
 
 /* início */
 html.app #c55-inicio,html.app body.home section:not(#cx-ini section):not(#cc-conta section):not(#cc-cats section):not(.section-header):not([class*=cookie]),html.app #cc-selos,html.app .footer{display:none!important}
 #cx-ini{display:block;font-family:Onest,system-ui,sans-serif;color:#1c1210;overflow:clip}
 #cx-ini a{color:inherit;text-decoration:none}#cx-ini h1,#cx-ini h2{margin:0;color:inherit;text-transform:none;letter-spacing:-.035em}
-.x-capa{position:relative;height:calc(74vw + 28px);min-height:290px;max-height:420px;overflow:hidden;background:radial-gradient(90% 90% at 78% 45%,#D01620,#0000),linear-gradient(#A50F17,#B31018 40%);color:#fff}
+.x-capa{position:relative;height:calc(74vw + 28px);min-height:290px;max-height:420px;overflow:hidden;background:#F5F1F3;color:#17110f}
 .x-foto{position:absolute;inset:0;will-change:transform}
-.x-foto::before{content:"";position:absolute;top:56px;right:-1%;bottom:0;aspect-ratio:769/1000;background:url(topo-amarela.webp) 0 0/100% 100% no-repeat}
-.x-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(#7c0a1255,transparent 24%),linear-gradient(90deg,#8e0a1480,transparent 50%),linear-gradient(transparent 62%,#5a060d99 96%)}
+.x-foto::before{content:"";position:absolute;top:calc(56px + var(--h,0px));left:0;right:-4%;aspect-ratio:4/3;background:url(banner-dama-cel.webp) 0 0/100% 100% no-repeat}
+
 .x-tx{position:absolute;z-index:2;left:20px;right:20px;bottom:48px}
 .x-tx h1{font-size:clamp(32px,9.8vw,46px);line-height:.96;font-weight:800;animation:x-sobe .7s var(--ease) both}
-.x-tx a{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#fff;color:#1c1210!important;font-weight:700;font-size:14px;border-radius:99px;padding:12px 13px 12px 18px;animation:x-sobe .7s .1s var(--ease) both;transition:transform .18s var(--ease)}
+.x-tx h1 b{color:#E0121C;font-weight:inherit}
+.x-tx a{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:#E0121C;color:#fff!important;font-weight:700;font-size:14px;border-radius:99px;padding:12px 13px 12px 18px;animation:x-sobe .7s .1s var(--ease) both;transition:transform .18s var(--ease)}
 .x-tx a:active{transform:scale(.95)}.x-tx a svg{width:18px;height:18px}
 @keyframes x-sobe{from{opacity:0;transform:translateY(22px)}}
 .x-folha{position:relative;z-index:3;margin-top:-28px;padding-top:18px;border-radius:28px 28px 0 0;background:#fff}
@@ -266,7 +261,7 @@ html.app .nova .menu-item.active:not(.destaque) svg,html.app.cc-conta-on .nova [
 html.app .nova .menu-item.active .b{stroke:#fff}
 html.app.cc-conta-on .nova .menu-item.active:not([data-page=conta]) svg:not(.c-lan),html.app.cc-cats-on .nova .menu-item.active svg:not(.c-lan){fill:none;stroke:#2b1f1c!important}
 html.app .nova .destaque{justify-content:flex-end;padding-bottom:10.500px;height:100%;box-sizing:border-box}
-html.app .nova .destaque svg.c-lan{bottom:25px;width:58px!important;height:58px!important;padding:9px;border:4px solid #fff;background:linear-gradient(160deg,#FFDD73,#FFB400);box-shadow:0 8px 18px #d3121f38}
+html.app .nova .destaque svg.c-lan{bottom:25px;width:58px!important;height:58px!important;padding:9px;border:4px solid #fff;background:linear-gradient(#E5202B,#B90E18);box-shadow:0 8px 18px #d3121f38}
 html.app .nova [data-page=carrinho] i{position:absolute;top:8px;left:calc(50% + 4px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:99px;background:#D3121F;color:#fff;font:700 11px/18px Onest,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff}
 html.app .nova [data-page=carrinho] i[hidden]{display:none}
 html.app.x-desce .mobile-app-menu.nova{transform:translateY(calc(100% + 40px))}

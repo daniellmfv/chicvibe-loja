@@ -59,7 +59,7 @@
     if (!topo || !d.body.classList.contains('home') || $('#c55-inicio')) return;
     var e = d.createElement('div');
     e.id = 'c55-inicio';
-    e.innerHTML = '<div class="c-hero"><div><h1>Achados da&nbsp;China</h1><p>Eletrônicos, esporte, pet e carro, com envio para todo o Brasil.</p><a href="/novidades">Ver novidades</a></div></div>' +
+    e.innerHTML = '<div class="c-hero"><div><h1>Achados <b>da&nbsp;China</b></h1><p>Qualidade, inovação e preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades</a></div></div>' +
       '<div class="c-w"><div class="c-cats">' + NA_FRENTE.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
       '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
@@ -78,7 +78,7 @@
   function menu() {
     if ($('#cc-menu')) return;
     var f = novo('div', 'cc-fundo', ''), m = novo('nav', 'cc-menu',
-      '<header>' + foto('logo') + '<button class="c-x" aria-label="Fechar menu">' + ic('x') + '</button><p>Olá! Boas compras<small>Seus pedidos e favoritos em um só lugar</small></p>' +
+      '<header>' + foto('logo-sacola') + '<button class="c-x" aria-label="Fechar menu">' + ic('x') + '</button><p>Olá! Boas compras<small>Seus pedidos e favoritos em um só lugar</small></p>' +
       '<div class="c-bt"><a href="#conta">Minha conta</a><a href="#favoritos">Favoritos</a></div></header>' +
       '<h3>Categorias</h3><div class="c-g">' + CATS.map(function (c) { return '<a href="' + c[1] + '">' + c[0] + foto(c[2]) + '</a>'; }).join('') + '</div>' +
       '<ul>' + linha('novo', 'Novidades', '/novidades') + linha('estrela', 'Mais vendidos', '/mais-vendidos') + linha('etiqueta', 'Ofertas', '/ofertas') + linha('grade', 'Todos os produtos', '/todos-os-produtos') + '</ul>' +
@@ -134,7 +134,7 @@
       }).join('') + '</nav>';
     }
     var pg = $$('.holder-cards img', r).map(function (i) { return '<img src="' + (i.dataset.src || i.src) + '" alt="' + i.alt + '" width="46" height="32">'; }).join('');
-    r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
+    r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo-sacola.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
       '<a class="p-zap" href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + '<span>Falar no WhatsApp<small>(86) 99965-7173</small></span></a>' + (EMAIL ? '<a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a>' : '') + '</div>' +
       lista('Comprar', CATS.map(function (c) { return [c[0], c[1]]; }).concat([['Novidades', '/novidades'], ['Mais vendidos', '/mais-vendidos'], ['Ofertas', '/ofertas']])) +
       lista('Ajuda', [['Rastrear pedido', RASTREIO], ['Como funciona a entrega', aj + 'como-funciona-a-entrega'], ['Trocas e devoluções', aj + 'trocas-e-devolucoes'], ['Taxas e importação', aj + 'taxas-e-importacao'], ['Perguntas frequentes', aj + 'faq'], ['Contato', aj + 'contato']]) +
@@ -354,7 +354,7 @@
   function telaConta() {
     var PED = CONTA + '/pedidos', p = function (i, t, s) { return '<a href="' + PED + '"><i>' + ic(i) + '</i><b>' + t + '</b><small>' + s + '</small></a>'; };
     var at = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + t + '</a>'; };
-    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + foto('logo') + '</div></div>' +
+    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + foto('logo-sacola') + '</div></div>' +
       '<div class="c-in c-corpo"><section class="c-ola"><i>' + ic('conta') + '</i><div><h2>Olá! Que bom ver você.</h2><p>Entre com o e-mail usado na compra. Não precisa criar cadastro antes.</p></div><a href="' + CONTA + '/login">Entrar</a></section>' +
       '<section class="c-ped"><header><h2>Minhas compras</h2><a href="' + PED + '">Ver todas</a></header><div>' +
       p('cartao', 'A pagar', 'Pix ou boleto esperando') + p('caixa', 'Pago', 'Preparando o envio') + p('caminhao', 'A caminho', 'Com código de rastreio') + p('certo', 'Entregue', 'Compra concluída') +
@@ -463,9 +463,9 @@
       if (l) { if (EMAIL) l.href = 'mailto:' + EMAIL; else (l.closest('li') || l).style.display = 'none'; }
     }
   }
-  var LAN = '<svg viewBox="0 0 40 40" class="c-lan"><path d="M20 1v6M20 33v6M16 33v4M24 33v4" stroke="#0A6B38" stroke-width="2.4" stroke-linecap="round"/><rect x="13" y="6" width="14" height="4" rx="1.5" fill="#0A6B38"/><rect x="13" y="30" width="14" height="4" rx="1.5" fill="#0A6B38"/><ellipse cx="20" cy="20" rx="16" ry="11" fill="#D3121F"/><path d="M20 9v22M12 10.500q-5 9.5 0 19M28 10.500q5 9.5 0 19" stroke="#8E0A14" stroke-width="1.4" fill="none"/></svg>';
+  var LAN = '<svg viewBox="0 0 40 40" class="c-lan"><path d="M20 .5v5M20 34v5.500M15.500 34v3.500M24.500 34v3.500" stroke="#FFC21A" stroke-width="2.200" stroke-linecap="round"/><rect x="13" y="4" width="14" height="4" rx="1.500" fill="#08713A"/><rect x="13" y="32" width="14" height="4" rx="1.500" fill="#08713A"/><ellipse cx="20" cy="20" rx="19" ry="13" fill="#FFC928"/><path d="M12.500 8.200q-6.500 11.800 0 23.600M27.500 8.200q6.500 11.800 0 23.600" stroke="#E9A400" stroke-width="1.200" fill="none"/><text x="19.700" y="26.600" text-anchor="middle" font-family="Onest,system-ui,sans-serif" font-weight="800" font-size="18.500" letter-spacing="-.8" fill="#08713A">55</text></svg>';
   function marca() {
-    var logo = B + 'logo.webp';
+    var logo = B + 'logo-sacola.webp';
     $$('.header .logo img, .holder-footer-logo .logo img').forEach(function (i) {
       if (i.getAttribute('src') !== logo) { i.src = logo; i.alt = 'China 55'; i.removeAttribute('data-src'); }
     });

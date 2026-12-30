@@ -208,7 +208,7 @@ html.c55 .mobile-app-menu .menu-item.active,html.c55 .mobile-app-menu .menu-item
 html.c55 .mobile-app-menu .menu-item.active svg:not(.c-lan){stroke:var(--r)!important}
 html.c55 .mobile-app-menu .active::before,html.c55 .mobile-app-menu .active::after,html.c55 .mobile-app-menu .destaque::before,html.c55 .mobile-app-menu .destaque::after{display:none!important}
 html.c55 .mobile-app-menu .destaque{position:relative;overflow:visible!important}
-html.c55 .mobile-app-menu .destaque svg.c-lan{position:absolute;bottom:22px;width:60px!important;height:60px!important;padding:9px;border-radius:99px;background:linear-gradient(#FFD65C,#FFB400);border:5px solid #fff;box-shadow:0 6px 16px #d3121f40;box-sizing:border-box}
+html.c55 .mobile-app-menu .destaque svg.c-lan{position:absolute;bottom:22px;width:60px!important;height:60px!important;padding:9px;border-radius:99px;background:linear-gradient(#E5202B,#B90E18);border:5px solid #fff;box-shadow:0 6px 16px #d3121f40;box-sizing:border-box}
 html.c55 .mobile-app-menu .destaque small{margin-top:auto}
 }
 
@@ -654,7 +654,10 @@ html.c55 .box-product .discount-tag{left:10px!important;right:auto!important;top
 /* ===== ajustes de 28/12: preços em preto, desconto em vermelho, topo novo ===== */
 html.c55 .product-prices .installment-text,html.c55 .product-prices .installment-text *{color:var(--r)!important}
 html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;color:#fff!important;border-color:var(--r)!important}
-#c55-inicio .c-hero{position:relative;overflow:hidden;background:url(topo-amarela.webp) right 7vw bottom/auto 95% no-repeat,radial-gradient(45% 90% at 82% 45%,#D3161F,#0000),linear-gradient(100deg,#A00C16,#B80F19 60%)}
+#c55-inicio .c-hero{position:relative;overflow:hidden;background:url(banner-dama.webp) right top/auto 112% no-repeat,url(banner-fita.webp) left top/auto 100% no-repeat,#F5F1F3;color:#17110f}
+#c55-inicio .c-hero h1,#c55-inicio .c-hero p{color:#17110f!important}
+#c55-inicio .c-hero h1 b,#c55-inicio .c-hero p b{color:#E0121C;font-weight:inherit}#c55-inicio .c-hero p b{font-weight:700}
+#c55-inicio .c-hero a{background:#E0121C;color:#fff!important}
 #c55-inicio .c-hero>div:first-child{position:relative;z-index:2}
 #c55-inicio .c-hero h1{font-size:clamp(44px,5.200vw,76px);line-height:1;max-width:7em}
 @keyframes cc-boia{50%{transform:translateY(-10px)}}

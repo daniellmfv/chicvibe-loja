@@ -21,7 +21,7 @@
 
   /* ---------- topo ---------- */
   function topo() {
-    var e = el('div', 'cx-topo', (casa ? '<a class="x-logo" href="/" aria-label="China 55"><img class="l-claro" src="' + C.B + 'logo.webp" alt="China 55"><img class="l-cor" src="' + C.B + 'logo-cor.webp" alt=""></a>' : '<button class="x-b x-volta" type="button" aria-label="Voltar">' + ic('seta') + '</button>') +
+    var e = el('div', 'cx-topo', (casa ? '<a class="x-logo" href="/" aria-label="China 55"><img class="l-claro" src="' + C.B + 'logo-sacola.webp" alt="China 55"><img class="l-cor" src="' + C.B + 'logo-sacola-cor.webp" alt=""></a>' : '<button class="x-b x-volta" type="button" aria-label="Voltar">' + ic('seta') + '</button>') +
       '<button class="x-busca" type="button">' + LUPA + '<span>O que você procura?</span></button>' +
       (prod ? '<button class="x-b x-envia" type="button" aria-label="Compartilhar">' + ENVIA + '</button>' : '') +
       (!prod ? '<button class="x-b x-todas" type="button" aria-label="Todas as categorias">' + GRADE + '</button>' : '<button class="x-b x-sacola" type="button" aria-label="Abrir o carrinho">' + SACOLA + '<i hidden></i></button>'));
@@ -99,7 +99,7 @@
   function inicio() {
     if (!casa) return;
     var e = el('main', 'cx-ini', '<section class="x-capa"><div class="x-foto"></div>' +
-      '<div class="x-tx"><h1>Achados<br>da China</h1><a href="/novidades">Ver novidades' + ic('seta') + '</a></div></section>' +
+      '<div class="x-tx"><h1>Achados<br><b>da China</b></h1><a href="/novidades">Ver novidades' + ic('seta') + '</a></div></section>' +
       '<div class="x-folha"><div class="x-aviso" hidden></div><nav class="x-cats" aria-label="Categorias">' + C.NA_FRENTE.map(function (c) { return '<a href="' + c[1] + '"><span>' + C.icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</nav>' +
       '<div class="x-quad">' + [['Eletrônicos', 'eletronicos'], ['Esportes', 'esportes'], ['Pet shop', 'pet-shop'], ['Automotivo', 'automotivo']].map(function (b) { return '<a href="/' + b[1] + '"><img src="' + C.B + 'quadro-' + b[1].replace('-shop', '') + '.webp" alt="" width="450" height="505" loading="lazy"><h2>' + b[0] + '</h2>' + ic('seta') + '</a>'; }).join('') + '</div>' +
       '<section id="cx-feed"><div class="x-abas" role="group" aria-label="Escolher a lista">' + FEED.map(function (f) { return '<button type="button">' + f[0] + '</button>'; }).join('') + '</div><div class="x-grade" aria-live="polite"></div></section></div>');
@@ -179,7 +179,7 @@
     if ($('#cx-pe')) return;
     var a = '/atendimento/', l = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + '<span>' + t + '</span></a>'; };
     d.body.appendChild(el('footer', 'cx-pe', '<div class="x-aj">' + l('fala', 'WhatsApp', C.WHATS) + l('caminhao', 'Rastrear', C.RASTREIO) + l('volta', 'Trocas', a + 'trocas-e-devolucoes') + l('ajuda', 'Dúvidas', a + 'faq') + '</div><p>' +
-      [['Entrega', 'como-funciona-a-entrega'], ['Taxas e importação', 'taxas-e-importacao'], ['Garantia', 'garantia-china-55'], ['Nossa história', 'nossa-historia'], ['Contato', 'contato'], ['Privacidade', 'politica-de-privacidade'], ['Termos de uso', 'termos-de-uso'], ['Cookies', 'politica-de-cookies']].map(function (x) { return '<a href="' + a + x[1] + '">' + x[0] + '</a>'; }).join('') + '</p><img src="' + C.B + 'logo-cor.webp" alt="China 55" loading="lazy">'));
+      [['Entrega', 'como-funciona-a-entrega'], ['Taxas e importação', 'taxas-e-importacao'], ['Garantia', 'garantia-china-55'], ['Nossa história', 'nossa-historia'], ['Contato', 'contato'], ['Privacidade', 'politica-de-privacidade'], ['Termos de uso', 'termos-de-uso'], ['Cookies', 'politica-de-cookies']].map(function (x) { return '<a href="' + a + x[1] + '">' + x[0] + '</a>'; }).join('') + '</p><img src="' + C.B + 'logo-sacola-cor.webp" alt="China 55" loading="lazy">'));
   }
 
   /* ---------- carrinho vazio: atalhos para as categorias ---------- */
