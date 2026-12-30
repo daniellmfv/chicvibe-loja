@@ -654,7 +654,7 @@ html.c55 .box-product .discount-tag{left:10px!important;right:auto!important;top
 /* ===== ajustes de 28/12: preços em preto, desconto em vermelho, topo novo ===== */
 html.c55 .product-prices .installment-text,html.c55 .product-prices .installment-text *{color:var(--r)!important}
 html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;color:#fff!important;border-color:var(--r)!important}
-#c55-inicio .c-hero{position:relative;overflow:hidden;background:url(banner-dama.webp) right top/auto 112% no-repeat,url(banner-fita.webp) left top/auto 100% no-repeat,#F5F1F3;color:#17110f}
+#c55-inicio .c-hero{position:relative;overflow:hidden;background:url(banner-dama-55.webp) right top/auto 112% no-repeat,url(banner-fita.webp) left top/auto 100% no-repeat,#F5F1F3;color:#17110f}
 #c55-inicio .c-hero h1,#c55-inicio .c-hero p{color:#17110f!important}
 #c55-inicio .c-hero h1 b,#c55-inicio .c-hero p b{color:#E0121C;font-weight:inherit}#c55-inicio .c-hero p b{font-weight:700}
 #c55-inicio .c-hero a{background:#E0121C;color:#fff!important}
