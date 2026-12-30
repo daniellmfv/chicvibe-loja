@@ -755,3 +755,11 @@ html.c55.cc-cats-on .mobile-app-menu [data-page=categorias] svg{stroke:var(--r)!
 }
 @media(min-width:769px){#cc-cats{max-width:640px;margin:0 auto;box-shadow:0 0 0 100vmax #1d141299}}
 html.c55 .footer .icon-security,html.c55 .icon-security{display:none!important}
+
+/* ===== cabeçalho e banner como uma peça só (30/12) ===== */
+@media(min-width:769px){
+html.c55 .section-header,html.c55 .header-hightlightbar,html.c55 .section-header .header,#cc-nav{background:#D50202!important;box-shadow:none!important}
+#c55-inicio .c-hero::before{content:"";position:absolute;z-index:1;left:0;right:0;top:-1px;height:110px;background:url(banner-seda.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 7px 10px #5a000038)}
+#c55-inicio .c-hero h1 b,#c55-inicio .c-hero p b{color:#D50202}
+#c55-inicio .c-hero a{background:#D50202}
+}

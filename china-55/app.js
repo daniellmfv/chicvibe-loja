@@ -207,7 +207,7 @@
     d.head.appendChild(sr);
   }
   var m = $('meta[name=theme-color]') || d.head.appendChild(Object.assign(d.createElement('meta'), { name: 'theme-color' }));
-  m.content = casa ? '#B0121A' : '#ffffff';
+  m.content = casa ? '#D50202' : '#ffffff';
 
   function tudo() { [sacola, frases, carrinho].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.warn('China 55 app:', f.name, e); } }); }
   function comeca() {
