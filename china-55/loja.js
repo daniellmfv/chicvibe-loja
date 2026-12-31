@@ -61,7 +61,7 @@
     e.id = 'c55-inicio';
     e.innerHTML = '<div class="c-hero"><div><h1>Achados <b>da&nbsp;China</b></h1><p>Qualidade, inovação e preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades</a></div></div>' +
       '<div class="c-w"><div class="c-cats">' + NA_FRENTE.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
-      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '</b></a>'; }).join('') + '</div></div>';
+      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + (i < 2 ? '<i>' + ic('seta') + '</i>' : '') + '</b></a>'; }).join('') + '</div></div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
   }
 
