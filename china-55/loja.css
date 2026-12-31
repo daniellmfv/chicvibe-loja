@@ -312,8 +312,8 @@ html.c55 .side-cart-button{width:100%!important;height:56px!important;border-rad
 html.c55 .empty-cart{position:static!important;width:100%!important;height:auto!important;box-sizing:border-box;flex:1;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 28px!important;margin:0!important}
 html.c55 .empty-cart>.icon-empty-cart{display:none!important}
 html.c55 .empty-cart::before{content:"";width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#FFE0A0,#FBE3DC 70%);-webkit-mask:none}
-html.c55 .empty-cart{background:url(portacabos.webp) no-repeat center calc(50% - 88px)/190px!important}
-html.c55 .empty-cart::before{background:none;height:170px}
+html.c55 .empty-cart{background:none!important}
+html.c55 .empty-cart::before{width:120px;height:120px;margin-bottom:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1210' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 4h2.300l2.300 11.200h10.900L20.500 7.200H5.500M8.700 18.300a1.300 1.300 0 100 2.600 1.300 1.300 0 000-2.600zM16.700 18.300a1.300 1.300 0 100 2.600 1.300 1.300 0 000-2.600z'/%3E%3C/svg%3E") center/44px no-repeat}
 html.c55 .empty-cart .-title{font-size:24px!important;font-weight:800!important;letter-spacing:-.025em;color:var(--k)!important;margin:8px 0 6px!important}
 html.c55 .empty-cart .-subtitle{font-size:15px!important;color:var(--m)!important;margin:0 0 18px!important}
 html.c55 .empty-cart .-cta,html.c55 .empty-cart .continue-buying{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:52px;padding:0 30px!important;border-radius:99px!important;background:var(--r)!important;color:#fff!important;font-weight:700!important;font-size:16px!important;text-transform:none!important;border:0!important;cursor:pointer}
