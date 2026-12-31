@@ -208,9 +208,12 @@ html.cv-tb-on [data-store="home-testimonials"] .cv-stars{color:#ff5b00!important
 .cv-aj-ch{display:flex;align-items:center;gap:12px;width:100%;margin:18px 0 0;padding:10px 14px 10px 10px;border:1px solid #eeece8;border-radius:18px;background:#fff;color:#141414;text-align:left;font-family:inherit;cursor:pointer;transition:transform .2s,border-color .2s}
 .cv-aj-ch:active{transform:scale(.98)}
 .cv-aj-ch:hover{border-color:#cfcac2}
-.cv-aj-r{flex:none;display:flex!important;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#ffeadb;overflow:hidden}
-.cv-aj-r .cv-masc{display:block!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important}
-.cv-aj-r svg{display:block!important;width:40px!important;height:40px!important;max-width:none!important;margin:0!important}
+.cv-aj-r{flex:none;display:flex!important;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:#ffeadb}
+.cv-aj-r .cv-masc{display:block!important;width:60px!important;height:60px!important;margin:0 0 0 6px!important;padding:0!important;animation:none}
+.cv-aj-r svg{display:block!important;width:60px!important;height:60px!important;max-width:none!important;margin:0!important;overflow:hidden;border-radius:0 0 26px 26px}
+.cv-aj-pata{transform-box:view-box;transform-origin:284px 372px;animation:cvAjAcena 3.2s ease-in-out infinite}
+@keyframes cvAjAcena{0%,56%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(13deg)}16%,32%,48%{transform:rotate(-13deg)}}
+@media (prefers-reduced-motion:reduce){.cv-aj-pata{animation:none}}
 .cv-aj-r .cv-masc-br{display:none}
 .cv-aj-ch strong{display:block;font-size:14.5px;font-weight:600}
 .cv-aj-ch small{display:block;font-size:12.5px;color:#76736e}
