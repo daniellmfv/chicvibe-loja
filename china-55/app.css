@@ -283,3 +283,14 @@ html.app.x-desce .mobile-app-menu.nova{transform:translateY(calc(100% + 40px))}
 html.app body:has(.mobile-app-menu.nova){padding-bottom:96px!important}
 #cx-topo .x-todas{margin-right:-6px}
 }
+
+/* cards das categorias em vermelho: produto recortado, arco amarelo e verde */
+.x-quad .x-novo{background:#D50202}
+.x-quad .x-novo::before{content:"";position:absolute;left:24%;top:24%;width:74%;aspect-ratio:1;background:url(card-arco.svg) center/100% no-repeat}
+.x-quad .x-novo img{inset:auto;right:4%;bottom:17%;width:70%;height:58%;object-fit:contain;object-position:right bottom}
+.x-quad .x-novo:nth-child(2) img{width:80%;bottom:20%}
+.x-quad .x-novo:nth-child(3) img{right:3%;bottom:-8%;width:64%;height:84%}
+.x-quad .x-novo:nth-child(4) img{right:0;bottom:19%;width:82%}
+.x-quad .x-novo p{color:#fff}
+.x-quad .x-novo b{border:0;background:#fff;color:#17110f;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 8px 20px #6a000059}
+.x-quad .x-novo b i{background:#FFC21A;color:#07662F;box-shadow:none}
