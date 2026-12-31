@@ -72,7 +72,7 @@ html.app #c55-inicio,html.app body.home section:not(#cx-ini section):not(#cc-con
 .x-quad .x-novo::after{display:none}
 .x-quad .x-novo h2{top:22px;bottom:auto}
 .x-quad .x-novo p{position:absolute;z-index:1;left:22px;top:56px;margin:0;font-size:13.5px;line-height:1.35;color:#e9dfe0}
-.x-quad .x-novo b{position:absolute;z-index:1;left:18px;bottom:18px;display:flex;align-items:center;gap:12px;height:44px;padding:0 5px 0 18px;border:1px solid #ffffff38;border-radius:99px;background:linear-gradient(180deg,#ffffff2e,#ffffff12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff40,0 10px 24px #00000080;font-size:14px;font-weight:600;letter-spacing:.005em;line-height:1;color:#fff}
+.x-quad .x-novo b{position:absolute;z-index:1;left:18px;bottom:18px;display:flex;align-items:center;gap:12px;height:44px;padding:0 5px 0 18px;border:1px solid #ffffff38;border-radius:99px;background:linear-gradient(180deg,#ffffff24,#ffffff0a),#14080a8c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #ffffff40,0 10px 24px #00000080;font-size:14px;font-weight:600;letter-spacing:.005em;line-height:1;color:#fff}
 .x-quad .x-novo b i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ff3a42,#c00010);box-shadow:inset 0 1px 0 #ffffff59,0 4px 12px #d5020280}
 .x-quad .x-novo b svg{position:static!important;width:16px!important;height:16px!important}
 
