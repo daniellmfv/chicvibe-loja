@@ -294,3 +294,10 @@ html.app body:has(.mobile-app-menu.nova){padding-bottom:96px!important}
 .x-quad .x-novo p{color:#fff}
 .x-quad .x-novo b{border:0;background:#fff;color:#17110f;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 8px 20px #6a000059}
 .x-quad .x-novo b i{background:#FFC21A;color:#07662F;box-shadow:none}
+/* cards um pouco menores no celular */
+.x-quad a{flex-basis:66vw;max-width:290px;border-radius:24px}
+.x-quad .x-novo h2{left:19px;top:19px;font-size:23px}
+.x-quad .x-novo p{left:19px;top:49px;font-size:12.5px}
+.x-quad .x-novo b{left:15px;bottom:15px;height:38px;gap:9px;padding:0 4px 0 15px;font-size:12.5px}
+.x-quad .x-novo b i{width:30px;height:30px}
+.x-quad .x-novo b svg{width:14px!important;height:14px!important}
