@@ -792,3 +792,9 @@ html.c55 .section-header,html.c55 .header-hightlightbar,html.c55 .section-header
 @media(min-width:1500px){
 #c55-inicio .c-hero>div{padding-left:72px}
 }
+
+/* Minha conta: aviso para quem ainda não comprou, e topo no vermelho da loja */
+#cc-conta .c-ola{flex-wrap:wrap}
+#cc-conta .c-ola .c-novo{flex:0 0 100%;box-sizing:border-box;margin:0;padding:13px 16px;border-radius:14px;background:#FFF6DF;color:#4a3a10;font-size:14.500px;line-height:1.45}
+#cc-conta .c-novo b{color:#17110f}#cc-conta .c-novo a{color:var(--r);font-weight:700;white-space:nowrap}
+@media(min-width:769px){#cc-conta .c-topo{background:#D50202}}

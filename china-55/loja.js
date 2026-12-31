@@ -355,7 +355,8 @@
     var PED = CONTA + '/pedidos', p = function (i, t, s) { return '<a href="' + PED + '"><i>' + ic(i) + '</i><b>' + t + '</b><small>' + s + '</small></a>'; };
     var at = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + t + '</a>'; };
     var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + foto('logo-sacola') + '</div></div>' +
-      '<div class="c-in c-corpo"><section class="c-ola"><i>' + ic('conta') + '</i><div><h2>Olá! Que bom ver você.</h2><p>Entre com o e-mail usado na compra. Não precisa criar cadastro antes.</p></div><a href="' + CONTA + '/login">Entrar</a></section>' +
+      '<div class="c-in c-corpo"><section class="c-ola"><i>' + ic('conta') + '</i><div><h2>Olá! Que bom ver você.</h2><p>Já comprou? Entre com o e-mail da compra e o código que chega nele.</p></div><a href="' + CONTA + '/login">Entrar</a>' +
+      '<p class="c-novo"><b>Primeira vez aqui?</b> Não precisa se cadastrar antes: sua conta é criada na primeira compra. <a href="/todos-os-produtos">Ver produtos</a></p></section>' +
       '<section class="c-ped"><header><h2>Minhas compras</h2><a href="' + PED + '">Ver todas</a></header><div>' +
       p('cartao', 'A pagar', 'Pix ou boleto esperando') + p('caixa', 'Pago', 'Preparando o envio') + p('caminhao', 'A caminho', 'Com código de rastreio') + p('certo', 'Entregue', 'Compra concluída') +
       '</div><p>Abra a compra para ver em qual etapa ela está, pagar o Pix e pegar o código de rastreio.</p></section>' +
