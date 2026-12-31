@@ -99,7 +99,7 @@
   function inicio() {
     if (!casa) return;
     var e = el('main', 'cx-ini', '<section class="x-capa"><div class="x-foto"></div>' +
-      '<div class="x-tx">' + C.DUO + '<h1>Achados<br><b>da China</b></h1><p>Qualidade, inovação e<br>preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades' + ic('seta') + '</a></div></section>' +
+      '<div class="x-tx"><h1>Achados<br><b>da China</b></h1><p>Qualidade, inovação e<br>preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades' + ic('seta') + '</a></div></section>' +
       '<div class="x-folha"><div class="x-aviso" hidden></div><nav class="x-cats" aria-label="Categorias">' + C.NA_FRENTE.map(function (c) { return '<a href="' + c[1] + '"><span>' + C.icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</nav>' +
       '<div class="x-quad">' + [['Eletrônicos', 'eletronicos', 'card-fones', 'Tecnologia e<br>inovação no<br>seu dia a dia.'], ['Esportes', 'esportes', 'card-halteres', 'Mais energia<br>para o seu<br>treino.'], ['Pet shop', 'pet-shop', 'card-cachorro', 'Tudo para a<br>hora de brincar.'], ['Automotivo', 'automotivo', 'card-carro', 'Seu carro<br>em ordem.']].map(function (b) { return '<a class="x-novo" href="/' + b[1] + '"><img src="' + C.B + b[2] + '.webp" alt="" loading="lazy"><h2>' + b[0] + '</h2>' + (b[3] ? '<p>' + b[3] + '</p>' : '') + '<b>Confira a categoria<i>' + ic('seta') + '</i></b></a>'; }).join('') + '</div>' +
       '<section id="cx-feed"><div class="x-abas" role="group" aria-label="Escolher a lista">' + FEED.map(function (f) { return '<button type="button">' + f[0] + '</button>'; }).join('') + '</div><div class="x-grade" aria-live="polite"></div></section>' + C.PONTE + '</div>');

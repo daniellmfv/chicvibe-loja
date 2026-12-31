@@ -302,8 +302,6 @@ html.app body:has(.mobile-app-menu.nova){padding-bottom:96px!important}
 .x-quad .x-novo b i{width:30px;height:30px}
 .x-quad .x-novo b svg{width:14px!important;height:14px!important}
 /* China e Brasil no celular */
-.x-tx .c-duo{margin-bottom:8px;padding:6px 10px;border-radius:99px;background:#fffffff0;box-shadow:0 3px 12px #5a00001f;height:auto}
-.x-tx .c-duo .cc-band{width:21px!important;height:14px!important;border-radius:3px}.x-tx .c-duo i{width:9px}.x-tx .c-duo .c-ic{width:14px!important;height:14px!important}
 #cx-ini .c-ponte{flex-wrap:wrap;justify-content:space-between;margin:0!important;border-radius:0;min-height:0}
 #cx-ini .c-ponte>div{order:-1;flex:0 0 100%;box-sizing:border-box;padding:28px 24px 6px}
 #cx-ini .c-ponte>img{width:49%}
