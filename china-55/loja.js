@@ -67,8 +67,20 @@
   var AJUDA = {
     'contato': ['Fale com a gente', 'Escolha o jeito mais fácil para você.', ''], 'rastrear-pedido': ['Rastrear pedido', 'Veja onde está a sua encomenda.', 'f-verde'],
     'faq': ['Perguntas frequentes', 'As dúvidas mais comuns, respondidas.', 'f-amarelo'], 'como-funciona-a-entrega': ['Como funciona a entrega', 'Da China até a sua casa.', 'f-verde'],
-    'trocas-e-devolucoes': ['Trocas e devoluções', '', 'f-rosa'], 'taxas-e-importacao': ['Taxas e importação', '', 'f-amarelo'], 'nossa-historia': ['Nossa história', '', '']
+    'trocas-e-devolucoes': ['Trocas e devoluções', 'Mudou de ideia ou veio com problema? Veja o que fazer.', 'f-rosa'], 'taxas-e-importacao': ['Taxas e importação', 'O que pode ser cobrado na chegada ao Brasil.', 'f-amarelo'], 'nossa-historia': ['Nossa história', 'O que o nome China 55 quer dizer.', ''],
+    'compra-segura': ['Compra segura', 'Como cuidamos do seu pagamento e dos seus dados.', ''], 'garantia-china-55': ['Garantia China 55', 'Os prazos e como pedir.', ''], 'politica-de-privacidade': ['Política de privacidade', 'Quais dados usamos e quais são os seus direitos.', ''],
+    'termos-de-uso': ['Termos de uso', 'As regras para navegar e comprar aqui.', ''], 'politica-de-cookies': ['Política de cookies', 'O que o site guarda no seu navegador.', '']
   };
+  /* o essencial de cada página, em três quadros. Se o texto mudar na Yampi (Páginas informativas), conferir aqui também */
+  var RESUMO = {
+    'como-funciona-a-entrega': [['relogio', '15 a 30 dias úteis', 'Prazo estimado'], ['caminhao', 'Frete grátis', 'Para todo o Brasil'], ['caixa', 'Com rastreio', 'Você recebe o código']],
+    'compra-segura': [['cartao', 'Pagamento protegido', 'No ambiente da Yampi'], ['escudo', 'Cartão não guardado', 'Não vemos o número'], ['conta', 'Conta sem senha', 'Código no seu e-mail']],
+    'garantia-china-55': [['escudo', '90 dias', 'Produtos duráveis'], ['escudo', '30 dias', 'Não duráveis'], ['fala', 'Fale com a gente', 'Com fotos ou vídeo']],
+    'nossa-historia': [['etiqueta', 'Achados da China', 'Para o dia a dia'], ['aviao', 'Direto para você', 'Do fornecedor à sua casa'], ['certo', 'Tudo às claras', 'Prazo e imposto avisados']],
+    'taxas-e-importacao': [['etiqueta', 'Pode haver imposto', 'Fora do preço da loja'], ['conta', 'Paga quem recebe', 'Na chegada ao Brasil'], ['escudo', 'Só no site oficial', 'Nunca por mensagem']],
+    'trocas-e-devolucoes': [['volta', '7 dias', 'Para desistir'], ['escudo', '90 ou 30 dias', 'Se vier com defeito'], ['certo', 'Sem custo', 'Para devolver']]
+  };
+  var ORDEM = ['como-funciona-a-entrega', 'rastrear-pedido', 'trocas-e-devolucoes', 'garantia-china-55', 'taxas-e-importacao', 'faq', 'contato', 'compra-segura', 'nossa-historia', 'politica-de-privacidade', 'termos-de-uso', 'politica-de-cookies'];
 
   var CHINA = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#EE1C25" d="M0 0h30v20H0z"/><path fill="#FFDE00" d="M5.00 2.00L5.67 4.07L7.85 4.07L6.09 5.35L6.76 7.43L5.00 6.15L3.24 7.43L3.91 5.35L2.15 4.07L4.33 4.07zM9.14 2.51L9.62 1.97L9.25 1.34L9.91 1.63L10.39 1.08L10.33 1.80L11.00 2.09L10.29 2.25L10.22 2.97L9.85 2.35zM11.01 4.14L11.66 3.82L11.56 3.10L12.07 3.62L12.72 3.30L12.38 3.95L12.88 4.47L12.17 4.34L11.83 4.99L11.73 4.27zM11.04 6.73L11.76 6.70L11.96 6.00L12.21 6.68L12.94 6.66L12.37 7.10L12.62 7.79L12.01 7.38L11.44 7.83L11.64 7.13zM9.22 8.38L9.90 8.63L10.35 8.06L10.32 8.79L11.00 9.05L10.30 9.24L10.26 9.96L9.87 9.36L9.16 9.55L9.62 8.98z"/></svg>';
   var BRASIL = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#009739" d="M0 0h30v20H0z"/><path fill="#FEDD00" d="M15 1.8L27.4 10 15 18.200 2.600 10z"/><circle cx="15" cy="10" r="4.900" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1" d="M10.400 8.700q5.200-.7 9.300 2.900"/></svg>';
@@ -206,8 +218,12 @@
       var u = l.closest('ul') || l.parentNode; u.classList.add('cc-lado');
       if (l.pathname === location.pathname) l.classList.add('cc-aqui');
     });
+    var lado = $('.cc-lado', s);
+    if (lado) ORDEM.forEach(function (x) { var l = $('a[href$="/' + x + '"]', lado), li = l && (l.closest('li') || l); if (li && li.parentNode === lado) lado.appendChild(li); });
     var ed = $('.editor-theme', c); if (!ed) return;
     trocaNome(s);
+    if (RESUMO[sl]) ed.insertAdjacentHTML('beforebegin', '<ul class="cc-res">' + RESUMO[sl].map(function (x) { return '<li>' + ic(x[0]) + '<b>' + x[1] + '</b><small>' + x[2] + '</small></li>'; }).join('') + '</ul>');
+    if (sl !== 'contato') ed.insertAdjacentHTML('afterend', '<div class="cc-mais"><span><b>Ainda com dúvida?</b>Segunda a sexta, das 9h às 18h. Sábado, das 9h às 12h.</span><a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Falar no WhatsApp</a></div>');
     if (sl === 'contato') {
       ed.innerHTML = '<div id="cc-cont" class="cc"><a href="' + WHATS + '" target="_blank" rel="noopener"><i>' + ic('fala') + '</i><span><b>WhatsApp</b>(86) 99965-7173</span></a>' +
         (EMAIL ? '<a href="mailto:' + EMAIL + '"><i>' + ic('carta') + '</i><span><b>E-mail</b>' + EMAIL + '</span></a>' : '') +
