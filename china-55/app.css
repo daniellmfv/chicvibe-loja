@@ -313,5 +313,5 @@ html.app body:has(.mobile-app-menu.nova){padding-bottom:96px!important}
 .x-quad .x-novo::after{display:block;inset:0;border-radius:inherit;background:none;box-shadow:inset 0 2px 1px #ff8a7dcc,inset 2px 0 1px #ff5a4d99,inset -2px 0 2px #8a000066,inset 0 -3px 3px #8a000080;pointer-events:none}
 .x-quad .x-novo:active{transform:translate(4px,8px);box-shadow:0.6px 1px 0 #910000,1.1px 2px 0 #7a0000,1.7px 3px 0 #620000,4px 8px 12px #5a000047}
 .x-quad .x-novo img{filter:drop-shadow(0 10px 10px #4a00006b)}
-.x-quad .x-novo:nth-child(3) img{bottom:0;height:76%;border-radius:0 0 24px 0}
+.x-quad .x-novo:nth-child(3) img{bottom:0;height:68%;border-radius:0 0 24px 0}
 .x-quad .x-novo b{box-shadow:0 4px 0 #d8c9c5,0 12px 18px #5a000066}
