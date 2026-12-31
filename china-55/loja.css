@@ -873,3 +873,14 @@ html.c55 .holder-newsletter{background:linear-gradient(155deg,#EE1B14 0%,#D50202
 #c55-inicio .c-bento{margin-top:38px}
 html.c55 .holder-newsletter{margin-bottom:12px!important}
 }
+/* Minha conta e Carrinho no cabeçalho do computador: sem o menuzinho do tema; o mouse deixa o botão branco com letra vermelha, como no menu */
+@media(min-width:769px){
+html.c55 .header .rkt-header-shopping-page-redirect .rkt-link-container{display:none!important}
+html.c55 .header .rkt-header-shopping-page-redirect,html.c55 .header .mini-cart-holder .-align{padding:9px 14px!important;margin:-9px 14px -9px -14px!important;border-radius:99px;transition:background .2s,box-shadow .2s}
+html.c55 .header .mini-cart-holder .-align{margin-right:-14px!important}
+html.c55 .header .rkt-header-shopping-page-redirect:hover,html.c55 .header .rkt-header-shopping-page-redirect:focus-visible{filter:none;background:#fff!important;box-shadow:0 4px 14px #0000002e}
+html.c55 .header .mini-cart-holder .-align:hover{background:#fff!important;box-shadow:0 4px 14px #0000002e}
+html.c55 .header .rkt-header-shopping-page-redirect:hover::after,html.c55 .header .rkt-header-shopping-page-redirect:focus-visible::after,html.c55 .header .mini-cart-holder .-align:hover::after{color:var(--r)}
+html.c55 .header .rkt-header-shopping-page-redirect:hover svg *,html.c55 .header .rkt-header-shopping-page-redirect:focus-visible svg *{fill:var(--r)!important;stroke:none!important}
+html.c55 .header .mini-cart-holder .-align:hover .cart-icon,html.c55 .header .mini-cart-holder .-align:hover .cart-icon *{fill:var(--r)!important}
+}

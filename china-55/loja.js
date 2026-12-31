@@ -452,7 +452,7 @@
   }
   addEventListener('hashchange', function () { veio = true; rota(); });
   d.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="/minha-conta"]');
+    var a = e.target.closest && e.target.closest('a[href*="/minha-conta"], .rkt-header-shopping-page-redirect');
     if (!a || a.closest('#cc-conta') || e.ctrlKey || e.metaKey) return;
     e.preventDefault(); e.stopPropagation(); location.hash = 'conta';
   }, true);
