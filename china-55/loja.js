@@ -5,6 +5,8 @@
   window.__c55 = 1;
   var d = document, h = d.documentElement;
   var B = (d.currentScript && d.currentScript.src || 'https://daniellmfv.github.io/chicvibe-loja/china-55/loja.js').replace(/[^/]*$/, '');
+  /* a foto do topo da página inicial começa a baixar já, sem esperar a página ser montada */
+  if (location.pathname === '/') { var pre = d.createElement('link'); pre.rel = 'preload'; pre.as = 'image'; pre.href = B + (innerWidth <= 768 ? 'topo-cel-2.webp' : 'banner-china-pc-2.webp'); pre.setAttribute('fetchpriority', 'high'); d.head.appendChild(pre); }
   var WHATS = 'https://wa.me/5586999657173', EMAIL = '', /* pôr contato@china55.com.br quando a caixa receber mensagens */ RASTREIO = 'https://get.rastreio.net/';
   var CONTA = 'https://chic-vibe.pay.yampi.com.br/minha-conta';
   var $ = function (s, r) { return (r || d).querySelector(s); };
@@ -25,15 +27,29 @@
   var ic = function (n, c) { return '<svg class="c-ic ' + (c || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; };
 
   // Ícones em 3D próprios (cenas em china-55/icones-3d, na pasta do projeto). O balanço é pequeno e pausado, por isso segue também em aparelhos com animações reduzidas (pedido de DanieLL em 28/12).
+  // A página abre com o primeiro quadro parado (4 KB); o movimento (75 KB cada) entra depois que tudo carregou.
+  var livre = false;
   function icone(n) {
-    return '<img src="' + B + 'icone-' + n + '-mexe.webp" alt="" width="192" height="192">';
+    return '<img src="' + B + 'icone-' + n + (livre ? '-mexe' : '-0') + '.webp"' + (livre ? '' : ' data-mexe="' + n + '"') + ' alt="" width="192" height="192">';
   }
+  function solta() {
+    livre = true;
+    var vistos = {};
+    $$('img[data-mexe]').forEach(function (i) { vistos[i.dataset.mexe] = 1; });
+    Object.keys(vistos).forEach(function (n) {
+      var m = new Image();
+      m.onload = function () { $$('img[data-mexe="' + n + '"]').forEach(function (i) { i.removeAttribute('data-mexe'); i.src = m.src; }); };
+      m.src = B + 'icone-' + n + '-mexe.webp';
+    });
+  }
+  function depois() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(solta, { timeout: 3000 }); else solta(); }, 1200); }
+  if (d.readyState === 'complete') depois(); else addEventListener('load', depois);
   var CATS = [['Eletrônicos', '/eletronicos', 'foto-eletronicos', 'fone'], ['Esportes', '/esportes', 'foto-esportes', 'halter'], ['Pet shop', '/pet-shop', 'foto-pet', 'pata'], ['Automotivo', '/automotivo', 'foto-automotivo', 'carro']];
   var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiqueta'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'blocos']]);
   /* ícones da página inicial: Mais vendidos e Novidades na frente (as outras telas seguem ATALHOS) */
   var NA_FRENTE = [ATALHOS[5], ATALHOS[4]].concat(ATALHOS.filter(function (c, i) { return i !== 4 && i !== 5; }));
-  var QUADROS = [['Eletrônicos', 'Tecnologia e inovação no seu dia a dia.', 'Confira a categoria', '/eletronicos', 'card-fones'], ['Esportes', 'Mais energia para o seu treino.', 'Ver esportes', '/esportes', 'card-halteres'],
-    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'card-cachorro'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'card-carro']];
+  var QUADROS = [['Eletrônicos', 'Tecnologia e inovação no seu dia a dia.', 'Confira a categoria', '/eletronicos', 'card-fones-2'], ['Esportes', 'Mais energia para o seu treino.', 'Ver esportes', '/esportes', 'card-halteres-2'],
+    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'card-cachorro-2'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'card-carro-2']];
   /* endereço da categoria: título, frase e foto */
   var FAIXAS = {
     'eletronicos': ['Eletrônicos pequenos', 'Acessórios que resolvem o dia a dia.', 'foto-eletronicos', ''],
@@ -46,7 +62,7 @@
     'ofertas-da-semana': ['Ofertas da semana', 'Uma seleção com preço menor.', 'foto-ofertas', ''],
     'todos-os-produtos': ['Todos os produtos', 'A loja inteira em um só lugar.', 'foto-tudo', '']
   };
-  var ARTE = { 'foto-eletronicos': 'card-fones.webp', 'foto-esportes': 'card-halteres.webp', 'foto-pet': 'card-cachorro.webp', 'foto-automotivo': 'card-carro.webp', 'foto-novidades': 'icone-brilho.webp', 'foto-vendidos': 'icone-taca.webp', 'foto-ofertas': 'icone-etiqueta.webp', 'foto-tudo': 'icone-blocos.webp' };
+  var ARTE = { 'foto-eletronicos': 'card-fones-2.webp', 'foto-esportes': 'card-halteres-2.webp', 'foto-pet': 'card-cachorro-2.webp', 'foto-automotivo': 'card-carro-2.webp', 'foto-novidades': 'icone-brilho.webp', 'foto-vendidos': 'icone-taca.webp', 'foto-ofertas': 'icone-etiqueta.webp', 'foto-tudo': 'icone-blocos.webp' };
   FAIXAS.ofertas[1] = 'Uma seleção com preço menor.';
   var AJUDA = {
     'contato': ['Fale com a gente', 'Escolha o jeito mais fácil para você.', ''], 'rastrear-pedido': ['Rastrear pedido', 'Veja onde está a sua encomenda.', 'f-verde'],
@@ -63,7 +79,7 @@
   /* ---------- peças fixas ---------- */
   function inicio() {
     var topo = $('#section-header');
-    if (!topo || !d.body.classList.contains('home') || $('#c55-inicio')) return;
+    if (!topo || !d.body.classList.contains('home') || $('#c55-inicio') || h.classList.contains('app')) return;
     var e = d.createElement('div');
     e.id = 'c55-inicio';
     e.innerHTML = '<div class="c-hero"><div>' + DUO + '<h1>Achados <b>da&nbsp;China</b></h1><p>Qualidade, inovação e preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades</a></div></div>' +
@@ -77,7 +93,7 @@
   }
   var antes;
   function abrir(sim) {
-    if (sim) antes = d.activeElement;
+    if (sim) { antes = d.activeElement; $$('#cc-menu img[data-src]').forEach(function (i) { i.src = i.dataset.src; i.removeAttribute('data-src'); }); }
     h.classList.toggle('cc-aberto', sim);
     $('#cc-menu').setAttribute('aria-hidden', String(!sim));
     if (sim) $('#cc-menu').focus(); else if (antes && antes.focus) antes.focus();
@@ -85,9 +101,9 @@
   function menu() {
     if ($('#cc-menu')) return;
     var f = novo('div', 'cc-fundo', ''), m = novo('nav', 'cc-menu',
-      '<header>' + foto('logo-sacola') + '<button class="c-x" aria-label="Fechar menu">' + ic('x') + '</button><p>Olá! Boas compras<small>Seus pedidos e favoritos em um só lugar</small></p>' +
+      '<header>' + foto('logo-sacola-2') + '<button class="c-x" aria-label="Fechar menu">' + ic('x') + '</button><p>Olá! Boas compras<small>Seus pedidos e favoritos em um só lugar</small></p>' +
       '<div class="c-bt"><a href="#conta">Minha conta</a><a href="#favoritos">Favoritos</a></div></header>' +
-      '<h3>Categorias</h3><div class="c-g">' + CATS.map(function (c) { return '<a href="' + c[1] + '">' + c[0] + foto(c[2]) + '</a>'; }).join('') + '</div>' +
+      '<h3>Categorias</h3><div class="c-g">' + CATS.map(function (c) { return '<a href="' + c[1] + '">' + c[0] + '<img data-src="' + B + c[2] + '.webp" alt=""></a>'; }).join('') + '</div>' +
       '<ul>' + linha('novo', 'Novidades', '/novidades') + linha('estrela', 'Mais vendidos', '/mais-vendidos') + linha('etiqueta', 'Ofertas', '/ofertas') + linha('grade', 'Todos os produtos', '/todos-os-produtos') + '</ul>' +
       '<div class="c-sep"></div><h3>Atendimento</h3><ul>' + linha('fala', 'WhatsApp', WHATS, '(86) 99965-7173') + linha('caminhao', 'Rastrear pedido', RASTREIO) +
       linha('ajuda', 'Perguntas frequentes', '/atendimento/faq') + linha('volta', 'Trocas e devoluções', '/atendimento/trocas-e-devolucoes') + '</ul>');
@@ -141,7 +157,7 @@
       }).join('') + '</nav>';
     }
     var pg = $$('.holder-cards img', r).map(function (i) { return '<img src="' + (i.dataset.src || i.src) + '" alt="' + i.alt + '" width="46" height="32">'; }).join('');
-    r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo-sacola.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
+    r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo-sacola-2.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
       '<a class="p-zap" href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + '<span>Falar no WhatsApp<small>(86) 99965-7173</small></span></a>' + (EMAIL ? '<a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a>' : '') + '</div>' +
       lista('Comprar', CATS.map(function (c) { return [c[0], c[1]]; }).concat([['Novidades', '/novidades'], ['Mais vendidos', '/mais-vendidos'], ['Ofertas', '/ofertas']])) +
       lista('Ajuda', [['Rastrear pedido', RASTREIO], ['Como funciona a entrega', aj + 'como-funciona-a-entrega'], ['Trocas e devoluções', aj + 'trocas-e-devolucoes'], ['Taxas e importação', aj + 'taxas-e-importacao'], ['Perguntas frequentes', aj + 'faq'], ['Contato', aj + 'contato']]) +
@@ -358,7 +374,7 @@
   function telaConta() {
     var PED = CONTA + '/pedidos', p = function (i, t, s) { return '<a href="' + PED + '"><i>' + ic(i) + '</i><b>' + t + '</b><small>' + s + '</small></a>'; };
     var at = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + t + '</a>'; };
-    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + DUO + foto('logo-sacola') + '</div></div>' +
+    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + DUO + foto('logo-sacola-2') + '</div></div>' +
       '<div class="c-in c-corpo"><section class="c-ola"><i>' + ic('conta') + '</i><div><h2>Olá! Que bom ver você.</h2><p>Já comprou? Entre com o e-mail da compra e o código que chega nele.</p></div><a href="' + CONTA + '/login">Entrar</a>' +
       '<p class="c-novo"><b>Primeira vez aqui?</b> Não precisa se cadastrar antes: sua conta é criada na primeira compra. <a href="/todos-os-produtos">Ver produtos</a></p></section>' +
       '<section class="c-ped"><header><h2>Minhas compras</h2><a href="' + PED + '">Ver todas</a></header><div>' +
@@ -472,7 +488,7 @@
   function marca() {
     var ab = B + 'icone-sacola.png';
     $$('link[rel="icon"], link[rel="shortcut icon"]').forEach(function (l) { if (l.getAttribute('href') !== ab) l.href = ab; });
-    var logo = B + 'logo-sacola.webp';
+    var logo = B + 'logo-sacola-2.webp';
     $$('.header .logo img, .holder-footer-logo .logo img').forEach(function (i) {
       if (i.getAttribute('src') !== logo) { i.src = logo; i.alt = 'China 55'; i.removeAttribute('data-src'); }
     });
