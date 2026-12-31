@@ -516,6 +516,7 @@
   /* a página só aparece com o visual novo montado: celular espera o app.css e o app.js; computador, a primeira passada */
   var faltam = 2, comecou = false, celular = innerWidth <= 768;
   function passo() { if (!--faltam) h.classList.add('c55-ok'); }
+  setTimeout(function () { h.classList.add('c55-ok'); }, 2500);
 
   /* ---------- barra de baixo do celular ---------- */
   var IB = {
@@ -552,11 +553,11 @@
   var APP = true;
   try {
     if (APP && celular) {
-      var vz = '?v=' + Math.floor(Date.now() / 6e5), es = d.createElement('style'), fo = d.createElement('link'), co = d.createElement('script');
+      var es = d.createElement('style'), fo = d.createElement('link'), co = d.createElement('script');
       es.textContent = '@view-transition{navigation:auto}';
       h.classList.add('app');
-      fo.rel = 'stylesheet'; fo.href = B + 'app.css' + vz; fo.onload = fo.onerror = passo;
-      co.src = B + 'app.js' + vz; co.onerror = passo;
+      fo.rel = 'stylesheet'; fo.href = B + 'app.css'; fo.onload = fo.onerror = passo;
+      co.src = B + 'app.js'; co.onerror = passo;
       d.head.appendChild(es); d.head.appendChild(fo); d.head.appendChild(co);
     } else if (celular) { faltam = 1; d.addEventListener('DOMContentLoaded', passo); }
   } catch (e) { if (window.console) console.warn('China 55 app:', e); }
