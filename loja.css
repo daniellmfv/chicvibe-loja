@@ -211,7 +211,7 @@ html.cv-tb-on [data-store="home-testimonials"] .cv-stars{color:#ff5b00!important
 .cv-aj-r{flex:none;display:flex!important;align-items:center;justify-content:center;width:66px;height:66px;border-radius:50%;background:#ffe3cf}
 .cv-aj-r .cv-masc{display:block!important;width:66px!important;height:66px!important;margin:0!important;padding:0!important;animation:none}
 .cv-aj-r svg{display:block!important;width:66px!important;height:66px!important;max-width:none!important;margin:0!important;overflow:hidden;border-radius:0 0 33px 33px}
-.cv-aj-pata{transform-box:view-box;transform-origin:308px 356px;animation:cvAjAcena 3.4s ease-in-out infinite}
+.cv-aj-pata{transform-box:view-box;transform-origin:300px 360px;animation:cvAjAcena 3.4s ease-in-out infinite}
 @keyframes cvAjAcena{0%,60%,100%{transform:rotate(0)}8%,28%,48%{transform:rotate(7deg)}18%,38%{transform:rotate(-13deg)}}
 @media (prefers-reduced-motion:reduce){.cv-aj-pata{animation:none}}
 .cv-aj-r .cv-masc-br{display:none}
