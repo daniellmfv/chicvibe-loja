@@ -782,3 +782,13 @@ html.c55 .section-header,html.c55 .header-hightlightbar,html.c55 .section-header
 #c55-inicio .c-hero h1 b,#c55-inicio .c-hero p b{color:#D50202}
 #c55-inicio .c-hero a{background:#D50202}
 }
+
+/* banner do computador: cena larga, com a muralha, o pagode e a mulher mais ao centro */
+@media(min-width:769px){
+#c55-inicio .c-hero{background:url(banner-china-pc.webp) right min(0px,calc(max(15vw - 286px,50vw - 952px) - 330px)) top/auto 100% no-repeat,url(banner-fita.webp) left top/auto 100% no-repeat,#F5F1F3}
+#c55-inicio .c-hero h1{font-size:clamp(44px,5.200vw,98px)}
+#c55-inicio .c-hero p{font-size:clamp(17px,1.200vw,22px)}
+}
+@media(min-width:1500px){
+#c55-inicio .c-hero>div{padding-left:72px}
+}
