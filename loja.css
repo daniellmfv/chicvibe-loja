@@ -262,3 +262,11 @@ html.cv-aj-on{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.cv-aj *{animation:none!important;transition:none!important}}
 html.cv-404 .cv-vz{padding-top:72px}
+.cv-ct{text-align:center;margin:14px 0 22px}
+.cv-ct img{display:block;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;object-fit:cover;object-position:50% 8%}
+.cv-ct h2{margin:0 0 6px;font:500 28px/1.15 "Playfair Display",Georgia,serif;letter-spacing:-.015em;color:#141414}
+.cv-ct p{max-width:34ch;margin:0 auto;font-size:14px;line-height:1.5;color:#5b5853}
+body.cv-ct-pg,body.cv-ct-pg .account-page{background:#fff!important}
+body.cv-ct-pg .account-page .form-control{height:52px!important;padding:0 16px!important;border:1px solid #e0dcd5!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;font-size:16px!important}
+body.cv-ct-pg .account-page .form-control:focus{border-color:#141414!important}
+body.cv-ct-pg .account-page form .btn-primary{height:52px;border-radius:999px!important;background:#141414!important;border-color:#141414!important;box-shadow:none!important;font-size:15px!important;font-weight:600!important}
