@@ -315,3 +315,7 @@ html.app body:has(.mobile-app-menu.nova){padding-bottom:96px!important}
 .x-quad .x-novo img{filter:drop-shadow(0 10px 10px #4a00006b)}
 .x-quad .x-novo:nth-child(3) img{bottom:0;height:68%;border-radius:0 0 24px 0}
 .x-quad .x-novo b{box-shadow:0 8px 20px #6a000059}
+/* cards com as imagens de 31/12 */
+.x-quad .x-novo:nth-child(2) img{right:0;bottom:18%;width:94%;height:58%}
+.x-quad .x-novo:nth-child(3) img{right:0;bottom:18%;width:94%;height:58%;border-radius:0}
+.x-quad .x-novo:nth-child(4) img{right:2%;bottom:17%;width:88%;height:62%}

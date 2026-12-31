@@ -48,8 +48,8 @@
   var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiqueta'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'blocos']]);
   /* ícones da página inicial: Mais vendidos e Novidades na frente (as outras telas seguem ATALHOS) */
   var NA_FRENTE = [ATALHOS[5], ATALHOS[4]].concat(ATALHOS.filter(function (c, i) { return i !== 4 && i !== 5; }));
-  var QUADROS = [['Eletrônicos', 'Tecnologia e inovação no seu dia a dia.', 'Confira a categoria', '/eletronicos', 'card-fones-2'], ['Esportes', 'Mais energia para o seu treino.', 'Ver esportes', '/esportes', 'card-halteres-2'],
-    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'card-cachorro-2'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'card-carro-2']];
+  var QUADROS = [['Eletrônicos', 'Tecnologia e inovação no seu dia a dia.', 'Confira a categoria', '/eletronicos', 'card-fones-2'], ['Esportes', 'Mais energia para o seu treino.', 'Ver esportes', '/esportes', 'card-esportes'],
+    ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'card-pet'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'card-auto']];
   /* endereço da categoria: título, frase e foto */
   var FAIXAS = {
     'eletronicos': ['Eletrônicos pequenos', 'Acessórios que resolvem o dia a dia.', 'foto-eletronicos', ''],
@@ -62,7 +62,7 @@
     'ofertas-da-semana': ['Ofertas da semana', 'Uma seleção com preço menor.', 'foto-ofertas', ''],
     'todos-os-produtos': ['Todos os produtos', 'A loja inteira em um só lugar.', 'foto-tudo', '']
   };
-  var ARTE = { 'foto-eletronicos': 'card-fones-2.webp', 'foto-esportes': 'card-halteres-2.webp', 'foto-pet': 'card-cachorro-2.webp', 'foto-automotivo': 'card-carro-2.webp', 'foto-novidades': 'icone-brilho.webp', 'foto-vendidos': 'icone-taca.webp', 'foto-ofertas': 'icone-etiqueta.webp', 'foto-tudo': 'icone-blocos.webp' };
+  var ARTE = { 'foto-eletronicos': 'card-fones-2.webp', 'foto-esportes': 'card-esportes.webp', 'foto-pet': 'card-pet.webp', 'foto-automotivo': 'card-auto.webp', 'foto-novidades': 'icone-brilho.webp', 'foto-vendidos': 'icone-taca.webp', 'foto-ofertas': 'icone-etiqueta.webp', 'foto-tudo': 'icone-blocos.webp' };
   FAIXAS.ofertas[1] = 'Uma seleção com preço menor.';
   var AJUDA = {
     'contato': ['Fale com a gente', 'Escolha o jeito mais fácil para você.', ''], 'rastrear-pedido': ['Rastrear pedido', 'Veja onde está a sua encomenda.', 'f-verde'],

@@ -907,3 +907,8 @@ html.c55 .editor-theme p a,html.c55 .editor-theme li a{display:inline!important;
 .cc-mais a:hover{background:#B00202}
 #cc-cont>:first-child:nth-last-child(odd){grid-column:1/-1}
 @media(max-width:768px){.cc-res{gap:8px;margin-bottom:22px!important}.cc-res li{padding:13px 10px;border-radius:16px}.cc-res .c-ic{width:24px;height:24px;margin-bottom:4px}.cc-res b{font-size:13.500px}.cc-res small{font-size:12px}.cc-mais{flex-direction:column;align-items:stretch;gap:14px}#cc-cont>:first-child:nth-last-child(odd){grid-column:auto}}
+/* cards com as imagens de 31/12 */
+#c55-inicio .c-bento a.c-b2 img,#c55-inicio .c-bento a.c-b3 img{right:0;bottom:9%;width:59%;height:76%;object-position:right bottom}
+#c55-inicio .c-bento a.c-b3 img{width:63%}
+#c55-inicio .c-bento a.c-b4 img{right:4%;bottom:5%;width:56%;height:90%}
+@media(max-width:1240px){#c55-inicio .c-bento a.c-b2 b,#c55-inicio .c-bento a.c-b3 b{height:36px;padding:0 14px;font-size:13px}#c55-inicio .c-bento a.c-b2 b i,#c55-inicio .c-bento a.c-b3 b i{display:none}}
