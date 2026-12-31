@@ -671,6 +671,12 @@ html.c55 .discount-tag,html.c55 .discount-tag *{background:var(--r)!important;co
 #c55-inicio .c-bento a.c-b1 p{max-width:11.5em;margin-top:10px;font-size:17px;line-height:1.4;color:#e9dfe0}
 #c55-inicio .c-bento a.c-b1 b{left:30px;right:auto;bottom:28px;display:block;padding:12px 22px;border:1.5px solid #E0121C;background:#0e070ab3;color:#fff;font-weight:600;font-size:15px}
 #c55-inicio .c-bento a.c-b1 b::after{content:"\203A";margin-left:12px;font-size:20px;line-height:0}
+#c55-inicio .c-bento a.c-b2{background:#050102;justify-content:flex-start;padding:24px}
+#c55-inicio .c-bento a.c-b2::after{background:linear-gradient(90deg,#05010280,#05010200 50%)}
+#c55-inicio .c-bento a.c-b2 h2{font-size:27px;padding-right:0;color:#fff}
+#c55-inicio .c-bento a.c-b2 p{max-width:9em;margin-top:8px;font-size:14.500px;line-height:1.35;color:#e9dfe0}
+#c55-inicio .c-bento a.c-b2 b{left:22px;right:auto;bottom:20px;display:block;padding:9px 16px;border:1.500px solid #E0121C;background:#050102b3;color:#fff;font-weight:600;font-size:13.500px}
+#c55-inicio .c-bento a.c-b2 b::after{content:"\203A";margin-left:9px;font-size:18px;line-height:0}
 @media(max-width:768px){
 #c55-inicio .c-bento a.c-b2 h2{max-width:4.500em}
 #c55-inicio .c-hero{background-image:linear-gradient(180deg,#8e081200 52%,#8e0812f2 92%),url(foto-topo-cel.webp);background-position:center top}
