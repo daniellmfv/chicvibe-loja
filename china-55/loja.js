@@ -32,7 +32,7 @@
   var ATALHOS = CATS.concat([['Novidades', '/novidades', 'foto-novidades', 'brilho'], ['Mais vendidos', '/mais-vendidos', 'foto-vendidos', 'taca'], ['Ofertas', '/ofertas', 'foto-ofertas', 'etiqueta'], ['Ver tudo', '/todos-os-produtos', 'foto-tudo', 'blocos']]);
   /* ícones da página inicial: Mais vendidos e Novidades na frente (as outras telas seguem ATALHOS) */
   var NA_FRENTE = [ATALHOS[5], ATALHOS[4]].concat(ATALHOS.filter(function (c, i) { return i !== 4 && i !== 5; }));
-  var QUADROS = [['Tecnologia que ajuda', 'Eletrônicos pequenos', 'Ver eletrônicos', '/eletronicos', 'foto-eletronicos-a'], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', 'foto-esportes-g'],
+  var QUADROS = [['Eletrônicos', 'Tecnologia e inovação no seu dia a dia.', 'Confira a categoria', '/eletronicos', 'quadro-fones'], ['Bora se mexer', 'Esportes e lazer', 'Ver esportes', '/esportes', 'foto-esportes-g'],
     ['Hora de brincar', 'Pet shop', 'Ver pet', '/pet-shop', 'foto-pet-g'], ['Carro em ordem', 'Automotivo', 'Ver automotivo', '/automotivo', 'foto-automotivo-g']];
   /* endereço da categoria: título, frase e foto */
   var FAIXAS = {

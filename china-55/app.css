@@ -67,6 +67,13 @@ html.app #c55-inicio,html.app body.home section:not(#cx-ini section):not(#cc-con
 .x-quad a::after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#080102e6)}
 .x-quad h2{position:absolute;z-index:1;left:22px;bottom:22px;margin:0!important;font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.03em;color:#fff}
 .x-quad svg{position:absolute!important;z-index:1;right:20px;bottom:24px;width:24px!important;height:24px!important}
+.x-quad .x-fones{background:#0e070a}
+.x-quad .x-fones img{object-position:right center}
+.x-quad .x-fones::after{display:none}
+.x-quad .x-fones h2{top:22px;bottom:auto}
+.x-quad .x-fones p{position:absolute;z-index:1;left:22px;top:56px;margin:0;font-size:13.5px;line-height:1.35;color:#e9dfe0}
+.x-quad .x-fones b{position:absolute;z-index:1;left:20px;bottom:18px;display:flex;align-items:center;gap:8px;padding:9px 12px 9px 16px;border:1.5px solid #E0121C;border-radius:99px;background:#0e070ab3;font-size:14px;font-weight:600;line-height:1.2;color:#fff}
+.x-quad .x-fones b svg{position:static!important;width:16px!important;height:16px!important}
 
 /* lista do início */
 #cx-feed{margin:0!important;background:#F7F5F3;border-radius:26px 26px 0 0;min-height:70vh}
