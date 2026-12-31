@@ -470,6 +470,8 @@
   }
   var LAN = '<svg viewBox="0 0 40 40" class="c-lan"><path d="M20 .5v5M20 34v5.500M15.500 34v3.500M24.500 34v3.500" stroke="#FFC21A" stroke-width="2.200" stroke-linecap="round"/><rect x="13" y="4" width="14" height="4" rx="1.500" fill="#08713A"/><rect x="13" y="32" width="14" height="4" rx="1.500" fill="#08713A"/><ellipse cx="20" cy="20" rx="19" ry="13" fill="#FFC928"/><path d="M12.500 8.200q-6.500 11.800 0 23.600M27.500 8.200q6.500 11.800 0 23.600" stroke="#E9A400" stroke-width="1.200" fill="none"/><text x="19.700" y="26.600" text-anchor="middle" font-family="Onest,system-ui,sans-serif" font-weight="800" font-size="18.500" letter-spacing="-.8" fill="#08713A">55</text></svg>';
   function marca() {
+    var ab = B + 'icone-sacola.png';
+    $$('link[rel="icon"], link[rel="shortcut icon"]').forEach(function (l) { if (l.getAttribute('href') !== ab) l.href = ab; });
     var logo = B + 'logo-sacola.webp';
     $$('.header .logo img, .holder-footer-logo .logo img').forEach(function (i) {
       if (i.getAttribute('src') !== logo) { i.src = logo; i.alt = 'China 55'; i.removeAttribute('data-src'); }
