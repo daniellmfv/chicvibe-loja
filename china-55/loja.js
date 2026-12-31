@@ -46,6 +46,7 @@
     'ofertas-da-semana': ['Ofertas da semana', 'Uma seleção com preço menor.', 'foto-ofertas', ''],
     'todos-os-produtos': ['Todos os produtos', 'A loja inteira em um só lugar.', 'foto-tudo', '']
   };
+  var ARTE = { 'foto-eletronicos': 'card-fones.webp', 'foto-esportes': 'card-halteres.webp', 'foto-pet': 'card-cachorro.webp', 'foto-automotivo': 'card-carro.webp', 'foto-novidades': 'icone-brilho.webp', 'foto-vendidos': 'icone-taca.webp', 'foto-ofertas': 'icone-etiqueta.webp', 'foto-tudo': 'icone-blocos.webp' };
   FAIXAS.ofertas[1] = 'Uma seleção com preço menor.';
   var AJUDA = {
     'contato': ['Fale com a gente', 'Escolha o jeito mais fácil para você.', ''], 'rastrear-pedido': ['Rastrear pedido', 'Veja onde está a sua encomenda.', 'f-verde'],
@@ -53,15 +54,21 @@
     'trocas-e-devolucoes': ['Trocas e devoluções', '', 'f-rosa'], 'taxas-e-importacao': ['Taxas e importação', '', 'f-amarelo'], 'nossa-historia': ['Nossa história', '', '']
   };
 
+  var CHINA = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#EE1C25" d="M0 0h30v20H0z"/><path fill="#FFDE00" d="M5.00 2.00L5.67 4.07L7.85 4.07L6.09 5.35L6.76 7.43L5.00 6.15L3.24 7.43L3.91 5.35L2.15 4.07L4.33 4.07zM9.14 2.51L9.62 1.97L9.25 1.34L9.91 1.63L10.39 1.08L10.33 1.80L11.00 2.09L10.29 2.25L10.22 2.97L9.85 2.35zM11.01 4.14L11.66 3.82L11.56 3.10L12.07 3.62L12.72 3.30L12.38 3.95L12.88 4.47L12.17 4.34L11.83 4.99L11.73 4.27zM11.04 6.73L11.76 6.70L11.96 6.00L12.21 6.68L12.94 6.66L12.37 7.10L12.62 7.79L12.01 7.38L11.44 7.83L11.64 7.13zM9.22 8.38L9.90 8.63L10.35 8.06L10.32 8.79L11.00 9.05L10.30 9.24L10.26 9.96L9.87 9.36L9.16 9.55L9.62 8.98z"/></svg>';
+  var BRASIL = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#009739" d="M0 0h30v20H0z"/><path fill="#FEDD00" d="M15 1.8L27.4 10 15 18.200 2.600 10z"/><circle cx="15" cy="10" r="4.900" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1" d="M10.400 8.700q5.200-.7 9.300 2.900"/></svg>';
+  /* China e Brasil: bandeiras com o avião no meio, e a faixa com as duas paisagens */
+  var DUO = '<span class="c-duo" role="img" aria-label="Da China para o Brasil">' + CHINA + '<i></i>' + ic('aviao') + '<i></i>' + BRASIL + '</span>';
+  var PONTE = '<section class="c-ponte" aria-label="Da China para o Brasil"><img src="' + B + 'terra-china.svg" alt="" loading="lazy"><div>' + DUO + '<h2>Da China <b>para o Brasil</b></h2><p>Achados de lá, com entrega em todo o Brasil e código de rastreio.</p></div><img src="' + B + 'terra-brasil.svg" alt="" loading="lazy"></section>';
+
   /* ---------- peças fixas ---------- */
   function inicio() {
     var topo = $('#section-header');
     if (!topo || !d.body.classList.contains('home') || $('#c55-inicio')) return;
     var e = d.createElement('div');
     e.id = 'c55-inicio';
-    e.innerHTML = '<div class="c-hero"><div><h1>Achados <b>da&nbsp;China</b></h1><p>Qualidade, inovação e preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades</a></div></div>' +
+    e.innerHTML = '<div class="c-hero"><div>' + DUO + '<h1>Achados <b>da&nbsp;China</b></h1><p>Qualidade, inovação e preços <b>imperdíveis!</b></p><a href="/novidades">Ver novidades</a></div></div>' +
       '<div class="c-w"><div class="c-cats">' + NA_FRENTE.map(function (c) { return '<a href="' + c[1] + '"><span>' + icone(c[3]) + '</span>' + c[0] + '</a>'; }).join('') + '</div>' +
-      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '<i>' + ic('seta') + '</i>' + '</b></a>'; }).join('') + '</div></div>';
+      '<div class="c-bento">' + QUADROS.map(function (b, i) { return '<a class="c-b' + (i + 1) + '" href="' + b[3] + '">' + foto(b[4]) + '<h2>' + b[0] + '</h2><p>' + b[1] + '</p><b>' + b[2] + '<i>' + ic('seta') + '</i>' + '</b></a>'; }).join('') + '</div>' + PONTE + '</div>';
     topo.parentNode.insertBefore(e, topo.nextSibling);
   }
 
@@ -119,7 +126,7 @@
   function selos() {
     var r = $('.footer');
     if (!r || $('#cc-selos')) return;
-    var s = [['aviao', 'Direto da China', 'Envio para todo o Brasil'], ['caminhao', 'Pedido com rastreio', 'Acompanhe cada etapa'], ['volta', '7 dias para desistir', 'Contados do recebimento'], ['fala', 'Fale com a gente', 'Atendimento por WhatsApp']];
+    var s = [['aviao', 'Da China ao Brasil', 'Envio para todo o país'], ['caminhao', 'Pedido com rastreio', 'Acompanhe cada etapa'], ['volta', '7 dias para desistir', 'Contados do recebimento'], ['fala', 'Fale com a gente', 'Atendimento por WhatsApp']];
     r.parentNode.insertBefore(novo('div', 'cc-selos', '<div>' + s.map(function (x) { return '<p>' + ic(x[0]) + '<span><b>' + x[1] + '</b>' + x[2] + '</span></p>'; }).join('') + '</div>'), r);
   }
 
@@ -140,16 +147,15 @@
       lista('Ajuda', [['Rastrear pedido', RASTREIO], ['Como funciona a entrega', aj + 'como-funciona-a-entrega'], ['Trocas e devoluções', aj + 'trocas-e-devolucoes'], ['Taxas e importação', aj + 'taxas-e-importacao'], ['Perguntas frequentes', aj + 'faq'], ['Contato', aj + 'contato']]) +
       lista('China 55', [['Nossa história', aj + 'nossa-historia'], ['Compra segura', aj + 'compra-segura'], ['Garantia', aj + 'garantia-china-55'], ['Minha conta', '#conta'], ['Favoritos', '#favoritos']]) + '</div>' +
       (pg ? '<div class="p-pagar"><span>Formas de pagamento</span><div>' + pg + '</div></div>' : '') +
-      '<div class="p-fim"><span>China 55</span><a href="' + aj + 'politica-de-privacidade">Privacidade</a><a href="' + aj + 'termos-de-uso">Termos de uso</a><a href="' + aj + 'politica-de-cookies">Cookies</a></div>' +
+      '<div class="p-fim"><span>China 55 ' + DUO + '</span><a href="' + aj + 'politica-de-privacidade">Privacidade</a><a href="' + aj + 'termos-de-uso">Termos de uso</a><a href="' + aj + 'politica-de-cookies">Cookies</a></div>' +
       '<div class="p-nome" aria-hidden="true">China 55</div>'), r);
   }
 
   /* ---------- categorias, busca e ajuda ---------- */
   function faixa(alvo, f) {
     if (!alvo || $('#cc-faixa')) return;
-    var e = novo('div', 'cc-faixa', '<div><h1></h1>' + (f[1] ? '<p></p>' : '') + '</div>' + (f[2] ? foto(f[2] + '-g') : ''));
-    if (f[3]) e.classList.add(f[3]);
-    if (f[2]) e.classList.add('f-foto');
+    var e = novo('div', 'cc-faixa', '<div><h1></h1>' + (f[1] ? '<p></p>' : '') + '</div>' + '<img src="' + B + (ARTE[f[2]] || 'terra-brasil.svg') + '" alt="">');
+    e.classList.add(f[2] ? 'f-arte' : 'f-terra');
     $('h1', e).textContent = f[0]; if (f[1]) $('p', e).textContent = f[1];
     alvo.parentNode.insertBefore(e, alvo);
     h.classList.add('cc-faixa-on');
@@ -167,7 +173,7 @@
     var vz = $('.holder-results .alert', c), meu = $('#cc-vazio');
     var vazio = vz && /Nenhum produto/i.test(vz.textContent);
     if (vazio && !meu) {
-      vz.parentNode.insertBefore(novo('div', 'cc-vazio', foto(f[2]) + '<h2>Produtos chegando</h2><p>Ainda não há itens aqui. Enquanto isso, veja o que já está na loja.</p><a href="/todos-os-produtos">Ver todos os produtos</a><a href="' + WHATS + '" target="_blank" rel="noopener">Pedir um produto</a>'), vz);
+      vz.parentNode.insertBefore(novo('div', 'cc-vazio', DUO + '<h2>Produtos chegando</h2><p>Ainda não há itens aqui. Enquanto isso, veja o que já está na loja.</p><a href="/todos-os-produtos">Ver todos os produtos</a><a href="' + WHATS + '" target="_blank" rel="noopener">Pedir um produto</a>'), vz);
       if (/^busca/.test(sl)) { $('#cc-vazio h2').textContent = 'Nada encontrado'; $('#cc-vazio p').textContent = 'Tente uma palavra mais curta ou veja a loja inteira.'; }
     } else if (!vazio && meu) meu.remove();
   }
@@ -217,8 +223,6 @@
 
   /* ---------- produto ---------- */
   // Bandeiras em SVG: o Windows não desenha os emojis de bandeira, mostra só "CN" e "BR".
-  var CHINA = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#EE1C25" d="M0 0h30v20H0z"/><path fill="#FFDE00" d="M5.00 2.00L5.67 4.07L7.85 4.07L6.09 5.35L6.76 7.43L5.00 6.15L3.24 7.43L3.91 5.35L2.15 4.07L4.33 4.07zM9.14 2.51L9.62 1.97L9.25 1.34L9.91 1.63L10.39 1.08L10.33 1.80L11.00 2.09L10.29 2.25L10.22 2.97L9.85 2.35zM11.01 4.14L11.66 3.82L11.56 3.10L12.07 3.62L12.72 3.30L12.38 3.95L12.88 4.47L12.17 4.34L11.83 4.99L11.73 4.27zM11.04 6.73L11.76 6.70L11.96 6.00L12.21 6.68L12.94 6.66L12.37 7.10L12.62 7.79L12.01 7.38L11.44 7.83L11.64 7.13zM9.22 8.38L9.90 8.63L10.35 8.06L10.32 8.79L11.00 9.05L10.30 9.24L10.26 9.96L9.87 9.36L9.16 9.55L9.62 8.98z"/></svg>';
-  var BRASIL = '<svg class="cc-band" viewBox="0 0 30 20" aria-hidden="true"><path fill="#009739" d="M0 0h30v20H0z"/><path fill="#FEDD00" d="M15 1.8L27.4 10 15 18.200 2.600 10z"/><circle cx="15" cy="10" r="4.900" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1" d="M10.400 8.700q5.200-.7 9.300 2.900"/></svg>';
   function produto() {
     var b = $('.main-product-buy-button-holder'), bt = b && $('.btn', b); if (!bt) return;
     $$('.sku-option>label').forEach(function (l) {
@@ -354,7 +358,7 @@
   function telaConta() {
     var PED = CONTA + '/pedidos', p = function (i, t, s) { return '<a href="' + PED + '"><i>' + ic(i) + '</i><b>' + t + '</b><small>' + s + '</small></a>'; };
     var at = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + t + '</a>'; };
-    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + foto('logo-sacola') + '</div></div>' +
+    var e = novo('div', 'cc-conta', '<div class="c-topo"><div class="c-in"><button class="c-x" type="button" aria-label="Voltar para a loja">' + ic('seta') + '</button><h1>Minha conta</h1>' + DUO + foto('logo-sacola') + '</div></div>' +
       '<div class="c-in c-corpo"><section class="c-ola"><i>' + ic('conta') + '</i><div><h2>Olá! Que bom ver você.</h2><p>Já comprou? Entre com o e-mail da compra e o código que chega nele.</p></div><a href="' + CONTA + '/login">Entrar</a>' +
       '<p class="c-novo"><b>Primeira vez aqui?</b> Não precisa se cadastrar antes: sua conta é criada na primeira compra. <a href="/todos-os-produtos">Ver produtos</a></p></section>' +
       '<section class="c-ped"><header><h2>Minhas compras</h2><a href="' + PED + '">Ver todas</a></header><div>' +
@@ -521,7 +525,7 @@
     new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
   }
   /* peças usadas por app.js, o modo aplicativo do celular */
-  window.__c55api = { B: B, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, NA_FRENTE: NA_FRENTE, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
+  window.__c55api = { B: B, DUO: DUO, PONTE: PONTE, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, NA_FRENTE: NA_FRENTE, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
   /* começa assim que a loja da Yampi monta a página, sem esperar as imagens */
   (function espera() { var a = $('#app'); if (a && a.__vue__ || d.readyState === 'complete') vigia(); else setTimeout(espera, 30); })();
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', barra); else barra();

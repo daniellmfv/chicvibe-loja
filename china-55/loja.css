@@ -819,3 +819,30 @@ html.c55 .section-header,html.c55 .header-hightlightbar,html.c55 .section-header
 #c55-inicio .c-bento a.c-b1 b,#c55-inicio .c-bento a.c-b2 b,#c55-inicio .c-bento a.c-b3 b,#c55-inicio .c-bento a.c-b4 b{border:0;background:#fff;color:#17110f;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 8px 22px #6a000059}
 #c55-inicio .c-bento a b i,#c55-inicio .c-bento a.c-b1 b i{background:#FFC21A;color:#07662F;box-shadow:none}
 #c55-inicio .c-bento a.c-b1:hover b,#c55-inicio .c-bento a.c-b2:hover b,#c55-inicio .c-bento a.c-b3:hover b,#c55-inicio .c-bento a.c-b4:hover b{background:#17110f;color:#fff}
+
+/* ===== China e Brasil, 31/12: bandeiras, paisagens e calçadão ===== */
+.c-duo{display:inline-flex;align-items:center;gap:7px;height:20px;color:#D50202;vertical-align:middle}
+.c-duo .cc-band{width:27px!important;height:18px!important;margin:0!important;border-radius:4px;box-shadow:0 0 0 1px #0000001f;flex:none}
+.c-duo i{width:16px;border-top:2px dotted currentColor;opacity:.6}
+.c-duo .c-ic{width:17px;height:17px;transform:rotate(18deg);flex:none}
+#c55-inicio .c-hero .c-duo{margin-bottom:16px;padding:9px 14px;height:auto;border-radius:99px;background:#fffffff0;box-shadow:0 4px 16px #5a00001f}
+.c-ponte{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;background:#D50202;color:#fff;border-radius:28px;margin:18px 0 0!important;padding-bottom:18px;min-height:230px}
+.c-ponte::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:#1c1210 url(calcadao.svg) 0 0/36px 18px}
+.c-ponte>img{width:31%;max-width:380px;height:auto;display:block;flex:none}
+.c-ponte>div{align-self:center;text-align:center;padding:24px 12px}
+.c-ponte .c-duo{color:#FFC21A}
+.c-ponte h2{margin:14px 0 8px!important;font-size:clamp(26px,2.800vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:#fff;text-transform:none}
+.c-ponte h2 b{color:#FFC21A;font-weight:inherit}
+.c-ponte p{margin:0 auto;font-size:16px;line-height:1.45;max-width:23em;color:#fff}
+#cc-faixa.f-arte,#cc-faixa.f-terra{background:#D50202;color:#fff;min-height:240px}
+#cc-faixa.f-arte::before{content:"";position:absolute;right:4%;top:50%;height:92%;aspect-ratio:1;transform:translateY(-50%);background:url(card-arco.svg) center/100% no-repeat}
+#cc-faixa.f-arte img{right:5%;bottom:8%;width:260px;height:84%;object-fit:contain}
+#cc-faixa.f-terra img{right:0;bottom:0;height:100%;width:auto}
+#cc-vazio .c-duo{display:flex;width:fit-content;height:30px;gap:10px;margin:6px auto 18px!important}#cc-vazio .c-duo .cc-band{width:42px!important;height:28px!important}#cc-vazio .c-duo .c-ic{width:26px;height:26px}
+#cc-pe::before{content:"";display:block;position:absolute;left:24px;right:24px;top:28px;height:4px;border-radius:4px;background:linear-gradient(90deg,#FFC21A 0 62%,#08793B 62%)}
+#cc-pe .p-fim .c-duo{color:#FFC21A;margin-left:12px}
+#cc-selos p:nth-child(odd) .c-ic{color:#08793B}
+#cc-conta .c-topo .c-duo{margin-left:auto!important}
+@media(min-width:769px){#cc-conta .c-topo .c-duo{display:none}}
+.c-ponte .cc-band,#cc-pe .cc-band{box-shadow:0 0 0 1.500px #fff!important}
+@media(min-width:769px){.c-ponte>img:first-child{-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}.c-ponte>img:last-child,#cc-faixa.f-terra img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}}
