@@ -277,3 +277,7 @@ body.cv-ct-pg,body.cv-ct-pg .account-page{background:#fff!important}
 body.cv-ct-pg .account-page .form-control{height:52px!important;padding:0 16px!important;border:1px solid #e0dcd5!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;font-size:16px!important}
 body.cv-ct-pg .account-page .form-control:focus{border-color:#141414!important}
 body.cv-ct-pg .account-page form .btn-primary{height:52px;border-radius:999px!important;background:#141414!important;border-color:#141414!important;box-shadow:none!important;font-size:15px!important;font-weight:600!important}
+
+/* ===== 31. Celular: topo com voltar no rastreio e na página não encontrada; busca de Ofertas sem texto cortado ===== */
+.cv-appbar-x b{font-size:16px;font-weight:600;color:#111;letter-spacing:.2px}
+html.cv-404 .cv-appbar-x~.cv-vz{padding-top:20px}
