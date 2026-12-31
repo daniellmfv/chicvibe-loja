@@ -281,3 +281,18 @@ body.cv-ct-pg .account-page form .btn-primary{height:52px;border-radius:999px!im
 /* ===== 31. Celular: topo com voltar no rastreio e na página não encontrada; busca de Ofertas sem texto cortado ===== */
 .cv-appbar-x b{font-size:16px;font-weight:600;color:#111;letter-spacing:.2px}
 html.cv-404 .cv-appbar-x~.cv-vz{padding-top:20px}
+
+/* ===== 32. PRÉVIA: busca e carrinho vazios com saída, dúvidas no início do celular ===== */
+.cv-gu{width:100%;margin-top:18px}
+.cv-gu-b{display:block;width:100%;max-width:340px;margin:0 auto;padding:14px 20px;border:0;border-radius:999px;background:#111;color:#fff;font:600 14.5px/1.2 inherit;font-family:inherit;cursor:pointer}
+.cv-gu nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
+.cv-gu nav{margin-left:-12px;margin-right:-12px}
+.cv-gu nav a{padding:9px 13px;border:1px solid #dedad3;border-radius:999px;background:#fff;color:#141414!important;font-size:13.5px;text-decoration:none!important}
+.cv-vazio-n{display:flex!important;flex-direction:column;align-items:center;box-shadow:none!important;border:0!important}
+.cv-vazio-n h2,.cv-vazio-n>b{font:500 27px/1.15 "Playfair Display",Georgia,serif!important;letter-spacing:-.015em!important;color:#141414!important}
+.cv-vazio-n .cv-vazio-bts{margin-top:16px;width:100%}
+.cv-vazio-n .cv-vazio-bt2{border:0!important;background:none!important;color:#5b5853!important;text-decoration:underline!important;font-weight:500!important}
+.cv-dv{margin-top:22px}
+.cv-dv h2{margin:0 0 12px;font-size:16px;font-weight:600;color:#141414;text-align:left}
+.cv-dv>div{display:flex;gap:8px;margin:0 -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.cv-dv button{flex:none;padding:11px 16px;border:1px solid #e6e2db;border-radius:999px;background:#f9f8f6;color:#141414;font:500 13.5px/1.2 inherit;font-family:inherit}
