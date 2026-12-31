@@ -4,7 +4,7 @@
 /* esconde o início padrão antes de o novo entrar, para não piscar; se o script falhar, ele volta sozinho */
 body.template-home .js-home-sections-container>section[data-store]{visibility:hidden;animation:cv-in-volta 0s 5s forwards}
 html.cv-tb-on body.template-home .js-home-sections-container>section[data-store="home-testimonials"]{visibility:visible;animation:none}
-html.cv-tb-on .js-home-sections-container>section[data-store]:not([data-store="home-testimonials"]),html.cv-tb-on .js-home-sections-container>.cv-atalhos,html.cv-tb-on .js-home-sections-container>.cv-vitrine{display:none!important}
+html.cv-tb-on .js-home-sections-container section[data-store]:not([data-store="home-testimonials"]),html.cv-tb-on .js-home-sections-container>.cv-atalhos,html.cv-tb-on .js-home-sections-container>.cv-vitrine{display:none!important}
 .cv-in{display:block;font-family:inherit;color:#141414}
 .cv-in a{text-decoration:none!important}
 .cv-in img{display:block}
@@ -183,4 +183,7 @@ html.cv-tb-on [data-store="home-testimonials"] .swiper-slide>div{background:#f7f
 html.cv-tb-on [data-store="home-testimonials"] .swiper-slide p{color:#5b5853!important}
 html.cv-tb-on [data-store="home-testimonials"] .swiper-slide h3{color:#141414!important}
 html.cv-tb-on [data-store="home-testimonials"] .cv-stars{color:#ff5b00!important}
+}
+@media (max-width:767px){
+.cv-in>.cv-atalhos{margin:14px -14px 0!important}
 }
