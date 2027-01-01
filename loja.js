@@ -1,6 +1,6 @@
 /*CVVIT*/window.__cvVitD={"itens":[]};/*FIMCVVIT*/
-/* RAPOSINHA COM IA: so aparece para quem abriu o link de teste, ?raposinha=teste (sair: ?raposinha=sair) */
-window.__cvIA=function(){try{var q=new URLSearchParams(location.search).get("raposinha"),l=localStorage;"teste"===q&&l.setItem("cv_ia_teste","1");"sair"===q&&l.removeItem("cv_ia_teste");return"1"===l.getItem("cv_ia_teste")?1:0}catch(e){return 0}}();
+/* RAPOSINHA COM IA: ligada para todos; desligar pelo painel */
+window.__cvIA=1;
 var __cvM=[];
 /* CHIC VIBE — SCRIPT DA LOJA (tudo em um). Cada parte roda separada: se uma der erro, as outras continuam. */
 
