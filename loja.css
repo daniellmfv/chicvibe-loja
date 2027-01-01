@@ -441,14 +441,43 @@ html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-h
 html:has(body.template-home) .cv-in-frete>img{aspect-ratio:699/738}
 html:has(body.template-home) .cv-in-blazer>img{aspect-ratio:524/849}
 
-/* ===== 35. ÍCONES DAS CATEGORIAS: pérola quadrada, escolha de DanieLL em 01/01 ===== */
+/* ===== 35. INÍCIO DO CELULAR COMO NA IMAGEM DE DANIELL (01/01, 14h32): faixa clara, cabeçalho preto, banner em cartão, categorias sem 3D ===== */
 @media (max-width:1023px){
-html:has(body.template-home) .cv-atalhos .cv-at-ic{overflow:visible!important;border:0!important}
+html:has(body.template-home) header.head-main{background:#0d0d0d!important}
+html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar .swiper-slide{background:#f8f8f8!important}
+html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar *{color:#111!important}
+html:has(body.template-home) body:not(#cvx) .head-main .js-search-form,html:has(body.template-home) body:not(#cvx) .head-main .js-search-form .form-group,html:has(body.template-home) body:not(#cvx) .head-main .js-search-form .search-input{border-radius:9px!important}
+html:has(body.template-home) body:not(#cvx) .head-main .js-search-form{background:#fff!important}
+html:has(body.template-home) body:not(#cvx) .head-main .js-search-form .search-input{background-color:#fff!important}
+html:has(body.template-home) body:not(#cvx) .js-search-utility .cv-busca-cam{box-shadow:none!important;color:#777!important}
+.cv-t1-f{display:none!important}
+html:has(body.template-home) .cv-in .cv-tb-hero{height:clamp(276px,79vw,350px)!important;margin:-8px -7px 0!important;border-radius:12px!important;overflow:hidden!important;background:radial-gradient(60% 62% at 76% 58%,#4a1c06,#1c0e08 52%,#0000 100%),linear-gradient(90deg,#0e0e0e 30%,#17110d),#0e0e0e!important}
+html:has(body.template-home) .cv-in-bn{border-radius:12px}
+html:has(body.template-home) .cv-in-txt{padding-top:0!important;padding-left:16px!important;padding-bottom:20px!important}
+html:has(body.template-home) .cv-in-txt small{color:#e8864f}
+html:has(body.template-home) .cv-in-txt strong em{color:#fff}
+html:has(body.template-home) .cv-in-cta{background:#c04309!important;border-radius:7px}
+html:has(body.template-home) .cv-in-breve .cv-in-cta{background:#fff!important}
+html:has(body.template-home) .cv-in-dots{left:16px;bottom:14px}
+html:has(body.template-home) .cv-in-sl{--c:min(196px,50vw);--cr:8px;--cb:50px}
+html:has(body.template-home) .cv-in-sl:before{background:radial-gradient(circle,#ff5b0047,#ff5b000d 62%,transparent 70%);box-shadow:0 0 18px #ff5b0073,inset 0 0 18px #ff5b004d}
+html:has(body.template-home) .cv-in-sl>img{height:min(310px,76vw);right:10px;-webkit-mask:none;mask:none}
+html:has(body.template-home) .cv-in-blazer>img{filter:saturate(.72) brightness(1.04)}
+html:has(body.template-home) .cv-in-rel>img{height:calc(var(--c) - 14px);right:calc(var(--cr) + 7px)}
+html:has(body.template-home) .cv-in-frete>img{height:min(262px,66vw);right:-12px}
+html:has(body.template-home) .cv-in>.cv-atalhos{margin-top:14px!important}
+html:has(body.template-home) .cv-atalhos .cv-at-ic{background:#fafafa!important;border:1px solid #e3e3e3!important;border-radius:11px!important;box-shadow:0 1px 2px #0000000a!important}
 html:has(body.template-home) .cv-atalhos .cv-at-ic:after{display:none!important}
-html:has(body.template-home) .cv-atalhos .cv-at-ic>*{position:relative;z-index:2}
-html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{z-index:3}
-html:has(body.template-home) .cv-atalhos .cv-at-ic{border-radius:19px!important;transition:transform .14s;background:radial-gradient(circle at 34% 24%,#fff 0 12%,#fafafa 38%,#ededed 68%,#d9d9d9 100%)!important;box-shadow:inset -5px -7px 12px #9a9a9a38,inset 0 -3px 5px #ffffff8c,0 12px 12px -5px #00000047!important}
-html:has(body.template-home) .cv-atalhos .cv-at-ic:before{content:"";position:absolute;z-index:3;left:12%;top:8%;width:42%;height:15%;border-radius:50%;background:linear-gradient(#fff,#ffffff26);transform:rotate(-8deg)}
-html:has(body.template-home) .cv-atalhos .cv-at-ic>*{filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 2px #00000038)}
-html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{transform:scale(.94)!important}
+html:has(body.template-home) .cv-atalhos .cv-at-nm{color:#141414}
+html:has(body.template-home) .cv-atalhos .cv-at:last-child .cv-at-ic *{animation:none!important;transform:none!important}
+html:has(body.template-home) #logo .cv-dm-capa{background:#0d0d0d!important}
+html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{background:#f0f0f0!important}
+html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{background:#ff5511;border-radius:999px;padding:3px 7px;box-shadow:none}
+html:not(.cv-t1) body.template-home:before{top:153px;left:7px;right:7px;height:clamp(276px,79vw,350px);border-radius:12px;background:url(https://daniellmfv.github.io/chicvibe-loja/inicio/t2-blazer.webp) right 10px bottom 0/auto min(310px,76vw) no-repeat,radial-gradient(60% 62% at 76% 58%,#4a1c06,#1c0e08 52%,#0000 100%),linear-gradient(90deg,#0e0e0e 30%,#17110d),#0e0e0e}
+/* barra de baixo: Ofertas no mesmo estilo dos outros */
+nav.app-bottom-nav .app-nav-fogo{width:22px!important;height:22px!important;margin:0!important;padding:0!important;top:auto!important;transform:none!important;position:relative!important;background:none!important;border:0!important;box-shadow:none!important;animation:none!important}
+nav.app-bottom-nav .app-nav-fogo:before,nav.app-bottom-nav .app-nav-fogo:after{display:none!important}
+nav.app-bottom-nav .app-nav-fogo .cv-svgw,nav.app-bottom-nav .app-nav-fogo svg{width:22px!important;height:22px!important;filter:none!important;animation:none!important;color:inherit}
+nav.app-bottom-nav .app-nav-fogo svg path{fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linejoin:round}
+nav.app-bottom-nav .app-nav-fogo svg path:last-of-type{display:none}
 }
