@@ -433,3 +433,7 @@ html:not(.cv-t1) body.template-home:before{height:calc(196px + clamp(262px,74vw,
 /* páginas internas: o conteúdo só aparece já arrumado (se o script falhar, aparece sozinho em 4s) */
 html:not(.cv-js) body:not(.template-home):not(.template-product)>*:not(header):not(script):not(style){animation:cvEsp 4s step-end both}
 @keyframes cvEsp{from{opacity:0}to{opacity:1}}
+/* faixa de avisos laranja (pedido de 01/01) */
+html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar .swiper-slide{background:#ff5b00!important}
+html:has(body.template-home) header.head-main .js-adbar{border-bottom:0!important}
+html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar *{color:#fff!important;font-weight:600!important}
