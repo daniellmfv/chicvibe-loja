@@ -443,8 +443,8 @@ html:has(body.template-home) .cv-in-blazer>img{aspect-ratio:524/849}
 
 /* ===== 35. INÍCIO DO CELULAR COMO NA IMAGEM DE DANIELL (01/01, 14h32): faixa clara, cabeçalho preto, cabeçalho e banner em uma peça só, categorias sem 3D ===== */
 @media (max-width:1023px){
-html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar .swiper-slide{background:#f8f8f8!important}
-html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar *{color:#111!important}
+html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar .swiper-slide{background:#bc5d29!important}
+html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar *{color:#fff!important}
 html:has(body.template-home) body:not(#cvx) .head-main .js-search-form,html:has(body.template-home) body:not(#cvx) .head-main .js-search-form .form-group,html:has(body.template-home) body:not(#cvx) .head-main .js-search-form .search-input{border-radius:9px!important}
 html:has(body.template-home) body:not(#cvx) .head-main .js-search-form{background:#fff!important}
 html:has(body.template-home) body:not(#cvx) .head-main .js-search-form .search-input{background-color:#fff!important}
