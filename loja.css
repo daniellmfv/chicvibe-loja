@@ -441,8 +441,22 @@ html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-h
 html:has(body.template-home) .cv-in-frete>img{aspect-ratio:699/738}
 html:has(body.template-home) .cv-in-blazer>img{aspect-ratio:524/849}
 
-/* ===== 35. 3D SÓ NOS ÍCONES DAS CATEGORIAS (decisão de 01/01) ===== */
+/* ===== 35. ÍCONES DAS CATEGORIAS EM 3D (01/01): o resto da loja fica sem 3D ===== */
 @media (max-width:1023px){
-html:has(body.template-home) .cv-atalhos .cv-at-ic{background:linear-gradient(#fff,#f6f2ec)!important;border-color:#ece6de!important;box-shadow:0 4px 0 #d9d0c4,0 11px 16px #00000021,inset 0 1px 0 #fff!important;transition:transform .12s,box-shadow .12s}
-html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{transform:translateY(4px);box-shadow:0 0 0 #d9d0c4,0 3px 6px #00000021,inset 0 1px 0 #fff!important}
+html:has(body.template-home) .cv-atalhos .cv-at-ic{overflow:visible!important;background:radial-gradient(circle at 50% 28%,#fff,#f7f0e7 72%)!important;border-color:#efe6da!important;box-shadow:0 3px 0 #e2d6c6,0 10px 16px #7a4a1c24,inset 0 1px 0 #fff!important}
+html:has(body.template-home) .cv-atalhos .cv-at-ic>*,html:has(body.template-home) .cv-atalhos .cv-at-ic:after{display:none!important}
+html:has(body.template-home) .cv-atalhos .cv-at-ic:before{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-37px 0 0 -33px;background:center/contain no-repeat;filter:drop-shadow(0 5px 4px #3a20104d)}
+html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{transform:translateY(3px) scale(.96)!important;box-shadow:0 0 0 #e2d6c6,0 3px 6px #7a4a1c24!important}
+html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{z-index:3;top:-9px;margin-left:16px}
+html:has(body.template-home) .cv-atalhos .cv-at:nth-child(1) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-taca.webp)}
+html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(1) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-taca-mexe.webp)}
+html:has(body.template-home) .cv-atalhos .cv-at:nth-child(2) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-relogio.webp)}
+html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(2) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-relogio-mexe.webp)}
+html:has(body.template-home) .cv-atalhos .cv-at:nth-child(3) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-oculos.webp)}
+html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(3) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-oculos-mexe.webp)}
+html:has(body.template-home) .cv-atalhos .cv-at:nth-child(4) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-bolsa.webp)}
+html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(4) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-bolsa-mexe.webp)}
+html:has(body.template-home) .cv-atalhos .cv-at:nth-child(5) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-joia.webp)}
+html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(5) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-joia-mexe.webp)}
+html:has(body.template-home) .cv-atalhos .cv-at:nth-child(3) .cv-at-ic:before{margin-top:-29px}
 }
