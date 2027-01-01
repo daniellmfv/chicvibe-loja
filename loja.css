@@ -335,20 +335,15 @@ html.cv-404 .cv-appbar-x~.cv-vz{padding-top:20px}
 /* ===== 33. TOPO, MODELO 3: corte diagonal preto e branco em uma peça só ===== */
 html.cv-t3 header.head-main{background:transparent!important;border-bottom-color:transparent!important}
 html.cv-t3 header.head-main .js-adbar,html.cv-t3 header.head-main .js-adbar .swiper-slide{background:#060505!important}
-html.cv-t3 .cv3-barra,html.cv-t3 #logo .cv-dm-capa,html.cv-t3 #logo .cv-diamante{display:none!important}
-html.cv-t3 header.head-main .btn-utility,html.cv-t3 header.head-main .btn-utility *,html.cv-t3 header.head-main .cv-hl *{color:#141414!important}
-html.cv-t3 header.head-main .btn-utility svg.icon-inline{fill:#141414!important}
-html.cv-t3 header.head-main .cv-t3-e,html.cv-t3 header.head-main .cv-t3-e *{color:#fff!important}
-html.cv-t3 header.head-main .cv-t3-e svg.icon-inline{fill:#fff!important}
-html.cv-t3 #logo .logo-img{content:url(https://daniellmfv.github.io/chicvibe-loja/inicio/t2-logo.webp)}
-html.cv-t3 .cv-tb-alta a{color:#6b6b6b!important}
-html.cv-t3 .cv-tb-alta a.q{color:#d94e00!important}
+html.cv-t3 header.head-main .js-adbar{border-bottom:1px solid #ffffff14!important}
+html.cv-t3 .cv3-barra{display:none!important}
+html.cv-t3 #logo .cv-dm-capa{background:#060505!important}
 html.cv-t3 .js-home-sections-container{overflow-x:clip}
 html.cv-t3 .cv-in .cv-tb-top{position:relative;isolation:isolate}
-.cv-t3-f{position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:calc(var(--ab,30px) - var(--t1,166px));bottom:-110px;background:#fff;pointer-events:none;overflow:hidden}
+.cv-t3-f{--hb:calc(var(--t1,166px) - var(--ab,30px) + 30px);position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:calc(var(--ab,30px) - var(--t1,166px));bottom:-110px;background:radial-gradient(50% 60% at 72% 60%,#2b2320,#060505 75%);pointer-events:none;overflow:hidden}
 .cv-t3-f i,.cv-t3-f b{position:absolute;inset:0;display:block}
-.cv-t3-f i{background:#ff5b00;clip-path:polygon(calc(var(--dx) - 9px) 0,100% 0,100% 100%,calc(var(--db) - 9px) 100%)}
-.cv-t3-f b{background:radial-gradient(50% 60% at 72% 55%,#2b2320,#060505 75%);clip-path:polygon(var(--dx) 0,100% 0,100% 100%,var(--db) 100%)}
+.cv-t3-f i{background:#ff5b00;clip-path:polygon(0 calc(var(--hb) - 5px),calc(var(--dx) + 2px) calc(var(--hb) - 5px),calc(var(--db) + 8px) 100%,0 100%)}
+.cv-t3-f b{background:#fff;clip-path:polygon(0 var(--hb),calc(var(--dx) - 9px) var(--hb),var(--db) 100%,0 100%)}
 html.cv-t3 .cv-in .cv-tb-hero{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;margin-top:calc(-1*var(--t1,166px))}
 html.cv-t3 .cv-in-bn{border-radius:0}
 html.cv-t3 .cv-in-sl{background:none!important;color:#141414!important;--c:380px;--cr:7%;--cb:34px}
@@ -387,7 +382,7 @@ html.cv-t3 .cv-in .cv-tb-pix span{color:#cfcac3}
 }
 @media (min-width:1024px) and (max-width:1439px){html.cv-t3 .cv-in-sl{--c:300px;--cr:3%}html.cv-t3 .cv-in-sl>img{height:430px;right:calc(var(--cr) + 4px)}html.cv-t3 .cv-in-rel>img{height:calc(var(--c) - 18px)}html.cv-t3 .cv-in-frete>img{height:380px;right:calc(var(--cr) - 40px)}html.cv-t3 .cv-in-txt strong{font-size:38px!important}html.cv-t3 .cv-in-frete .cv-in-txt strong{font-size:31px!important}}
 @media (max-width:1023px){
-.cv-t3-f{left:-14px;bottom:0}
+.cv-t3-f{left:-14px;bottom:0;--hb:calc(var(--t1,162px) - var(--ab,30px) - 12px)}
 html.cv-t3 .cv-in .cv-tb-top{display:flow-root}
 html.cv-t3 .cv-in .cv-tb-hero{height:calc(var(--t1,161px) + clamp(272px,77vw,340px))!important;margin-left:-14px;margin-right:-14px}
 html.cv-t3 body:not(#cvx) .head-main .js-search-utility .js-search-form .search-input{box-shadow:0 0 0 1px #0000000d}
