@@ -441,22 +441,14 @@ html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-h
 html:has(body.template-home) .cv-in-frete>img{aspect-ratio:699/738}
 html:has(body.template-home) .cv-in-blazer>img{aspect-ratio:524/849}
 
-/* ===== 35. ÍCONES DAS CATEGORIAS EM 3D (01/01): o resto da loja fica sem 3D ===== */
+/* ===== 35. ÍCONES DAS CATEGORIAS: desenhos de sempre, só o efeito em 3D (01/01) ===== */
 @media (max-width:1023px){
-html:has(body.template-home) .cv-atalhos .cv-at-ic{overflow:visible!important;background:radial-gradient(circle at 50% 28%,#fff,#f7f0e7 72%)!important;border-color:#efe6da!important;box-shadow:0 3px 0 #e2d6c6,0 10px 16px #7a4a1c24,inset 0 1px 0 #fff!important}
-html:has(body.template-home) .cv-atalhos .cv-at-ic>*,html:has(body.template-home) .cv-atalhos .cv-at-ic:after{display:none!important}
-html:has(body.template-home) .cv-atalhos .cv-at-ic:before{content:"";position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-37px 0 0 -33px;background:center/contain no-repeat;filter:drop-shadow(0 5px 4px #3a20104d)}
-html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{transform:translateY(3px) scale(.96)!important;box-shadow:0 0 0 #e2d6c6,0 3px 6px #7a4a1c24!important}
-html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{z-index:3;top:-9px;margin-left:16px}
-html:has(body.template-home) .cv-atalhos .cv-at:nth-child(1) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-taca.webp)}
-html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(1) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-taca-mexe.webp)}
-html:has(body.template-home) .cv-atalhos .cv-at:nth-child(2) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-relogio.webp)}
-html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(2) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-relogio-mexe.webp)}
-html:has(body.template-home) .cv-atalhos .cv-at:nth-child(3) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-oculos.webp)}
-html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(3) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-oculos-mexe.webp)}
-html:has(body.template-home) .cv-atalhos .cv-at:nth-child(4) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-bolsa.webp)}
-html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(4) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-bolsa-mexe.webp)}
-html:has(body.template-home) .cv-atalhos .cv-at:nth-child(5) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-joia.webp)}
-html.cv-i3:has(body.template-home) .cv-atalhos .cv-at:nth-child(5) .cv-at-ic:before{background-image:url(https://daniellmfv.github.io/chicvibe-loja/inicio/i3d-joia-mexe.webp)}
-html:has(body.template-home) .cv-atalhos .cv-at:nth-child(3) .cv-at-ic:before{margin-top:-29px}
+html:has(body.template-home) .cv-atalhos .cv-at-ic{overflow:visible!important;background:radial-gradient(120% 90% at 30% 0,#fff 35%,#f6f1ea 78%,#ece4d9)!important;border:0!important;transform:perspective(260px) rotateX(13deg);transform-origin:50% 100%;
+box-shadow:inset 0 2px 1px #fff,inset 0 -3px 5px #c9b79f59,inset 0 0 0 1px #ffffffcc,0 1px 0 #ff8a42,0 2px 0 #ff7426,0 3px 0 #ff5b00,0 4px 0 #ee5300,0 5px 0 #d84a00,0 6px 0 #bd4000,0 9px 7px #7a2c0040,0 17px 20px #ff5b0033!important;transition:transform .14s,box-shadow .14s}
+html:has(body.template-home) .cv-atalhos .cv-at-ic:before{content:"";position:absolute;z-index:1;left:5px;right:5px;top:3px;height:44%;border-radius:15px 15px 50% 50%/15px 15px 12px 12px;background:linear-gradient(#fff,#fff0);pointer-events:none}
+html:has(body.template-home) .cv-atalhos .cv-at-ic:after{display:none!important}
+html:has(body.template-home) .cv-atalhos .cv-at-ic>*{position:relative;z-index:2;filter:drop-shadow(0 1px 0 #fff) drop-shadow(0 2px 0 #b9aea1) drop-shadow(0 4px 3px #0000003d)}
+html:has(body.template-home) .cv-atalhos .cv-at-nm{margin-top:5px}
+html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{transform:perspective(260px) rotateX(13deg) translateY(5px)!important;box-shadow:inset 0 2px 1px #fff,inset 0 -3px 5px #c9b79f59,0 1px 0 #d84a00,0 3px 5px #7a2c0040!important}
+html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{z-index:3}
 }
