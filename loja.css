@@ -331,3 +331,69 @@ html.cv-404 .cv-appbar-x~.cv-vz{padding-top:20px}
 .cv-aj-im img{display:block;width:150px;max-height:190px;object-fit:cover}
 .cv-aj-rs{display:flow-root}
 .cv-aj-rs img{float:right;width:64px;height:64px;margin-left:12px;object-fit:cover;border-radius:12px}
+
+/* ===== 33. TOPO EM UMA PEÇA SÓ: cabeçalho e banner no mesmo preto, com fios de luz e curva ===== */
+html.cv-t1 header.head-main,html.cv-t1 header.head-main .js-adbar,html.cv-t1 header.head-main .js-adbar .swiper-slide{background:transparent!important}
+html.cv-t1 header.head-main{border-bottom-color:transparent!important}
+html.cv-t1 header.head-main .js-adbar{border-bottom:1px solid #ffffff14!important}
+html.cv-t1 .js-home-sections-container{overflow-x:clip}
+html.cv-t1 .cv-in .cv-tb-top{position:relative;isolation:isolate}
+.cv-t1-f{position:absolute;z-index:-1;left:calc(50% - 50vw);width:100vw;top:calc(-1*var(--t1,166px));bottom:-170px;background:#060505;pointer-events:none;overflow:hidden}
+.cv-t1-f svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cv-t1-f path{vector-effect:non-scaling-stroke}
+.cv-t1-l{position:absolute;inset:0;animation:cvT1 11s ease-in-out infinite alternate;transform-origin:60% 50%}
+@keyframes cvT1{from{transform:scale(1.04) translateY(-6px)}to{transform:scale(1.08) translateY(10px)}}
+html.cv-t1 .cv-in .cv-tb-hero{background:none!important;border:0!important;border-radius:0!important;overflow:visible!important;margin-top:calc(-1*var(--t1,166px))}
+html.cv-t1 .cv-in-bn{border-radius:0}
+html.cv-t1 .cv-in-sl{background:none!important;color:#fff!important}
+html.cv-t1 .cv-in-txt{padding-top:var(--t1,166px)!important}
+html.cv-t1 .cv-in-txt small{color:#ff8a4a}
+html.cv-t1 .cv-in-txt>span{color:#d2cec8}
+html.cv-t1 .cv-in-cta{background:#ff5b00;color:#fff!important}
+html.cv-t1 .cv-in-breve .cv-in-cta{background:#fff;color:#141414!important}
+html.cv-t1 .cv-in-txt strong em{color:#ffb27d}
+html.cv-t1 .cv-in-dots button{background:#ffffff4d}
+html.cv-t1 .cv-in-dots button.on{background:#ff5b00}
+html.cv-t1 .head-main .js-search-form,html.cv-t1 .head-main .js-search-form .search-input,html.cv-t1 .head-main .js-search-form .form-group{border-radius:999px!important}
+html.cv-t1 body:not(#cvx) .js-search-utility .cv-busca-cam{border-radius:50%!important}
+@media (min-width:1024px){
+html.cv-t1 .head-main .js-search-form .search-btn.search-submit-btn{border-radius:999px!important}
+html.cv-t1 .cv-in .cv-tb-hero{height:calc(100% + var(--t1,166px))}
+html.cv-t1 .cv-in .cv-tb-top{min-height:450px}
+html.cv-t1 .cv-in-sl>img{top:calc(var(--t1,166px) - 62px);height:calc(100% - var(--t1,166px) + 62px);width:66%;object-position:50% 20%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 82%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 16%,#000 82%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
+html.cv-t1 .cv-in-frete>img{width:44%;right:6%;object-position:50% 10%}
+html.cv-t1 .cv-in .cv-tb-cats,html.cv-t1 .cv-in .cv-tb-user{background:#ffffff12;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html.cv-t1 .cv-in .cv-tb-cats a{color:#f4f1ec!important}
+html.cv-t1 .cv-in .cv-tb-cats a svg{color:#ffb27d}
+html.cv-t1 .cv-in .cv-tb-cats a:hover,html.cv-t1 .cv-in .cv-tb-cats a.cv-tb-dest{background:#ffffff1a!important}
+html.cv-t1 .cv-in .cv-tb-cats a.cv-tb-dest,html.cv-t1 .cv-in .cv-tb-cats a.cv-tb-dest span,html.cv-t1 .cv-in .cv-tb-cats a.cv-tb-dest svg{color:#ff8a4a!important}
+html.cv-t1 .cv-in .cv-tb-ola strong{color:#fff}
+html.cv-t1 .cv-in .cv-tb-ola span:not(.cv-tb-av),html.cv-t1 .cv-in .cv-tb-ola small{color:#bdb8b1}
+html.cv-t1 .cv-in .cv-tb-entrar{background:#fff;color:#141414!important}
+html.cv-t1 .cv-in .cv-tb-entrar:hover{background:#ff5b00;color:#fff!important}
+html.cv-t1 .cv-in .cv-tb-criar,html.cv-t1 .cv-in .cv-tb-atal a,html.cv-t1 .cv-in .cv-tb-atal button,html.cv-t1 .cv-in .cv-tb-cont a{color:#f4f1ec!important}
+html.cv-t1 .cv-in .cv-tb-atal{border-color:#ffffff1f}
+html.cv-t1 .cv-in .cv-tb-pix,html.cv-t1 .cv-in .cv-tb-zap{background:#ffffff14;color:#f4f1ec!important}
+html.cv-t1 .cv-in .cv-tb-zap *{color:#fff}
+html.cv-t1 .cv-in .cv-tb-pix strong{color:#ffa066}
+html.cv-t1 .cv-in .cv-tb-pix span{color:#cfcac3}
+}
+@media (max-width:1023px){
+.cv-t1-f{bottom:-34px;left:-14px}
+html.cv-t1 .cv-in .cv-tb-top{display:flow-root}
+html.cv-t1 .cv-in .cv-tb-hero{height:calc(var(--t1,161px) + clamp(262px,74vw,330px))!important;margin-left:-14px;margin-right:-14px}
+html.cv-t1 .cv-in-sl>img{top:calc(var(--t1,161px) - 46px);height:calc(100% - var(--t1,161px) + 46px);width:76%;object-position:34% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(transparent,#000 20%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(transparent,#000 20%,#000 88%,transparent);mask-composite:intersect}
+html.cv-t1 .cv-in-noite .cv-in-txt{padding-right:50%!important;padding-bottom:16px}
+html.cv-t1 .cv-in-noite .cv-in-txt>span br{display:none}
+html.cv-t1 .cv-in-frete>img{object-position:50% 6%;width:64%}
+html.cv-t1 .cv-in-dots{bottom:8px}
+html.cv-t1 .cv-in>.cv-atalhos{margin-top:44px!important}
+}
+.cv-t1-g{z-index:1;background:none}
+.cv-t1-l{-webkit-mask-image:radial-gradient(ellipse 22% 34% at 32% 48%,#0006,#000);mask-image:radial-gradient(ellipse 22% 34% at 32% 48%,#0006,#000)}
+html.cv-t1 body:not(#cvx) .head-main .js-search-form .search-input{border-radius:999px!important}
+@media (max-width:1023px){.cv-t1-l{-webkit-mask-image:linear-gradient(#000 34%,transparent 50%);mask-image:linear-gradient(#000 34%,transparent 50%)}}
+@media (prefers-reduced-motion:reduce){.cv-t1-l{position:absolute;inset:0;animation:none}}
+html.cv-t1 #logo .cv-dm-capa{background:#060505!important}
+html.cv-t1 .cv3-barra{display:none!important}
+html.cv-t1 .cv-t1-f svg{position:absolute!important;inset:0!important;width:100%!important;height:calc(100% + 2px)!important}
