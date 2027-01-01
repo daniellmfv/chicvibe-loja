@@ -458,7 +458,7 @@ html:has(body.template-home) .cv-atalhos .cv-at-ic:after{display:none!important}
 html:has(body.template-home) .cv-atalhos .cv-at-nm{color:#141414}
 html:has(body.template-home) .cv-atalhos .cv-at:last-child .cv-at-ic *{animation:none!important;transform:none!important}
 html:has(body.template-home) .cv-atalhos .cv-at:active .cv-at-ic{background:#f0f0f0!important}
-html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{background:#bc5d29;border-radius:999px;padding:3px 7px;box-shadow:none}
+html:has(body.template-home) .cv-atalhos .cv-at:first-child:before{background:#e53935;border-radius:999px;padding:3px 7px;box-shadow:none}
 /* barra de baixo: Ofertas no mesmo estilo dos outros */
 nav.app-bottom-nav .app-nav-fogo{width:22px!important;height:22px!important;margin:0!important;padding:0!important;top:auto!important;transform:none!important;position:relative!important;background:none!important;border:0!important;box-shadow:none!important;animation:none!important}
 nav.app-bottom-nav .app-nav-fogo:before,nav.app-bottom-nav .app-nav-fogo:after{display:none!important}
