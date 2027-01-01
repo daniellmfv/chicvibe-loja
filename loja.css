@@ -437,3 +437,6 @@ html:not(.cv-js) body:not(.template-home):not(.template-product)>*:not(header):n
 html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar .swiper-slide{background:#ff5b00!important}
 html:has(body.template-home) header.head-main .js-adbar{border-bottom:0!important}
 html:has(body.template-home) header.head-main .js-adbar,html:has(body.template-home) header.head-main .js-adbar *{color:#fff!important;font-weight:600!important}
+/* sem medida, a foto do 3º quadro ficava com largura zero fora da tela e nunca carregava no celular */
+html:has(body.template-home) .cv-in-frete>img{aspect-ratio:699/738}
+html:has(body.template-home) .cv-in-blazer>img{aspect-ratio:524/849}
