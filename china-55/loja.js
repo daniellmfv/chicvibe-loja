@@ -7,7 +7,12 @@
   var B = (d.currentScript && d.currentScript.src || 'https://daniellmfv.github.io/chicvibe-loja/china-55/loja.js').replace(/[^/]*$/, '');
   /* a foto do topo da página inicial começa a baixar já, sem esperar a página ser montada */
   if (location.pathname === '/') { var pre = d.createElement('link'); pre.rel = 'preload'; pre.as = 'image'; pre.href = B + (innerWidth <= 768 ? 'topo-cel-2.webp' : 'banner-china-pc-2.webp'); pre.setAttribute('fetchpriority', 'high'); d.head.appendChild(pre); }
-  var WHATS = 'https://wa.me/5586999657173', EMAIL = '', /* pôr contato@china55.com.br quando a caixa receber mensagens */ RASTREIO = 'https://get.rastreio.net/';
+  /* ATENDIMENTO DA CHINA 55. O número (86) antigo é só da Chic Vibe desde 01/01/2027.
+     Quando o chip novo chegar, escrever só aqui, ex.: FONE = '(86) 90000-0000'; todos os botões voltam ao WhatsApp. */
+  var FONE = '', WHATS = FONE ? 'https://wa.me/55' + FONE.replace(/\D/g, '') : '',
+    INSTA = 'https://www.instagram.com/china55.br/', FALA = WHATS || '/atendimento/contato',
+    ALVO = WHATS ? ' target="_blank" rel="noopener"' : '', FALAR = WHATS ? 'Falar no WhatsApp' : 'Falar com a gente';
+  var EMAIL = '', /* pôr contato@china55.com.br quando a caixa receber mensagens */ RASTREIO = 'https://get.rastreio.net/';
   var CONTA = 'https://chic-vibe.pay.yampi.com.br/minha-conta';
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
@@ -117,7 +122,7 @@
       '<div class="c-bt"><a href="#conta">Minha conta</a><a href="#favoritos">Favoritos</a></div></header>' +
       '<h3>Categorias</h3><div class="c-g">' + CATS.map(function (c) { return '<a href="' + c[1] + '">' + c[0] + '<img data-src="' + B + c[2] + '.webp" alt=""></a>'; }).join('') + '</div>' +
       '<ul>' + linha('novo', 'Novidades', '/novidades') + linha('estrela', 'Mais vendidos', '/mais-vendidos') + linha('etiqueta', 'Ofertas', '/ofertas') + linha('grade', 'Todos os produtos', '/todos-os-produtos') + '</ul>' +
-      '<div class="c-sep"></div><h3>Atendimento</h3><ul>' + linha('fala', 'WhatsApp', WHATS, '(86) 99965-7173') + linha('caminhao', 'Rastrear pedido', RASTREIO) +
+      '<div class="c-sep"></div><h3>Atendimento</h3><ul>' + linha('fala', WHATS ? 'WhatsApp' : 'Fale com a gente', FALA, FONE) + linha('caminhao', 'Rastrear pedido', RASTREIO) +
       linha('ajuda', 'Perguntas frequentes', '/atendimento/faq') + linha('volta', 'Trocas e devoluções', '/atendimento/trocas-e-devolucoes') + '</ul>');
     m.setAttribute('aria-label', 'Menu da loja'); m.setAttribute('aria-hidden', 'true'); m.tabIndex = -1;
     d.body.appendChild(f); d.body.appendChild(m);
@@ -154,7 +159,7 @@
   function selos() {
     var r = $('.footer');
     if (!r || $('#cc-selos')) return;
-    var s = [['aviao', 'Da China ao Brasil', 'Envio para todo o país'], ['caminhao', 'Pedido com rastreio', 'Acompanhe cada etapa'], ['volta', '7 dias para desistir', 'Contados do recebimento'], ['fala', 'Fale com a gente', 'Atendimento por WhatsApp']];
+    var s = [['aviao', 'Da China ao Brasil', 'Envio para todo o país'], ['caminhao', 'Pedido com rastreio', 'Acompanhe cada etapa'], ['volta', '7 dias para desistir', 'Contados do recebimento'], ['fala', 'Fale com a gente', WHATS ? 'Atendimento por WhatsApp' : 'De segunda a sábado']];
     r.parentNode.insertBefore(novo('div', 'cc-selos', '<div>' + s.map(function (x) { return '<p>' + ic(x[0]) + '<span><b>' + x[1] + '</b>' + x[2] + '</span></p>'; }).join('') + '</div>'), r);
   }
 
@@ -170,7 +175,7 @@
     }
     var pg = $$('.holder-cards img', r).map(function (i) { return '<img src="' + (i.dataset.src || i.src) + '" alt="' + i.alt + '" width="46" height="32">'; }).join('');
     r.parentNode.insertBefore(novo('div', 'cc-pe', '<div class="p-cima"><div class="p-marca"><img src="' + B + 'logo-sacola-2.webp" alt="China 55"><p>Achados da China, com envio para todo o Brasil.</p>' +
-      '<a class="p-zap" href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + '<span>Falar no WhatsApp<small>(86) 99965-7173</small></span></a>' + (EMAIL ? '<a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a>' : '') + '</div>' +
+      '<a class="p-zap" href="' + FALA + '"' + ALVO + '>' + ic('fala') + '<span>' + FALAR + '<small>' + (FONE || 'Veja os canais e o horário') + '</small></span></a>' + (EMAIL ? '<a class="p-mail" href="mailto:' + EMAIL + '">' + ic('carta') + EMAIL + '</a>' : '') + '</div>' +
       lista('Comprar', CATS.map(function (c) { return [c[0], c[1]]; }).concat([['Novidades', '/novidades'], ['Mais vendidos', '/mais-vendidos'], ['Ofertas', '/ofertas']])) +
       lista('Ajuda', [['Rastrear pedido', RASTREIO], ['Como funciona a entrega', aj + 'como-funciona-a-entrega'], ['Trocas e devoluções', aj + 'trocas-e-devolucoes'], ['Taxas e importação', aj + 'taxas-e-importacao'], ['Perguntas frequentes', aj + 'faq'], ['Contato', aj + 'contato']]) +
       lista('China 55', [['Nossa história', aj + 'nossa-historia'], ['Compra segura', aj + 'compra-segura'], ['Garantia', aj + 'garantia-china-55'], ['Minha conta', '#conta'], ['Favoritos', '#favoritos']]) + '</div>' +
@@ -201,7 +206,7 @@
     var vz = $('.holder-results .alert', c), meu = $('#cc-vazio');
     var vazio = vz && /Nenhum produto/i.test(vz.textContent);
     if (vazio && !meu) {
-      vz.parentNode.insertBefore(novo('div', 'cc-vazio', DUO + '<h2>Produtos chegando</h2><p>Ainda não há itens aqui. Enquanto isso, veja o que já está na loja.</p><a href="/todos-os-produtos">Ver todos os produtos</a><a href="' + WHATS + '" target="_blank" rel="noopener">Pedir um produto</a>'), vz);
+      vz.parentNode.insertBefore(novo('div', 'cc-vazio', DUO + '<h2>Produtos chegando</h2><p>Ainda não há itens aqui. Enquanto isso, veja o que já está na loja.</p><a href="/todos-os-produtos">Ver todos os produtos</a><a href="' + FALA + '"' + ALVO + '>Pedir um produto</a>'), vz);
       if (/^busca/.test(sl)) { $('#cc-vazio h2').textContent = 'Nada encontrado'; $('#cc-vazio p').textContent = 'Tente uma palavra mais curta ou veja a loja inteira.'; }
     } else if (!vazio && meu) meu.remove();
   }
@@ -223,10 +228,11 @@
     var ed = $('.editor-theme', c); if (!ed) return;
     trocaNome(s);
     if (RESUMO[sl]) ed.insertAdjacentHTML('beforebegin', '<ul class="cc-res">' + RESUMO[sl].map(function (x) { return '<li>' + ic(x[0]) + '<b>' + x[1] + '</b><small>' + x[2] + '</small></li>'; }).join('') + '</ul>');
-    if (sl !== 'contato') ed.insertAdjacentHTML('afterend', '<div class="cc-mais"><span><b>Ainda com dúvida?</b>Segunda a sexta, das 9h às 18h. Sábado, das 9h às 12h.</span><a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Falar no WhatsApp</a></div>');
+    if (sl !== 'contato') ed.insertAdjacentHTML('afterend', '<div class="cc-mais"><span><b>Ainda com dúvida?</b>Segunda a sexta, das 9h às 18h. Sábado, das 9h às 12h.</span><a href="' + FALA + '"' + ALVO + '>' + ic('fala') + FALAR + '</a></div>');
     if (sl === 'contato') {
-      ed.innerHTML = '<div id="cc-cont" class="cc"><a href="' + WHATS + '" target="_blank" rel="noopener"><i>' + ic('fala') + '</i><span><b>WhatsApp</b>(86) 99965-7173</span></a>' +
+      ed.innerHTML = '<div id="cc-cont" class="cc">' + (WHATS ? '<a href="' + WHATS + '" target="_blank" rel="noopener"><i>' + ic('fala') + '</i><span><b>WhatsApp</b>' + FONE + '</span></a>' : '') +
         (EMAIL ? '<a href="mailto:' + EMAIL + '"><i>' + ic('carta') + '</i><span><b>E-mail</b>' + EMAIL + '</span></a>' : '') +
+        '<a href="' + INSTA + '" target="_blank" rel="noopener"><i>' + ic('fala') + '</i><span><b>Instagram</b>Mande mensagem para @china55.br</span></a>' +
         '<a href="' + RASTREIO + '" target="_blank" rel="noopener"><i>' + ic('caminhao') + '</i><span><b>Rastrear pedido</b>Veja onde está a encomenda</span></a>' +
         '<div><i>' + ic('relogio') + '</i><span><b>Horário</b>Segunda a sexta, das 9h às 18h. Sábado, das 9h às 12h.</span></div></div>' +
         '<div><h2>Para agilizar o seu atendimento</h2><p>Informe o número do pedido e o nome usado na compra. Se o produto tiver problema, mande fotos ou um vídeo curto.</p><p>Respondemos em até 1 dia útil.</p></div>';
@@ -276,10 +282,10 @@
     if (!$('#cc-conf')) {
       var li = function (i, t, s) { return '<li>' + ic(i) + '<span><b>' + t + '</b>' + s + '</span></li>'; };
       b.parentNode.insertBefore(novo('ul', 'cc-conf', li('caminhao', 'Enviado da China com rastreio', 'O código chega depois do envio.') + li('volta', '7 dias para desistir', 'Contados do dia em que você recebe.') +
-        li('fala', 'Ficou com dúvida?', '<a href="' + WHATS + '?text=' + encodeURIComponent('Oi! Tenho uma dúvida sobre este produto: ' + location.origin + location.pathname) + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>')), b.nextSibling);
+        li('fala', 'Ficou com dúvida?', (WHATS ? '<a href="' + WHATS + '?text=' + encodeURIComponent('Oi! Tenho uma dúvida sobre este produto: ' + location.origin + location.pathname) + '" target="_blank" rel="noopener">Perguntar no WhatsApp</a>' : '<a href="' + FALA + '">Falar com a gente</a>'))), b.nextSibling);
     }
     if (!$('#cc-barra')) {
-      var e = novo('div', 'cc-barra', '<a href="' + WHATS + '" target="_blank" rel="noopener">' + ic('fala') + 'Dúvidas</a><button type="button" class="b-por" aria-label="Adicionar ao carrinho">' + ic('carrinho') + '</button><button type="button" class="b-ja">Comprar agora</button>');
+      var e = novo('div', 'cc-barra', '<a href="' + FALA + '"' + ALVO + '>' + ic('fala') + 'Dúvidas</a><button type="button" class="b-por" aria-label="Adicionar ao carrinho">' + ic('carrinho') + '</button><button type="button" class="b-ja">Comprar agora</button>');
       d.body.appendChild(e);
       $('.b-por', e).addEventListener('click', function () { querPagar = 0; porNoCarrinho(); });
       $('.b-ja', e).addEventListener('click', function () { querPagar = Date.now(); ouvirCarrinho(); porNoCarrinho(); });
@@ -396,7 +402,7 @@
       '<section class="c-ped"><header><h2>Minhas compras</h2><a href="' + PED + '">Ver todas</a></header><div>' +
       p('cartao', 'A pagar', 'Pix ou boleto esperando') + p('caixa', 'Pago', 'Preparando o envio') + p('caminhao', 'A caminho', 'Com código de rastreio') + p('certo', 'Entregue', 'Compra concluída') +
       '</div><p>Abra a compra para ver em qual etapa ela está, pagar o Pix e pegar o código de rastreio.</p></section>' +
-      '<section class="c-ata">' + at('caminhao', 'Rastrear encomenda', RASTREIO) + at('fala', 'Falar no WhatsApp', WHATS) + at('volta', 'Trocas e devoluções', '/atendimento/trocas-e-devolucoes') + at('ajuda', 'Perguntas frequentes', '/atendimento/faq') + '</section>' +
+      '<section class="c-ata">' + at('caminhao', 'Rastrear encomenda', RASTREIO) + at('fala', FALAR, FALA) + at('volta', 'Trocas e devoluções', '/atendimento/trocas-e-devolucoes') + at('ajuda', 'Perguntas frequentes', '/atendimento/faq') + '</section>' +
       '<section class="c-lista" id="cc-sfav"><h2>Meus favoritos <em class="c-qt"></em></h2><div class="c-gr" id="cc-favs"></div><div class="c-vz">' + ic('coracao') + '<b>Nenhum favorito ainda</b><p>Toque no coração de um produto para guardar aqui.</p><a href="/todos-os-produtos">Ver produtos</a></div></section>' +
       '<section class="c-lista"><h2>Vistos por último</h2><div class="c-gr" id="cc-vis"></div><div class="c-vz"><p>Os produtos que você abrir aparecem aqui.</p></div></section>' +
       '<p class="c-nota">Favoritos e vistos ficam guardados só neste aparelho. O preço pode mudar: vale o que aparece na página do produto.</p></div>');
@@ -546,7 +552,7 @@
     if (!celular || $('.mobile-app-menu.c55-b')) return;
     var velha = $('.mobile-app-menu'); if (velha) velha.remove();
     var i = function (n, u, tx, x) { return '<a class="menu-item' + (n === 'ofertas' ? ' destaque' : '') + '" data-page="' + n + '" href="' + u + '"' + (x || '') + '>' + (n === 'ofertas' ? LAN : IB[n]) + '<small>' + tx + '</small></a>'; },
-      at = i('atendimento', WHATS, 'Atendimento', ' target="_blank" rel="noopener"'), ini = i('inicio', '/', 'Início'), of = i('ofertas', '/ofertas', 'Ofertas'), co = i('conta', '#conta', 'Conta');
+      at = i('atendimento', FALA, 'Atendimento', ALVO), ini = i('inicio', '/', 'Início'), of = i('ofertas', '/ofertas', 'Ofertas'), co = i('conta', '#conta', 'Conta');
     var e = novo('nav', '', ini + at + of + i('carrinho', '#carrinho', 'Carrinho') + co);
     e.className = 'mobile-app-menu c55-b nova'; e.setAttribute('aria-label', 'Menu principal');
     var p = location.pathname, on = p === '/' ? 'inicio' : /^\/ofertas/.test(p) ? 'ofertas' : /^\/atendimento/.test(p) ? 'atendimento' : '';
@@ -560,7 +566,7 @@
     new MutationObserver(function () { if (!fila) fila = setTimeout(function () { fila = 0; tudo(); }, 120); }).observe(d.body, { childList: true, subtree: true });
   }
   /* peças usadas por app.js, o modo aplicativo do celular */
-  window.__c55api = { B: B, DUO: DUO, PONTE: PONTE, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, NA_FRENTE: NA_FRENTE, QUADROS: QUADROS, WHATS: WHATS, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
+  window.__c55api = { B: B, DUO: DUO, PONTE: PONTE, ic: ic, icone: icone, foto: foto, ATALHOS: ATALHOS, NA_FRENTE: NA_FRENTE, QUADROS: QUADROS, WHATS: WHATS, FALA: FALA, ALVO: ALVO, RASTREIO: RASTREIO, ler: ler, gravar: gravar, lerCategoria: lerCategoria, cartao: cartao, pintaFav: pintaFav, aviso: aviso, fecharTela: fecharTela, passo: passo };
   /* começa assim que a loja da Yampi monta a página, sem esperar as imagens */
   (function espera() { var a = $('#app'); if (a && a.__vue__ || d.readyState === 'complete') vigia(); else setTimeout(espera, 30); })();
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', barra); else barra();

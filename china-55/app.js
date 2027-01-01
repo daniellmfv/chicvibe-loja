@@ -89,7 +89,7 @@
     C.lerCategoria(FEED[n][1]).then(function (l) {
       if (aba !== n) return;
       g.innerHTML = '';
-      if (!l.length) { g.innerHTML = '<div class="x-vz">' + C.icone('brilho') + '<b>Produtos chegando</b><p>Estamos escolhendo os primeiros achados. Volte em breve.</p><a href="' + C.WHATS + '" target="_blank" rel="noopener">Pedir um produto</a></div>'; return; }
+      if (!l.length) { g.innerHTML = '<div class="x-vz">' + C.icone('brilho') + '<b>Produtos chegando</b><p>Estamos escolhendo os primeiros achados. Volte em breve.</p><a href="' + C.FALA + '"' + C.ALVO + '>Pedir um produto</a></div>'; return; }
       g.appendChild(cartoes(l)); C.pintaFav(); surge(g);
       if (l.length >= 24) g.insertAdjacentHTML('beforeend', '<a class="x-mais" href="' + FEED[n][1] + '">Ver mais</a>');
     }).catch(function () {
@@ -178,7 +178,7 @@
   function fim() {
     if ($('#cx-pe')) return;
     var a = '/atendimento/', l = function (i, t, u) { return '<a href="' + u + '"' + (/^http/.test(u) ? ' target="_blank" rel="noopener"' : '') + '>' + ic(i) + '<span>' + t + '</span></a>'; };
-    d.body.appendChild(el('footer', 'cx-pe', '<div class="x-aj">' + l('fala', 'WhatsApp', C.WHATS) + l('caminhao', 'Rastrear', C.RASTREIO) + l('volta', 'Trocas', a + 'trocas-e-devolucoes') + l('ajuda', 'Dúvidas', a + 'faq') + '</div><p>' +
+    d.body.appendChild(el('footer', 'cx-pe', '<div class="x-aj">' + l('fala', C.WHATS ? 'WhatsApp' : 'Atendimento', C.FALA) + l('caminhao', 'Rastrear', C.RASTREIO) + l('volta', 'Trocas', a + 'trocas-e-devolucoes') + l('ajuda', 'Dúvidas', a + 'faq') + '</div><p>' +
       [['Entrega', 'como-funciona-a-entrega'], ['Taxas e importação', 'taxas-e-importacao'], ['Garantia', 'garantia-china-55'], ['Nossa história', 'nossa-historia'], ['Contato', 'contato'], ['Privacidade', 'politica-de-privacidade'], ['Termos de uso', 'termos-de-uso'], ['Cookies', 'politica-de-cookies']].map(function (x) { return '<a href="' + a + x[1] + '">' + x[0] + '</a>'; }).join('') + '</p>' + C.DUO + '<img src="' + C.B + 'logo-sacola-cor-2.webp" alt="China 55" loading="lazy">'));
   }
 
