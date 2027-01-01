@@ -361,7 +361,7 @@ html.cv-t1 .head-main .js-search-form .search-btn.search-submit-btn{border-radiu
 html.cv-t1 .cv-in .cv-tb-hero{height:calc(100% + var(--t1,166px))}
 html.cv-t1 .cv-in .cv-tb-top{min-height:450px}
 html.cv-t1 .cv-in-sl>img{top:calc(var(--t1,166px) - 62px);height:calc(100% - var(--t1,166px) + 62px);width:66%;object-position:50% 20%;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 82%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 16%,#000 82%,transparent),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-composite:intersect}
-html.cv-t1 .cv-in-frete>img{width:44%;right:6%;object-position:50% 10%}
+html.cv-t1 .cv-in-sl>img[src*="topo-mulher"]{width:50%;right:3%;object-position:50% 9%;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 46%,#000 74%,transparent),linear-gradient(transparent,#000 16%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent 2%,#000 46%,#000 74%,transparent),linear-gradient(transparent,#000 16%,#000 82%,transparent)}
 html.cv-t1 .cv-in .cv-tb-cats,html.cv-t1 .cv-in .cv-tb-user{background:#ffffff12;border:1px solid #ffffff1f;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html.cv-t1 .cv-in .cv-tb-cats a{color:#f4f1ec!important}
 html.cv-t1 .cv-in .cv-tb-cats a svg{color:#ffb27d}
@@ -385,7 +385,7 @@ html.cv-t1 .cv-in .cv-tb-hero{height:calc(var(--t1,161px) + clamp(262px,74vw,330
 html.cv-t1 .cv-in-sl>img{top:calc(var(--t1,161px) - 46px);height:calc(100% - var(--t1,161px) + 46px);width:76%;object-position:34% 50%;-webkit-mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(transparent,#000 20%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 40%),linear-gradient(transparent,#000 20%,#000 88%,transparent);mask-composite:intersect}
 html.cv-t1 .cv-in-noite .cv-in-txt{padding-right:50%!important;padding-bottom:16px}
 html.cv-t1 .cv-in-noite .cv-in-txt>span br{display:none}
-html.cv-t1 .cv-in-frete>img{object-position:50% 6%;width:64%}
+html.cv-t1 .cv-in-sl>img[src*="topo-mulher"]{object-position:50% 6%;width:64%}
 html.cv-t1 .cv-in-dots{bottom:8px}
 html.cv-t1 .cv-in>.cv-atalhos{margin-top:44px!important}
 }
@@ -397,3 +397,7 @@ html.cv-t1 body:not(#cvx) .head-main .js-search-form .search-input{border-radius
 html.cv-t1 #logo .cv-dm-capa{background:#060505!important}
 html.cv-t1 .cv3-barra{display:none!important}
 html.cv-t1 .cv-t1-f svg{position:absolute!important;inset:0!important;width:100%!important;height:calc(100% + 2px)!important}
+html.cv-t1 .cv-in-frete>img[src*="topo-noite"]{right:-9%}
+@media (min-width:1024px){html.cv-t1 .cv-in-frete>img[src*="topo-noite"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 64%,transparent 86%),linear-gradient(transparent,#000 14%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 64%,transparent 86%),linear-gradient(transparent,#000 14%,#000 84%,transparent)}
+html.cv-t1 .cv-in-frete .cv-in-txt strong{font-size:clamp(32px,2.6vw,50px)}}
+@media (max-width:1023px){html.cv-t1 .cv-in-frete>img[src*="topo-noite"]{right:-6%;object-position:12% 50%}}
