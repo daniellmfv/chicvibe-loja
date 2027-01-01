@@ -471,3 +471,11 @@ html:root{--accent-color:#bc5d29!important;--button-background:#bc5d29!important
 footer img[data-src*="/stores/007/669/184/"],footer img[src*="/stores/007/669/184/"]{filter:saturate(.68)}
 html:has(link[rel=canonical][href$="/ofertas/"]) body:not(#cvx):not(#cvy) .head-main .js-search-utility .js-search-form .search-submit-btn,html:has(link[rel=canonical][href$="/ofertas/"]) body:not(#cvx):not(#cvy) .head-main .js-search-utility .js-search-form button[type=submit],html:has(link[rel=canonical][href$="/ofertas/"]) body:not(#cvx):not(#cvy) .head-main .js-search-utility .js-search-form input[type=submit]{background:#141414!important;color:#fff!important}
 html:has(link[rel=canonical][href$="/ofertas/"]) body:not(#cvx) .js-head-logo-row .js-search-form .form-group:after{background:#141414!important}
+/* quadro da conta no computador, com a conta aberta: letras claras no fundo escuro */
+@media (min-width:1024px){
+html:has(body.template-home) .cv-in .cv-tb-cont a b{color:#fff}
+html:has(body.template-home) .cv-in .cv-tb-cont a.tem b{color:#e5aa8a}
+html:has(body.template-home) .cv-in .cv-tb-cont a span{color:#cfcac3}
+html:has(body.template-home) .cv-in .cv-tb-cont a:hover{background:#ffffff1a}
+}
+html:not(.cv-vs-ok) .cv-vs{display:none}
