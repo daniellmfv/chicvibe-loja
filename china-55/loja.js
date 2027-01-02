@@ -12,7 +12,7 @@
   var FONE = '', WHATS = FONE ? 'https://wa.me/55' + FONE.replace(/\D/g, '') : '',
     INSTA = 'https://www.instagram.com/china55.br/', FALA = WHATS || '/atendimento/contato',
     ALVO = WHATS ? ' target="_blank" rel="noopener"' : '', FALAR = WHATS ? 'Falar no WhatsApp' : 'Falar com a gente';
-  var EMAIL = '', /* pôr contato@china55.com.br quando a caixa receber mensagens */ RASTREIO = 'https://get.rastreio.net/';
+  var EMAIL = 'contato@china55.com.br', /* encaminha para o Gmail das lojas pelo ImprovMX */ RASTREIO = 'https://get.rastreio.net/';
   var CONTA = 'https://chic-vibe.pay.yampi.com.br/minha-conta';
   var $ = function (s, r) { return (r || d).querySelector(s); };
   var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
