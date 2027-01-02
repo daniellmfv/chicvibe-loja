@@ -479,3 +479,7 @@ html:has(body.template-home) .cv-in .cv-tb-cont a span{color:#cfcac3}
 html:has(body.template-home) .cv-in .cv-tb-cont a:hover{background:#ffffff1a}
 }
 html:not(.cv-vs-ok) .cv-vs{display:none}
+/* foto do cliente inteira na conversa: o balao nao encolhe e a imagem nao e cortada (02/01) */
+.cv-aj-c>*{flex-shrink:0}
+.cv-aj-im img{width:auto;height:auto;max-width:230px;max-height:270px;object-fit:contain}
+.cv-aj-rs img{object-fit:contain;background:#f7f6f4}
