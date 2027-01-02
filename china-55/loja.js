@@ -5,6 +5,35 @@
   window.__c55 = 1;
   var d = document, h = d.documentElement;
   var B = (d.currentScript && d.currentScript.src || 'https://daniellmfv.github.io/chicvibe-loja/china-55/loja.js').replace(/[^/]*$/, '');
+  /* LOJA FECHADA até ter produtos, a pedido de DanieLL em 02/01/2027. PARA ABRIR: FECHADA = false.
+     Quem abre a loja uma vez com ?ver=previa55 no endereço passa a ver tudo naquele aparelho; ?ver=nao volta a fechar. */
+  var FECHADA = true, LIVRE = false;
+  try {
+    var ver = (location.search.match(/[?&]ver=([\w-]+)/) || [])[1];
+    if (ver === 'previa55') localStorage.setItem('c55_ver', '1');
+    if (ver === 'nao') localStorage.removeItem('c55_ver');
+    LIVRE = localStorage.getItem('c55_ver') === '1';
+  } catch (e) { }
+  if (FECHADA && !LIVRE) {
+    var ro = d.createElement('meta'), et = d.createElement('style');
+    ro.name = 'robots'; ro.content = 'noindex'; d.head.appendChild(ro);
+    et.textContent = 'html.c55-breve,html.c55-breve body{margin:0;height:100%;background:#D50202!important;overflow:hidden!important}html.c55-breve body>*:not(#c55-breve){display:none!important}' +
+      'html.c55-breve body,html.c55-breve #c55-breve,html.c55-breve #c55-breve *{visibility:visible!important}' +
+      '#c55-breve{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px;text-align:center;color:#fff;background:#D50202;font-family:Onest,system-ui,sans-serif;box-sizing:border-box}' +
+      '#c55-breve img{width:min(250px,64vw);height:auto}#c55-breve h1{margin:14px 0 0;font-size:clamp(34px,6vw,58px);line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#fff}' +
+      '#c55-breve p{margin:0;max-width:30em;font-size:clamp(16px,2vw,19px);line-height:1.5;color:#fff}#c55-breve i{display:block;width:72px;height:4px;border-radius:4px;background:linear-gradient(90deg,#FFC928 62%,#0B8A47 62%)}' +
+      '#c55-breve a{display:inline-block;margin-top:8px;padding:15px 28px;border-radius:99px;background:#fff;color:#C40202;font-weight:700;font-size:16px;text-decoration:none}';
+    d.head.appendChild(et);
+    (function tampa() {
+      if (!d.body) return setTimeout(tampa, 10);
+      var e = d.createElement('main'); e.id = 'c55-breve';
+      e.innerHTML = '<img src="' + B + 'logo-sacola-2.webp" alt="China 55"><h1>Em breve</h1><i></i><p>Estamos escolhendo os primeiros produtos da loja. Acompanhe no Instagram para saber quando abrir.</p><a href="https://www.instagram.com/china55.br/" target="_blank" rel="noopener">Seguir @china55.br</a>';
+      d.body.appendChild(e); h.classList.add('c55-breve', 'c55-ok', 'c55-pronto'); d.title = 'China 55 | Em breve';
+      /* o tema da Yampi redesenha a página ao abrir: se a tampa sair, volta */
+      new MutationObserver(function () { if (!d.body.contains(e)) d.body.appendChild(e); }).observe(d.body, { childList: true });
+    })();
+    return;
+  }
   /* a foto do topo da página inicial começa a baixar já, sem esperar a página ser montada */
   if (location.pathname === '/') { var pre = d.createElement('link'); pre.rel = 'preload'; pre.as = 'image'; pre.href = B + (innerWidth <= 768 ? 'topo-cel-2.webp' : 'banner-china-pc-2.webp'); pre.setAttribute('fetchpriority', 'high'); d.head.appendChild(pre); }
   /* ATENDIMENTO DA CHINA 55. O número (86) antigo é só da Chic Vibe desde 01/01/2027.
