@@ -483,3 +483,6 @@ html:not(.cv-vs-ok) .cv-vs{display:none}
 .cv-aj-c>*{flex-shrink:0}
 .cv-aj-im img{width:auto;height:auto;max-width:230px;max-height:270px;object-fit:contain}
 .cv-aj-rs img{object-fit:contain;background:#f7f6f4}
+/* mouse em Pedidos, Favoritos, Rastreio e Vistos: fundo escuro e letra branca, para ler (02/01) */
+html:has(body.template-home) .cv-in .cv-tb-atal a:hover,html:has(body.template-home) .cv-in .cv-tb-atal .cv-tb-vis-btn:hover{background:#ffffff1f!important;color:#fff!important}
+html:has(body.template-home) .cv-in .cv-tb-atal a:hover svg,html:has(body.template-home) .cv-in .cv-tb-atal .cv-tb-vis-btn:hover svg{color:#ee8c57!important}
